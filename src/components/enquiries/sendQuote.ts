@@ -1,0 +1,35 @@
+import { z } from 'zod'
+import type { QuoteResponse } from '@/domains/enquiries/quoteSchema'
+
+const responseSchema = z.union([
+  z.object({ reference: z.string() }),
+  z.object({
+    errors: z.array(
+      z.object({
+        field: z.enum(['name', 'contact', 'attachments', 'form']),
+        code: z.enum([
+          'required',
+          'invalid-contact',
+          'attachment-type',
+          'attachment-size',
+          'attachment-count',
+          'invalid-form',
+          'too-many-requests',
+          'server-error',
+        ]),
+      }),
+    ),
+  }),
+])
+
+const UNAVAILABLE: QuoteResponse = { errors: [{ field: 'form', code: 'server-error' }] }
+
+export async function sendQuote(data: FormData): Promise<QuoteResponse> {
+  try {
+    const response = await fetch('/forms/quote', { method: 'POST', body: data })
+    const parsed = responseSchema.safeParse(await response.json())
+    return parsed.success ? parsed.data : UNAVAILABLE
+  } catch {
+    return UNAVAILABLE
+  }
+}

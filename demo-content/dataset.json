@@ -1,0 +1,3944 @@
+{
+  "media": [
+    {
+      "key": "flyers-tabletop",
+      "file": "flyers-tabletop.webp",
+      "alt": {
+        "fr": "Pile de flyers aux couleurs de PrintHub, avec bandes cyan, magenta et jaune et trame de points, sur une table beige",
+        "ar": "رزمة من المنشورات الإعلانية بألوان PrintHub، بأشرطة سماوية وأرجوانية وصفراء ونقاط طباعية، على طاولة بلون البيج",
+        "en": "Stack of PrintHub-branded flyers with cyan, magenta and yellow bands and halftone dots on a beige table"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "brochures-showcase",
+      "file": "brochures-showcase.webp",
+      "alt": {
+        "fr": "Dépliants trois volets, fermés et ouverts, aux bandes cyan, magenta et jaune avec gaufrage",
+        "ar": "مطويات ثلاثية مغلقة ومفتوحة بأشرطة سماوية وأرجوانية وصفراء ونقش بارز",
+        "en": "Tri-fold leaflets, closed and open, with cyan, magenta and yellow bands and embossing"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "brochures-trifold-open",
+      "file": "brochures-trifold-open.webp",
+      "alt": {
+        "fr": "Dépliants trois volets, fermés et ouvert, aux bandes cyan, magenta et jaune avec repère de calage",
+        "ar": "مطويات ثلاثية مغلقة وأخرى مفتوحة بأشرطة سماوية وأرجوانية وصفراء مع علامة الضبط",
+        "en": "Tri-fold leaflets, closed and open, with cyan, magenta and yellow bands and a registration mark"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "business-cards-embossed",
+      "file": "business-cards-embossed.webp",
+      "alt": {
+        "fr": "Cartes de visite épaisses avec gaufrage, trame de points et bandes de couleur",
+        "ar": "بطاقات أعمال سميكة بنقش بارز ونقاط طباعية وأشرطة ملونة",
+        "en": "Thick business cards with embossing, halftone dots and colour bands"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "business-cards-six-designs-a",
+      "file": "business-cards-six-designs-a.webp",
+      "alt": {
+        "fr": "Six modèles de cartes de visite PrintHub, recto et verso",
+        "ar": "ستة نماذج لبطاقات أعمال PrintHub بالوجهين",
+        "en": "Six PrintHub business card designs, front and back"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel. Coordonnées imprimées non vérifiées (adresse, téléphone, horaires, e-mail) : à corriger avant publication. Nom écrit « Print Hub » en deux mots."
+    },
+    {
+      "key": "business-cards-six-designs-b",
+      "file": "business-cards-six-designs-b.webp",
+      "alt": {
+        "fr": "Six modèles de cartes de visite PrintHub à coins arrondis, recto et verso",
+        "ar": "ستة نماذج لبطاقات أعمال PrintHub بزوايا مستديرة بالوجهين",
+        "en": "Six rounded-corner PrintHub business card designs, front and back"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel. Coordonnées imprimées non vérifiées (adresse, téléphone, horaires, e-mail) : à corriger avant publication. Nom écrit « Print Hub » en deux mots."
+    },
+    {
+      "key": "business-cards-four-designs",
+      "file": "business-cards-four-designs.webp",
+      "alt": {
+        "fr": "Quatre modèles de cartes de visite PrintHub, dont une version bleu nuit et or",
+        "ar": "أربعة نماذج لبطاقات أعمال PrintHub من بينها نسخة بالأزرق الداكن والذهبي",
+        "en": "Four PrintHub business card designs, including a navy and gold version"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel. Logo doré monochrome, hors de l'identité fournie. Coordonnées imprimées non vérifiées (adresse, téléphone, horaires, e-mail) : à corriger avant publication. Nom écrit « Print Hub » en deux mots."
+    },
+    {
+      "key": "coffee-packaging-koutoubia",
+      "file": "coffee-packaging-koutoubia.webp",
+      "alt": {
+        "fr": "Sachets de café kraft et blanc avec étiquettes illustrées de la Koutoubia, rouleau d'étiquettes rondes et grains de café",
+        "ar": "أكياس قهوة من ورق الكرافت والأبيض بملصقات مزينة برسم صومعة الكتبية، مع لفة ملصقات دائرية وحبوب قهوة",
+        "en": "Kraft and white coffee pouches with Koutoubia-illustrated labels, a roll of round stickers and coffee beans"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "coffee-packaging-kraft-tabs",
+      "file": "coffee-packaging-kraft-tabs.webp",
+      "alt": {
+        "fr": "Sachets de café kraft avec étiquettes imprimées, rouleau d'étiquettes rondes et grains de café",
+        "ar": "أكياس قهوة من ورق الكرافت بملصقات مطبوعة مع لفة ملصقات دائرية وحبوب قهوة",
+        "en": "Kraft coffee pouches with printed labels, a roll of round stickers and coffee beans"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "coffee-packaging-pouches-tag",
+      "file": "coffee-packaging-pouches-tag.webp",
+      "alt": {
+        "fr": "Sachets de café kraft à étiquettes rectangulaires, étiquette cartonnée et rouleau d'autocollants",
+        "ar": "أكياس قهوة من ورق الكرافت بملصقات مستطيلة مع بطاقة معلقة ولفة ملصقات",
+        "en": "Kraft coffee pouches with rectangular labels, a swing tag and a sticker roll"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "coffee-packaging-kraft-black",
+      "file": "coffee-packaging-kraft-black.webp",
+      "alt": {
+        "fr": "Sachets de café kraft et noir avec étiquettes botaniques et rouleau d'étiquettes",
+        "ar": "أكياس قهوة من الكرافت والأسود بملصقات نباتية ولفة ملصقات",
+        "en": "Kraft and black coffee bags with botanical labels and a label roll"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "paper-bags-pair",
+      "file": "paper-bags-pair.webp",
+      "alt": {
+        "fr": "Deux sacs en papier à poignées cordelettes, imprimés de bandes cyan, magenta et jaune",
+        "ar": "كيسان ورقيان بمقابض من الحبل، مطبوع عليهما أشرطة سماوية وأرجوانية وصفراء",
+        "en": "Two paper bags with rope handles, printed with cyan, magenta and yellow bands"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "paper-bags-trio",
+      "file": "paper-bags-trio.webp",
+      "alt": {
+        "fr": "Trois sacs en papier de tailles différentes aux couleurs de PrintHub",
+        "ar": "ثلاثة أكياس ورقية بأحجام مختلفة بألوان PrintHub",
+        "en": "Three paper bags in different sizes in PrintHub colours"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "paper-bags-angled",
+      "file": "paper-bags-angled.webp",
+      "alt": {
+        "fr": "Deux sacs en papier ivoire à poignées cordelettes, imprimés de vagues cyan, magenta et jaune",
+        "ar": "كيسان ورقيان عاجيان بمقابض من الحبل مطبوع عليهما موجات سماوية وأرجوانية وصفراء",
+        "en": "Two ivory paper bags with rope handles printed with cyan, magenta and yellow waves"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "paper-bags-petal-mark",
+      "file": "paper-bags-petal-mark.webp",
+      "alt": {
+        "fr": "Deux sacs en papier imprimés d'un symbole à quatre pétales et de bandes de couleur",
+        "ar": "كيسان ورقيان مطبوع عليهما رمز من أربع بتلات وأشرطة ملونة",
+        "en": "Two paper bags printed with a four-petal symbol and colour bands"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Symbole à quatre pétales différent du logo officiel."
+    },
+    {
+      "key": "tshirts-folded",
+      "file": "tshirts-folded.webp",
+      "alt": {
+        "fr": "Deux T-shirts pliés, blanc et noir, imprimés du logo PrintHub et de bandes CMJN",
+        "ar": "قميصان مطويان، أبيض وأسود، مطبوع عليهما شعار PrintHub وأشرطة بألوان الطباعة الأربعة",
+        "en": "Two folded T-shirts, white and black, printed with the PrintHub logo and CMYK bands"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel."
+    },
+    {
+      "key": "signage-acrylic-wall",
+      "file": "signage-acrylic-wall.webp",
+      "alt": {
+        "fr": "Panneau mural en acrylique fixé par entretoises et chevalet de comptoir aux couleurs de PrintHub",
+        "ar": "لوحة جدارية من الأكريليك مثبتة بفواصل معدنية ولوحة عرض مكتبية بألوان PrintHub",
+        "en": "Wall-mounted acrylic panel on stand-off fixings and a countertop display, both in PrintHub colours"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel. Textes en anglais sur le visuel."
+    },
+    {
+      "key": "signage-wayfinding-stand",
+      "file": "signage-wayfinding-stand.webp",
+      "alt": {
+        "fr": "Totem d'orientation en acrylique sur socle métallique et chevalet de bureau",
+        "ar": "لوحة توجيه من الأكريليك على قاعدة معدنية ولوحة مكتبية صغيرة",
+        "en": "Acrylic wayfinding stand on a metal base and a small desk sign"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Ancien logo « PRINT HUB » visible : à remplacer par le logo actuel. Textes en anglais sur le visuel."
+    },
+    {
+      "key": "signage-petal-mark",
+      "file": "signage-petal-mark.webp",
+      "alt": {
+        "fr": "Panneau mural et chevalet portant un symbole à quatre pétales et une vague de couleurs",
+        "ar": "لوحة جدارية ولوحة مكتبية تحملان رمزًا من أربع بتلات وموجة ملونة",
+        "en": "Wall panel and countertop sign bearing a four-petal symbol and a colour wave"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Symbole à quatre pétales différent du logo officiel. Textes en anglais sur le visuel."
+    },
+    {
+      "key": "coffee-cups-takeaway",
+      "file": "coffee-cups-takeaway.webp",
+      "alt": {
+        "fr": "Deux gobelets à emporter imprimés aux couleurs de PrintHub, avec manchon kraft et couvercles noirs",
+        "ar": "كوبان للمشروبات الجاهزة مطبوعان بألوان PrintHub مع غلاف كرافت وأغطية سوداء",
+        "en": "Two takeaway cups printed in PrintHub colours, with a kraft sleeve and black lids"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Variante du nom « PrintHub » sans le logo officiel. Textes en anglais sur le visuel."
+    },
+    {
+      "key": "campaign-packaging-brand-identity",
+      "file": "campaign-packaging-brand-identity.webp",
+      "alt": {
+        "fr": "Sachets noir, blanc et kraft, sacs à poignées, boîte et rouleau d'étiquettes aux bandes CMJN sur un socle en pierre",
+        "ar": "أكياس سوداء وبيضاء وكرافت وأكياس بمقابض وعلبة ولفة ملصقات بأشرطة ملوّنة على قاعدة حجرية",
+        "en": "Black, white and kraft pouches, handled bags, a box and a label roll with CMYK bands on a stone plinth"
+      },
+      "focalX": 66,
+      "focalY": 55,
+      "reviewNotes": "No text or logo in the artwork. Pouches, bags, box and label roll; bag colours are presentation only."
+    },
+    {
+      "key": "campaign-paperworks-signature",
+      "file": "campaign-paperworks-signature.webp",
+      "alt": {
+        "fr": "Dépliants, cartes et brochures aux arcs cyan, magenta et jaune posés sur des blocs de pierre, avec une sphère tramée",
+        "ar": "مطويات وبطاقات وكتيّبات بأقواس سماوية وأرجوانية وصفراء على كتل حجرية مع كرة منقّطة",
+        "en": "Leaflets, cards and brochures with cyan, magenta and yellow arcs on stone blocks, beside a halftone sphere"
+      },
+      "focalX": 66,
+      "focalY": 50,
+      "reviewNotes": "No text or logo. Embossing and halftones are shown as presentation; finishes still to be confirmed by PrintHub."
+    },
+    {
+      "key": "campaign-marrakech-shops-events",
+      "file": "campaign-marrakech-shops-events.webp",
+      "alt": {
+        "fr": "Roll-up, chevalet, sac, mug, livre et cartes imprimés devant la place Jemaa el-Fna et la Koutoubia au coucher du soleil",
+        "ar": "لافتة قائمة ولوحة وكيس وكوب وكتاب وبطاقات مطبوعة أمام ساحة جامع الفنا والكتبية عند الغروب",
+        "en": "Printed roll-up, A-board, bag, mug, book and cards in front of Jemaa el-Fna and the Koutoubia at sunset"
+      },
+      "focalX": 68,
+      "focalY": 55,
+      "reviewNotes": "No text or logo. Shows Jemaa el-Fna and the Koutoubia; artwork must not be mirrored for RTL."
+    },
+    {
+      "key": "campaign-large-format",
+      "file": "campaign-large-format.webp",
+      "alt": {
+        "fr": "Roll-up, panneau et imprimante grand format sortant une affiche de la Koutoubia, avec des rouleaux imprimés au sol",
+        "ar": "لافتة قائمة ولوحة وطابعة كبيرة الحجم تُخرج ملصقًا للكتبية مع لفّات مطبوعة على الأرض",
+        "en": "Roll-up, panel and a large-format printer producing a Koutoubia poster, with printed rolls on the floor"
+      },
+      "focalX": 62,
+      "focalY": 50,
+      "reviewNotes": "No text or logo. The pictured printer is illustrative; do not claim specific equipment until PrintHub confirms it."
+    },
+    {
+      "key": "campaign-apparel-identity",
+      "file": "campaign-apparel-identity.webp",
+      "alt": {
+        "fr": "T-shirts blanc et noir, gobelets et cartes tramées sur un muret, devant l'Atlas enneigé et la Koutoubia",
+        "ar": "قميصان أبيض وأسود وأكواب وبطاقات منقّطة على جدار قصير أمام الأطلس المكسوّ بالثلوج والكتبية",
+        "en": "White and black T-shirts, cups and halftone cards on a low wall, before the snowy Atlas and the Koutoubia"
+      },
+      "focalX": 64,
+      "focalY": 55,
+      "reviewNotes": "No text or logo. T-shirt colours are presentation only, not stock."
+    },
+    {
+      "key": "campaign-marrakech-souvenir-prints",
+      "file": "campaign-marrakech-souvenir-prints.webp",
+      "alt": {
+        "fr": "Livret, affiche roulée, tote bag et mug imprimés devant le pavillon de la Ménara et l'Atlas au coucher du soleil",
+        "ar": "كتيّب وملصق ملفوف وحقيبة قماشية وكوب مطبوعة أمام جناح المنارة والأطلس عند الغروب",
+        "en": "Printed booklet, rolled poster, tote bag and mug before the Menara pavilion and the Atlas at sunset"
+      },
+      "focalX": 62,
+      "focalY": 55,
+      "reviewNotes": "Held as draft: visually close to marrakech-shops-events. Five or fewer live slides recommended (NN/g)."
+    },
+    {
+      "key": "campaign-cards-leaflets-alt",
+      "file": "campaign-cards-leaflets-alt.webp",
+      "alt": {
+        "fr": "Cartes de visite blanches et noires, dépliant illustré de la Koutoubia et lanterne marocaine sur une table claire",
+        "ar": "بطاقات أعمال بيضاء وسوداء ومطوية مزيّنة بالكتبية وفانوس مغربي على طاولة فاتحة",
+        "en": "White and black business cards, a Koutoubia leaflet and a Moroccan lantern on a light table"
+      },
+      "focalX": 62,
+      "focalY": 50,
+      "reviewNotes": "Held as draft: overlaps paperworks-signature. Suitable replacement when a business-card campaign is needed."
+    },
+    {
+      "key": "client-cafe-darlina",
+      "file": "client-cafe-darlina.webp",
+      "alt": {
+        "fr": "Café Darlina",
+        "ar": "مقهى دارلينا",
+        "en": "Café Darlina"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-riad-zarina",
+      "file": "client-riad-zarina.webp",
+      "alt": {
+        "fr": "Riad Zarina",
+        "ar": "رياض زارينا",
+        "en": "Riad Zarina"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-table-safrane",
+      "file": "client-table-safrane.webp",
+      "alt": {
+        "fr": "Table Safrane",
+        "ar": "مطعم طابل سافران",
+        "en": "Table Safrane"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-ines-kaftan",
+      "file": "client-ines-kaftan.webp",
+      "alt": {
+        "fr": "Inès Kaftan",
+        "ar": "بوتيك إيناس قفطان",
+        "en": "Inès Kaftan"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-epicerie-noujoum",
+      "file": "client-epicerie-noujoum.webp",
+      "alt": {
+        "fr": "Épicerie Noujoum",
+        "ar": "بقالة نجوم",
+        "en": "Épicerie Noujoum"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-hammam-yasmine",
+      "file": "client-hammam-yasmine.webp",
+      "alt": {
+        "fr": "Hammam Yasmine",
+        "ar": "حمّام ياسمين",
+        "en": "Hammam Yasmine"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-poterie-tilwa",
+      "file": "client-poterie-tilwa.webp",
+      "alt": {
+        "fr": "Poterie Tilwa",
+        "ar": "فخّار تيلوا",
+        "en": "Poterie Tilwa"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-patisserie-kenza",
+      "file": "client-patisserie-kenza.webp",
+      "alt": {
+        "fr": "Pâtisserie Kenza",
+        "ar": "حلويات كنزة",
+        "en": "Pâtisserie Kenza"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "hero-desktop",
+      "file": "hero-desktop.webp",
+      "alt": {
+        "fr": "Bandes de papier cyan, magenta, jaune et noir déployées en éventail sur un fond ivoire texturé",
+        "ar": "شرائط ورقية بالألوان السماوي والأرجواني والأصفر والأسود منشورة على شكل مروحة فوق خلفية عاجية ناعمة الملمس",
+        "en": "Cyan, magenta, yellow and black paper strips fanned out on a textured ivory ground"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "hero-desktop-rtl",
+      "file": "hero-desktop-rtl.webp",
+      "alt": {
+        "fr": "Bandes de papier cyan, magenta, jaune et noir déployées en éventail sur un fond ivoire texturé",
+        "ar": "شرائط ورقية بالألوان السماوي والأرجواني والأصفر والأسود منشورة على شكل مروحة فوق خلفية عاجية ناعمة الملمس",
+        "en": "Cyan, magenta, yellow and black paper strips fanned out on a textured ivory ground"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "hero-mobile",
+      "file": "hero-mobile.webp",
+      "alt": {
+        "fr": "Bandes de papier cyan, magenta, jaune et noir déployées en éventail sur un fond ivoire texturé",
+        "ar": "شرائط ورقية بالألوان السماوي والأرجواني والأصفر والأسود منشورة على شكل مروحة فوق خلفية عاجية ناعمة الملمس",
+        "en": "Cyan, magenta, yellow and black paper strips fanned out on a textured ivory ground"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "hero-mobile-rtl",
+      "file": "hero-mobile-rtl.webp",
+      "alt": {
+        "fr": "Bandes de papier cyan, magenta, jaune et noir déployées en éventail sur un fond ivoire texturé",
+        "ar": "شرائط ورقية بالألوان السماوي والأرجواني والأصفر والأسود منشورة على شكل مروحة فوق خلفية عاجية ناعمة الملمس",
+        "en": "Cyan, magenta, yellow and black paper strips fanned out on a textured ivory ground"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "method-trifold-detail",
+      "file": "method-trifold-detail.webp",
+      "alt": {
+        "fr": "Dépliant trois volets ouvert avec repère de calage, gamme de contrôle CMJN et dégradé tramé",
+        "ar": "مطوية مفتوحة بثلاث طيّات مع علامة ضبط وشريط مراقبة الألوان وتدرّج منقّط",
+        "en": "Open trifold leaflet with registration mark, CMYK control strip and halftone gradient"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-promos-1",
+      "file": "product-promos-1.webp",
+      "alt": {
+        "fr": "Toutes nos offres",
+        "ar": "جميع عروضنا",
+        "en": "All our offers"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-promos-2",
+      "file": "product-promos-2.webp",
+      "alt": {
+        "fr": "T-shirts personnalisés",
+        "ar": "قمصان مخصّصة",
+        "en": "Custom T-shirts"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-promos-3",
+      "file": "product-promos-3.webp",
+      "alt": {
+        "fr": "Mugs personnalisés",
+        "ar": "أكواب مخصّصة",
+        "en": "Custom mugs"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-promos-4",
+      "file": "product-promos-4.webp",
+      "alt": {
+        "fr": "Cartes de visite",
+        "ar": "بطاقات الأعمال",
+        "en": "Business cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-cards-1",
+      "file": "product-cards-1.webp",
+      "alt": {
+        "fr": "Cartes classiques",
+        "ar": "بطاقات كلاسيكية",
+        "en": "Classic cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-cards-2",
+      "file": "product-cards-2.webp",
+      "alt": {
+        "fr": "Cartes sur mesure",
+        "ar": "بطاقات حسب الطلب",
+        "en": "Custom cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-cards-3",
+      "file": "product-cards-3.webp",
+      "alt": {
+        "fr": "Cartes avec QR code",
+        "ar": "بطاقات برمز QR",
+        "en": "QR code cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-cards-4",
+      "file": "product-cards-4.webp",
+      "alt": {
+        "fr": "Cartes gaufrées & dorées",
+        "ar": "بطاقات بارزة ومذهّبة",
+        "en": "Embossed & gilded cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-cards-5",
+      "file": "product-cards-5.webp",
+      "alt": {
+        "fr": "Cartes à tranche dorée",
+        "ar": "بطاقات بحافة ذهبية",
+        "en": "Gilt-edged cards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flyers-1",
+      "file": "product-flyers-1.webp",
+      "alt": {
+        "fr": "Flyers découpés sur mesure",
+        "ar": "منشورات بقصّ خاص",
+        "en": "Die-cut flyers"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flyers-2",
+      "file": "product-flyers-2.webp",
+      "alt": {
+        "fr": "Dépliant 2 volets à rabat",
+        "ar": "مطوية ببابين",
+        "en": "Gate-fold leaflet"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flyers-3",
+      "file": "product-flyers-3.webp",
+      "alt": {
+        "fr": "Dépliant croix",
+        "ar": "مطوية متقاطعة",
+        "en": "Cross-fold leaflet"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flyers-4",
+      "file": "product-flyers-4.webp",
+      "alt": {
+        "fr": "Dépliant accordéon",
+        "ar": "مطوية أكورديون",
+        "en": "Accordion leaflet"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-catalogues-1",
+      "file": "product-catalogues-1.webp",
+      "alt": {
+        "fr": "Brochures agrafées",
+        "ar": "كتيّبات مدبّسة",
+        "en": "Stapled brochures"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-catalogues-2",
+      "file": "product-catalogues-2.webp",
+      "alt": {
+        "fr": "Catalogues dos carré collé",
+        "ar": "كتالوجات بتجليد مربّع",
+        "en": "Perfect-bound catalogues"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-catalogues-3",
+      "file": "product-catalogues-3.webp",
+      "alt": {
+        "fr": "Rapports annuels",
+        "ar": "تقارير سنوية",
+        "en": "Annual reports"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-catalogues-4",
+      "file": "product-catalogues-4.webp",
+      "alt": {
+        "fr": "Planners & blocs-notes",
+        "ar": "مخطّطات ودفاتر ملاحظات",
+        "en": "Planners & notepads"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-stationery-1",
+      "file": "product-stationery-1.webp",
+      "alt": {
+        "fr": "Papier à en-tête & enveloppes",
+        "ar": "ورق بترويسة وأظرفة",
+        "en": "Letterheads & envelopes"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-stationery-2",
+      "file": "product-stationery-2.webp",
+      "alt": {
+        "fr": "Chemises à rabat & carnets",
+        "ar": "ملفات عرض ودفاتر فواتير",
+        "en": "Folders & invoice pads"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-stationery-3",
+      "file": "product-stationery-3.webp",
+      "alt": {
+        "fr": "Carnets personnalisés",
+        "ar": "دفاتر مخصّصة",
+        "en": "Custom notebooks"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-stationery-4",
+      "file": "product-stationery-4.webp",
+      "alt": {
+        "fr": "Calendriers & sous-mains",
+        "ar": "تقاويم ولوازم مكتب",
+        "en": "Calendars & desk pads"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-packaging-1",
+      "file": "product-packaging-1.webp",
+      "alt": {
+        "fr": "Boîtes souples",
+        "ar": "علب مرنة",
+        "en": "Folding cartons"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-packaging-2",
+      "file": "product-packaging-2.webp",
+      "alt": {
+        "fr": "Packaging alimentaire",
+        "ar": "تغليف المواد الغذائية",
+        "en": "Food packaging"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-packaging-3",
+      "file": "product-packaging-3.webp",
+      "alt": {
+        "fr": "Boîtes d’expédition",
+        "ar": "علب الشحن",
+        "en": "Shipping boxes"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-packaging-4",
+      "file": "product-packaging-4.webp",
+      "alt": {
+        "fr": "Packaging luxe",
+        "ar": "تغليف فاخر",
+        "en": "Luxury packaging"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-labels-1",
+      "file": "product-labels-1.webp",
+      "alt": {
+        "fr": "Étiquettes en rouleau",
+        "ar": "ملصقات في لفّات",
+        "en": "Roll labels"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-labels-2",
+      "file": "product-labels-2.webp",
+      "alt": {
+        "fr": "Étiquettes transparentes",
+        "ar": "ملصقات شفافة",
+        "en": "Clear labels"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-labels-3",
+      "file": "product-labels-3.webp",
+      "alt": {
+        "fr": "Stickers découpés",
+        "ar": "ملصقات بقصّ خاص",
+        "en": "Die-cut stickers"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-labels-4",
+      "file": "product-labels-4.webp",
+      "alt": {
+        "fr": "Vinyle adhésif",
+        "ar": "فينيل لاصق",
+        "en": "Adhesive vinyl"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-posters-1",
+      "file": "product-posters-1.webp",
+      "alt": {
+        "fr": "Affiches de vitrine",
+        "ar": "ملصقات الواجهات",
+        "en": "Storefront posters"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-posters-2",
+      "file": "product-posters-2.webp",
+      "alt": {
+        "fr": "Affiches grand format",
+        "ar": "ملصقات كبيرة الحجم",
+        "en": "Large-format posters"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-posters-3",
+      "file": "product-posters-3.webp",
+      "alt": {
+        "fr": "Affiches d’événement",
+        "ar": "ملصقات الفعاليات",
+        "en": "Event posters"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-posters-4",
+      "file": "product-posters-4.webp",
+      "alt": {
+        "fr": "Posters décoratifs",
+        "ar": "بوسترات ديكور",
+        "en": "Decorative posters"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rollup-1",
+      "file": "product-rollup-1.webp",
+      "alt": {
+        "fr": "Roll-up & chevalets",
+        "ar": "رول أب وحوامل إعلانية",
+        "en": "Roll-ups & A-boards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rollup-2",
+      "file": "product-rollup-2.webp",
+      "alt": {
+        "fr": "Présentoirs PLV",
+        "ar": "حوامل عرض المنتجات",
+        "en": "Retail displays"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rollup-3",
+      "file": "product-rollup-3.webp",
+      "alt": {
+        "fr": "Comptoirs d’accueil",
+        "ar": "منصّات استقبال",
+        "en": "Welcome counters"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rollup-4",
+      "file": "product-rollup-4.webp",
+      "alt": {
+        "fr": "Murs d’image & X-banners",
+        "ar": "جدران عرض وإكس بانر",
+        "en": "Backdrops & X-banners"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flexible-1",
+      "file": "product-flexible-1.webp",
+      "alt": {
+        "fr": "Bâches PVC",
+        "ar": "لافتات PVC",
+        "en": "PVC banners"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flexible-2",
+      "file": "product-flexible-2.webp",
+      "alt": {
+        "fr": "Bâches microperforées",
+        "ar": "لافتات مثقّبة",
+        "en": "Mesh banners"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flexible-3",
+      "file": "product-flexible-3.webp",
+      "alt": {
+        "fr": "Bâches textiles",
+        "ar": "لافتات نسيجية",
+        "en": "Textile banners"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-flexible-4",
+      "file": "product-flexible-4.webp",
+      "alt": {
+        "fr": "Drapeaux publicitaires",
+        "ar": "أعلام إعلانية",
+        "en": "Advertising flags"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rigid-1",
+      "file": "product-rigid-1.webp",
+      "alt": {
+        "fr": "Plaques plexiglas sur pieds",
+        "ar": "لوحات بلكسي بقواعد",
+        "en": "Acrylic plaques on feet"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rigid-2",
+      "file": "product-rigid-2.webp",
+      "alt": {
+        "fr": "Panneaux rigides",
+        "ar": "ألواح صلبة",
+        "en": "Rigid panels"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rigid-3",
+      "file": "product-rigid-3.webp",
+      "alt": {
+        "fr": "Chevalets plexiglas",
+        "ar": "حوامل بلكسي",
+        "en": "Acrylic easels"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-rigid-4",
+      "file": "product-rigid-4.webp",
+      "alt": {
+        "fr": "Stands d’exposition",
+        "ar": "أجنحة المعارض",
+        "en": "Exhibition stands"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-1",
+      "file": "product-vehicles-1.webp",
+      "alt": {
+        "fr": "Citadines",
+        "ar": "سيارات المدينة",
+        "en": "City cars"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-2",
+      "file": "product-vehicles-2.webp",
+      "alt": {
+        "fr": "Berlines",
+        "ar": "سيارات سيدان",
+        "en": "Saloon cars"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-3",
+      "file": "product-vehicles-3.webp",
+      "alt": {
+        "fr": "Fourgons",
+        "ar": "شاحنات صغيرة مغلقة",
+        "en": "Vans"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-4",
+      "file": "product-vehicles-4.webp",
+      "alt": {
+        "fr": "Pick-up",
+        "ar": "بيك أب",
+        "en": "Pick-ups"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-5",
+      "file": "product-vehicles-5.webp",
+      "alt": {
+        "fr": "Covering moto",
+        "ar": "تغليف الدراجات",
+        "en": "Motorcycle wraps"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-vehicles-6",
+      "file": "product-vehicles-6.webp",
+      "alt": {
+        "fr": "Film pour bulle de moto",
+        "ar": "فيلم لزجاج الدراجة",
+        "en": "Windscreen film"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-windows-1",
+      "file": "product-windows-1.webp",
+      "alt": {
+        "fr": "Habillage de vitrine",
+        "ar": "تغليف الواجهات",
+        "en": "Shopfront graphics"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-windows-2",
+      "file": "product-windows-2.webp",
+      "alt": {
+        "fr": "Vinyle microperforé",
+        "ar": "فينيل مثقّب",
+        "en": "Perforated vinyl"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-windows-3",
+      "file": "product-windows-3.webp",
+      "alt": {
+        "fr": "Film dépoli",
+        "ar": "فيلم مصنفر",
+        "en": "Frosted film"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-windows-4",
+      "file": "product-windows-4.webp",
+      "alt": {
+        "fr": "Vitrophanie décorative",
+        "ar": "زخرفة الزجاج",
+        "en": "Decorative window film"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-souvenirs-1",
+      "file": "product-souvenirs-1.webp",
+      "alt": {
+        "fr": "Magnets photo",
+        "ar": "مغناطيس بالصور",
+        "en": "Photo magnets"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-souvenirs-2",
+      "file": "product-souvenirs-2.webp",
+      "alt": {
+        "fr": "Cartes postales",
+        "ar": "بطاقات بريدية",
+        "en": "Postcards"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-souvenirs-3",
+      "file": "product-souvenirs-3.webp",
+      "alt": {
+        "fr": "Cadres photo",
+        "ar": "إطارات صور",
+        "en": "Photo frames"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-souvenirs-4",
+      "file": "product-souvenirs-4.webp",
+      "alt": {
+        "fr": "Collages photo",
+        "ar": "كولاج صور",
+        "en": "Photo collages"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-goodies-1",
+      "file": "product-goodies-1.webp",
+      "alt": {
+        "fr": "Stylos personnalisés",
+        "ar": "أقلام مخصّصة",
+        "en": "Custom pens"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-goodies-2",
+      "file": "product-goodies-2.webp",
+      "alt": {
+        "fr": "Porte-clés",
+        "ar": "حمّالات مفاتيح",
+        "en": "Key rings"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-goodies-3",
+      "file": "product-goodies-3.webp",
+      "alt": {
+        "fr": "Gourdes & bouteilles",
+        "ar": "قوارير وعبوات ماء",
+        "en": "Bottles & flasks"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "product-goodies-4",
+      "file": "product-goodies-4.webp",
+      "alt": {
+        "fr": "Coffrets d’entreprise",
+        "ar": "أطقم هدايا الشركات",
+        "en": "Corporate gift sets"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-librairie-atlas",
+      "file": "client-librairie-atlas.webp",
+      "alt": {
+        "fr": "Librairie Atlas",
+        "ar": "مكتبة أطلس",
+        "en": "Librairie Atlas"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-zellij-studio",
+      "file": "client-zellij-studio.webp",
+      "alt": {
+        "fr": "Zellij Studio",
+        "ar": "ستوديو الزليج",
+        "en": "Zellij Studio"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-boulangerie-nour",
+      "file": "client-boulangerie-nour.webp",
+      "alt": {
+        "fr": "Boulangerie Nour",
+        "ar": "مخبزة نور",
+        "en": "Boulangerie Nour"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-argan-dore",
+      "file": "client-argan-dore.webp",
+      "alt": {
+        "fr": "Argan Doré",
+        "ar": "أركان دوري",
+        "en": "Argan Doré"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-jardin-lalla",
+      "file": "client-jardin-lalla.webp",
+      "alt": {
+        "fr": "Jardin Lalla",
+        "ar": "حديقة لالة",
+        "en": "Jardin Lalla"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-fanous-deco",
+      "file": "client-fanous-deco.webp",
+      "alt": {
+        "fr": "Fanous Déco",
+        "ar": "فانوس ديكو",
+        "en": "Fanous Déco"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-maison-naana",
+      "file": "client-maison-naana.webp",
+      "alt": {
+        "fr": "Maison Naâna",
+        "ar": "دار النعناع",
+        "en": "Maison Naâna"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-atlas-trek",
+      "file": "client-atlas-trek.webp",
+      "alt": {
+        "fr": "Atlas Trek",
+        "ar": "أطلس تريك",
+        "en": "Atlas Trek"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-pharmacie-al-amal",
+      "file": "client-pharmacie-al-amal.webp",
+      "alt": {
+        "fr": "Pharmacie Al Amal",
+        "ar": "صيدلية الأمل",
+        "en": "Pharmacie Al Amal"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-tapis-ait-tazra",
+      "file": "client-tapis-ait-tazra.webp",
+      "alt": {
+        "fr": "Tapis Aït Tazra",
+        "ar": "زرابي آيت تازرة",
+        "en": "Tapis Aït Tazra"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-sahara-auto",
+      "file": "client-sahara-auto.webp",
+      "alt": {
+        "fr": "Sahara Auto",
+        "ar": "صحراء أوطو",
+        "en": "Sahara Auto"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-academie-alif",
+      "file": "client-academie-alif.webp",
+      "alt": {
+        "fr": "Académie Alif",
+        "ar": "أكاديمية ألف",
+        "en": "Académie Alif"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-epices-kammoun",
+      "file": "client-epices-kammoun.webp",
+      "alt": {
+        "fr": "Épices Kammoun",
+        "ar": "توابل الكمون",
+        "en": "Épices Kammoun"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-bijoux-fiddah",
+      "file": "client-bijoux-fiddah.webp",
+      "alt": {
+        "fr": "Bijoux Fiddah",
+        "ar": "مجوهرات فضة",
+        "en": "Bijoux Fiddah"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-oasis-club",
+      "file": "client-oasis-club.webp",
+      "alt": {
+        "fr": "Oasis Club",
+        "ar": "نادي الواحة",
+        "en": "Oasis Club"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "client-menara-immobilier",
+      "file": "client-menara-immobilier.webp",
+      "alt": {
+        "fr": "Menara Immobilier",
+        "ar": "منارة للعقار",
+        "en": "Menara Immobilier"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": ""
+    },
+    {
+      "key": "service-signage",
+      "file": "service-signage.webp",
+      "alt": {
+        "fr": "Enseigne en lettres métalliques rétroéclairées au-dessus d’une boutique élégante au crépuscule",
+        "ar": "لافتة بحروف معدنية مضاءة من الخلف فوق متجر أنيق عند الغروب",
+        "en": "Backlit metal letter sign above an elegant boutique at dusk"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-signage-acrylic",
+      "file": "service-signage-acrylic.webp",
+      "alt": {
+        "fr": "Panneau en plexiglas imprimé de vagues cyan, magenta et jaune sur un comptoir en marbre",
+        "ar": "لوحة من البليكسيغلاس مطبوعة بموجات سماوية وأرجوانية وصفراء على منضدة رخامية",
+        "en": "Acrylic panel printed with cyan, magenta and yellow waves on a marble counter"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-large-format",
+      "file": "service-large-format.webp",
+      "alt": {
+        "fr": "Bâche grand format imprimée sortant d’un traceur dans un atelier lumineux",
+        "ar": "لافتة كبيرة مطبوعة تخرج من طابعة عريضة في ورشة مضيئة",
+        "en": "Large-format banner coming out of a wide printer in a bright workshop"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-commercial-print",
+      "file": "service-commercial-print.webp",
+      "alt": {
+        "fr": "Cartes de visite, dépliant, flyer et brochure imprimés posés sur un lin beige",
+        "ar": "بطاقات أعمال ومطوية ومنشور وكتيّب مطبوعة على قماش كتان بلون البيج",
+        "en": "Printed business cards, leaflet, flyer and brochure on beige linen"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-packaging",
+      "file": "service-packaging.webp",
+      "alt": {
+        "fr": "Coffret, boîte kraft, bocaux étiquetés et rouleau d’étiquettes personnalisés",
+        "ar": "علبة هدايا وعلبة كرافت وبرطمانات بملصقات ولفافة ملصقات مخصّصة",
+        "en": "Gift box, kraft box, labelled jars and a roll of custom labels"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-textile",
+      "file": "service-textile.webp",
+      "alt": {
+        "fr": "T-shirts, casquette, tote bag et sac en papier imprimés dans une boutique claire",
+        "ar": "قمصان وقبعة وحقيبة قماشية وكيس ورقي مطبوعة في متجر مضيء",
+        "en": "Printed T-shirts, cap, tote bag and paper bag in a bright boutique"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-vehicles",
+      "file": "service-vehicles.webp",
+      "alt": {
+        "fr": "Utilitaire habillé de vagues colorées devant une vitrine décorée",
+        "ar": "سيارة نفعية مغلّفة بموجات ملوّنة أمام واجهة مزيّنة",
+        "en": "Van wrapped in colourful waves in front of a decorated shop window"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-design",
+      "file": "service-design.webp",
+      "alt": {
+        "fr": "Bureau de graphiste avec écran, épreuves avec traits de coupe, nuancier et loupe",
+        "ar": "مكتب مصمم غرافيك مع شاشة وبروفات بعلامات القص ودليل ألوان وعدسة",
+        "en": "Graphic designer’s desk with screen, proofs with crop marks, swatch fan and loupe"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-events",
+      "file": "service-events.webp",
+      "alt": {
+        "fr": "Stand d’exposition avec roll-ups, mur incurvé et comptoir imprimés",
+        "ar": "جناح معرض مع لافتات رول أب وجدار منحني ومنضدة مطبوعة",
+        "en": "Exhibition stand with roll-ups, curved wall and printed counter"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-photo",
+      "file": "service-photo.webp",
+      "alt": {
+        "fr": "Tirage encadré, toile sur chevalet et album photo ouvert sur un buffet en bois",
+        "ar": "صورة مؤطرة ولوحة قماشية على حامل وألبوم صور مفتوح على خزانة خشبية",
+        "en": "Framed print, canvas on an easel and open photo album on a wooden sideboard"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    },
+    {
+      "key": "service-goodies",
+      "file": "service-goodies.webp",
+      "alt": {
+        "fr": "Mug, stylo, porte-clés, carnet, gourde et clé USB personnalisés",
+        "ar": "كوب وقلم وحامل مفاتيح ودفتر وقارورة ومفتاح USB مخصّصة",
+        "en": "Custom mug, pen, keyring, notebook, bottle and USB key"
+      },
+      "focalX": 50,
+      "focalY": 50,
+      "reviewNotes": "Illustration générée par IA, à remplacer par une photo réelle de l’atelier."
+    }
+  ],
+  "categories": [
+    {
+      "key": "flyers",
+      "title": {
+        "fr": "Flyers",
+        "ar": "منشورات إعلانية",
+        "en": "Flyers"
+      },
+      "description": {
+        "fr": "Flyers et tracts pour vos annonces, événements et points de vente.",
+        "ar": "منشورات إعلانية لإعلاناتكم وفعالياتكم ونقاط البيع.",
+        "en": "Flyers for announcements, events and points of sale."
+      },
+      "service": "commercial-print",
+      "gallery": [
+        "flyers-tabletop"
+      ]
+    },
+    {
+      "key": "brochures",
+      "title": {
+        "fr": "Brochures & dépliants",
+        "ar": "كتيّبات ومطويات",
+        "en": "Brochures & leaflets"
+      },
+      "description": {
+        "fr": "Dépliants à volets et brochures pour présenter une offre en détail.",
+        "ar": "مطويات وكتيّبات لعرض خدماتكم بالتفصيل.",
+        "en": "Folded leaflets and brochures to present an offer in detail."
+      },
+      "service": "commercial-print",
+      "gallery": [
+        "brochures-showcase",
+        "brochures-trifold-open"
+      ]
+    },
+    {
+      "key": "business-cards",
+      "title": {
+        "fr": "Cartes de visite",
+        "ar": "بطاقات أعمال",
+        "en": "Business cards"
+      },
+      "description": {
+        "fr": "Cartes de visite en plusieurs mises en page, fonds et finitions.",
+        "ar": "بطاقات أعمال بتصاميم وخلفيات وتشطيبات متعددة.",
+        "en": "Business cards in several layouts, backgrounds and finishes."
+      },
+      "service": "commercial-print",
+      "gallery": [
+        "business-cards-embossed",
+        "business-cards-six-designs-a",
+        "business-cards-six-designs-b",
+        "business-cards-four-designs"
+      ]
+    },
+    {
+      "key": "coffee-packaging",
+      "title": {
+        "fr": "Packaging café & étiquettes",
+        "ar": "تغليف القهوة والملصقات",
+        "en": "Coffee packaging & labels"
+      },
+      "description": {
+        "fr": "Sachets, étiquettes et autocollants en rouleau pour torréfacteurs et cafés.",
+        "ar": "أكياس وملصقات ولفّات لاصقة للمحامص والمقاهي.",
+        "en": "Pouches, labels and sticker rolls for roasters and cafés."
+      },
+      "service": "packaging-labels",
+      "gallery": [
+        "coffee-packaging-koutoubia",
+        "coffee-packaging-kraft-tabs",
+        "coffee-packaging-pouches-tag",
+        "coffee-packaging-kraft-black"
+      ]
+    },
+    {
+      "key": "paper-bags",
+      "title": {
+        "fr": "Sacs en papier",
+        "ar": "أكياس ورقية",
+        "en": "Paper shopping bags"
+      },
+      "description": {
+        "fr": "Sacs à poignées personnalisés pour boutiques et événements.",
+        "ar": "أكياس بمقابض مخصّصة للمتاجر والفعاليات.",
+        "en": "Custom handled bags for shops and events."
+      },
+      "service": "bags-textile",
+      "gallery": [
+        "paper-bags-pair",
+        "paper-bags-trio",
+        "paper-bags-angled",
+        "paper-bags-petal-mark"
+      ]
+    },
+    {
+      "key": "apparel",
+      "title": {
+        "fr": "T-shirts & textile",
+        "ar": "قمصان ونسيج",
+        "en": "T-shirts & apparel"
+      },
+      "description": {
+        "fr": "T-shirts et textiles imprimés pour équipes et événements.",
+        "ar": "قمصان ومنسوجات مطبوعة للفرق والفعاليات.",
+        "en": "Printed T-shirts and apparel for teams and events."
+      },
+      "service": "bags-textile",
+      "gallery": [
+        "tshirts-folded"
+      ]
+    },
+    {
+      "key": "signage",
+      "title": {
+        "fr": "Signalétique & panneaux",
+        "ar": "تشوير ولوحات",
+        "en": "Signage & display panels"
+      },
+      "description": {
+        "fr": "Panneaux muraux, chevalets de comptoir et totems d'orientation.",
+        "ar": "لوحات جدارية ولوحات مكتبية ولوحات توجيه.",
+        "en": "Wall panels, counter signs and wayfinding stands."
+      },
+      "service": "signage",
+      "gallery": [
+        "signage-acrylic-wall",
+        "signage-wayfinding-stand",
+        "signage-petal-mark"
+      ]
+    },
+    {
+      "key": "coffee-cups",
+      "title": {
+        "fr": "Gobelets café",
+        "ar": "أكواب القهوة",
+        "en": "Coffee cups"
+      },
+      "description": {
+        "fr": "Gobelets à emporter et manchons imprimés.",
+        "ar": "أكواب للمشروبات الجاهزة وأغلفة مطبوعة.",
+        "en": "Printed takeaway cups and sleeves."
+      },
+      "service": "packaging-labels",
+      "gallery": [
+        "coffee-cups-takeaway"
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "key": "packaging-brand-identity",
+      "type": "collection",
+      "status": "published",
+      "title": {
+        "fr": "Votre marque, jusque dans l'emballage.",
+        "ar": "علامتكم حاضرة حتى في التغليف.",
+        "en": "Your brand, right down to the packaging."
+      },
+      "shortLabel": {
+        "fr": "Packaging",
+        "ar": "التغليف",
+        "en": "Packaging"
+      },
+      "kicker": {
+        "fr": "Packaging",
+        "ar": "التغليف",
+        "en": "Packaging"
+      },
+      "description": {
+        "fr": "Sachets, sacs, boîtes et étiquettes en rouleau, imprimés aux couleurs de votre identité.",
+        "ar": "أكياس وعلب وملصقات في لفّات، مطبوعة بألوان هويتكم.",
+        "en": "Pouches, bags, boxes and roll labels printed in your brand colours."
+      },
+      "ctaLabel": {
+        "fr": "Voir le packaging",
+        "ar": "اكتشفوا التغليف",
+        "en": "See packaging"
+      },
+      "destination": {
+        "kind": "collection",
+        "slug": "coffee-packaging"
+      },
+      "image": "campaign-packaging-brand-identity"
+    },
+    {
+      "key": "paperworks-signature",
+      "type": "collection",
+      "status": "published",
+      "title": {
+        "fr": "Le papier comme signature.",
+        "ar": "الورق توقيعكم الخاص.",
+        "en": "Paper as a signature."
+      },
+      "shortLabel": {
+        "fr": "Imprimés",
+        "ar": "المطبوعات",
+        "en": "Print"
+      },
+      "kicker": {
+        "fr": "Imprimés",
+        "ar": "المطبوعات",
+        "en": "Print"
+      },
+      "description": {
+        "fr": "Cartes, dépliants et brochures pensés pour être gardés.",
+        "ar": "بطاقات ومطويات وكتيّبات مصمّمة ليُحتفظ بها.",
+        "en": "Cards, leaflets and brochures designed to be kept."
+      },
+      "ctaLabel": {
+        "fr": "Voir les brochures",
+        "ar": "اكتشفوا الكتيّبات",
+        "en": "See brochures"
+      },
+      "destination": {
+        "kind": "collection",
+        "slug": "brochures"
+      },
+      "image": "campaign-paperworks-signature"
+    },
+    {
+      "key": "marrakech-shops-events",
+      "type": "news",
+      "status": "published",
+      "title": {
+        "fr": "De la place à la vitrine.",
+        "ar": "من الساحة إلى الواجهة.",
+        "en": "From the square to the shopfront."
+      },
+      "shortLabel": {
+        "fr": "Commerces",
+        "ar": "المتاجر",
+        "en": "Shops"
+      },
+      "kicker": {
+        "fr": "Commerces & événements",
+        "ar": "المتاجر والفعاليات",
+        "en": "Shops & events"
+      },
+      "description": {
+        "fr": "Roll-up, chevalets, sacs et supports imprimés pour faire voir votre enseigne à Marrakech.",
+        "ar": "لافتات قائمة ولوحات وأكياس ومطبوعات تُبرز علامتكم في مراكش.",
+        "en": "Roll-ups, A-boards, bags and printed media that get your brand seen in Marrakech."
+      },
+      "ctaLabel": {
+        "fr": "Voir la signalétique",
+        "ar": "اكتشفوا التشوير",
+        "en": "See signage"
+      },
+      "destination": {
+        "kind": "collection",
+        "slug": "signage"
+      },
+      "image": "campaign-marrakech-shops-events"
+    },
+    {
+      "key": "large-format",
+      "type": "service",
+      "status": "published",
+      "title": {
+        "fr": "Voir grand, sans perdre le détail.",
+        "ar": "رؤية كبيرة دون إغفال التفاصيل.",
+        "en": "Think big, keep the detail."
+      },
+      "shortLabel": {
+        "fr": "Grand format",
+        "ar": "الطباعة الكبيرة",
+        "en": "Large format"
+      },
+      "kicker": {
+        "fr": "Grand format",
+        "ar": "الطباعة كبيرة الحجم",
+        "en": "Large format"
+      },
+      "description": {
+        "fr": "Roll-up, panneaux et bâches imprimés pour l'intérieur et l'extérieur.",
+        "ar": "لافتات قائمة ولوحات ولافتات قماشية للداخل والخارج.",
+        "en": "Roll-ups, panels and banners printed for indoor and outdoor use."
+      },
+      "ctaLabel": {
+        "fr": "Demander un devis",
+        "ar": "اطلبوا عرض سعر",
+        "en": "Request a quote"
+      },
+      "destination": {
+        "kind": "quote"
+      },
+      "image": "campaign-large-format"
+    },
+    {
+      "key": "apparel-identity",
+      "type": "collection",
+      "status": "published",
+      "title": {
+        "fr": "Une identité qui se porte.",
+        "ar": "هوية تُرتدى.",
+        "en": "An identity you can wear."
+      },
+      "shortLabel": {
+        "fr": "Textile",
+        "ar": "النسيج",
+        "en": "Apparel"
+      },
+      "kicker": {
+        "fr": "Textile & objets",
+        "ar": "النسيج والأدوات",
+        "en": "Apparel & objects"
+      },
+      "description": {
+        "fr": "T-shirts, gobelets et cartes réunis sous une même ligne graphique.",
+        "ar": "قمصان وأكواب وبطاقات بخط بصري واحد.",
+        "en": "T-shirts, cups and cards under one graphic line."
+      },
+      "ctaLabel": {
+        "fr": "Voir le textile",
+        "ar": "اكتشفوا النسيج",
+        "en": "See apparel"
+      },
+      "destination": {
+        "kind": "collection",
+        "slug": "apparel"
+      },
+      "image": "campaign-apparel-identity"
+    },
+    {
+      "key": "marrakech-souvenir-prints",
+      "type": "collection",
+      "status": "draft",
+      "title": {
+        "fr": "Des imprimés qui racontent Marrakech.",
+        "ar": "مطبوعات تحكي مراكش.",
+        "en": "Prints that tell Marrakech."
+      },
+      "shortLabel": {
+        "fr": "Marrakech",
+        "ar": "مراكش",
+        "en": "Marrakech"
+      },
+      "kicker": {
+        "fr": "Éditions",
+        "ar": "إصدارات",
+        "en": "Editions"
+      },
+      "description": {
+        "fr": "Livrets, affiches et sacs imprimés avec soin.",
+        "ar": "كتيّبات وملصقات وأكياس مطبوعة بعناية.",
+        "en": "Booklets, posters and bags printed with care."
+      },
+      "ctaLabel": {
+        "fr": "Voir le catalogue",
+        "ar": "اكتشفوا الكتالوج",
+        "en": "See the catalogue"
+      },
+      "destination": {
+        "kind": "catalogue"
+      },
+      "image": "campaign-marrakech-souvenir-prints"
+    },
+    {
+      "key": "cards-leaflets-alt",
+      "type": "collection",
+      "status": "draft",
+      "title": {
+        "fr": "Des cartes qui restent en main.",
+        "ar": "بطاقات تبقى في اليد.",
+        "en": "Cards that stay in hand."
+      },
+      "shortLabel": {
+        "fr": "Cartes",
+        "ar": "البطاقات",
+        "en": "Cards"
+      },
+      "kicker": {
+        "fr": "Cartes & dépliants",
+        "ar": "البطاقات والمطويات",
+        "en": "Cards & leaflets"
+      },
+      "description": {
+        "fr": "Cartes de visite et dépliants aux couleurs de votre marque.",
+        "ar": "بطاقات أعمال ومطويات بألوان علامتكم.",
+        "en": "Business cards and leaflets in your brand colours."
+      },
+      "ctaLabel": {
+        "fr": "Voir les cartes",
+        "ar": "اكتشفوا البطاقات",
+        "en": "See cards"
+      },
+      "destination": {
+        "kind": "collection",
+        "slug": "business-cards"
+      },
+      "image": "campaign-cards-leaflets-alt"
+    }
+  ],
+  "clients": [
+    {
+      "key": "fixture-cafe-darlina",
+      "name": "Café Darlina",
+      "label": {
+        "fr": "Café Darlina",
+        "ar": "مقهى دارلينا",
+        "en": "Café Darlina"
+      },
+      "logo": "client-cafe-darlina",
+      "opticalScale": 1.0,
+      "featured": true,
+      "website": "https://example.com/"
+    },
+    {
+      "key": "fixture-riad-zarina",
+      "name": "Riad Zarina",
+      "label": {
+        "fr": "Riad Zarina",
+        "ar": "رياض زارينا",
+        "en": "Riad Zarina"
+      },
+      "logo": "client-riad-zarina",
+      "opticalScale": 1.0,
+      "featured": true,
+      "website": "https://example.com/"
+    },
+    {
+      "key": "fixture-table-safrane",
+      "name": "Table Safrane",
+      "label": {
+        "fr": "Table Safrane",
+        "ar": "مطعم طابل سافران",
+        "en": "Table Safrane"
+      },
+      "logo": "client-table-safrane",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-ines-kaftan",
+      "name": "Inès Kaftan",
+      "label": {
+        "fr": "Inès Kaftan",
+        "ar": "بوتيك إيناس قفطان",
+        "en": "Inès Kaftan"
+      },
+      "logo": "client-ines-kaftan",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-epicerie-noujoum",
+      "name": "Épicerie Noujoum",
+      "label": {
+        "fr": "Épicerie Noujoum",
+        "ar": "بقالة نجوم",
+        "en": "Épicerie Noujoum"
+      },
+      "logo": "client-epicerie-noujoum",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-hammam-yasmine",
+      "name": "Hammam Yasmine",
+      "label": {
+        "fr": "Hammam Yasmine",
+        "ar": "حمّام ياسمين",
+        "en": "Hammam Yasmine"
+      },
+      "logo": "client-hammam-yasmine",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-poterie-tilwa",
+      "name": "Poterie Tilwa",
+      "label": {
+        "fr": "Poterie Tilwa",
+        "ar": "فخّار تيلوا",
+        "en": "Poterie Tilwa"
+      },
+      "logo": "client-poterie-tilwa",
+      "opticalScale": 0.96,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-patisserie-kenza",
+      "name": "Pâtisserie Kenza",
+      "label": {
+        "fr": "Pâtisserie Kenza",
+        "ar": "حلويات كنزة",
+        "en": "Pâtisserie Kenza"
+      },
+      "logo": "client-patisserie-kenza",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-librairie-atlas",
+      "name": "Librairie Atlas",
+      "label": {
+        "fr": "Librairie Atlas",
+        "ar": "مكتبة أطلس",
+        "en": "Librairie Atlas"
+      },
+      "logo": "client-librairie-atlas",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-zellij-studio",
+      "name": "Zellij Studio",
+      "label": {
+        "fr": "Zellij Studio",
+        "ar": "ستوديو الزليج",
+        "en": "Zellij Studio"
+      },
+      "logo": "client-zellij-studio",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-boulangerie-nour",
+      "name": "Boulangerie Nour",
+      "label": {
+        "fr": "Boulangerie Nour",
+        "ar": "مخبزة نور",
+        "en": "Boulangerie Nour"
+      },
+      "logo": "client-boulangerie-nour",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-argan-dore",
+      "name": "Argan Doré",
+      "label": {
+        "fr": "Argan Doré",
+        "ar": "أركان دوري",
+        "en": "Argan Doré"
+      },
+      "logo": "client-argan-dore",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-jardin-lalla",
+      "name": "Jardin Lalla",
+      "label": {
+        "fr": "Jardin Lalla",
+        "ar": "حديقة لالة",
+        "en": "Jardin Lalla"
+      },
+      "logo": "client-jardin-lalla",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-fanous-deco",
+      "name": "Fanous Déco",
+      "label": {
+        "fr": "Fanous Déco",
+        "ar": "فانوس ديكو",
+        "en": "Fanous Déco"
+      },
+      "logo": "client-fanous-deco",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-maison-naana",
+      "name": "Maison Naâna",
+      "label": {
+        "fr": "Maison Naâna",
+        "ar": "دار النعناع",
+        "en": "Maison Naâna"
+      },
+      "logo": "client-maison-naana",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-atlas-trek",
+      "name": "Atlas Trek",
+      "label": {
+        "fr": "Atlas Trek",
+        "ar": "أطلس تريك",
+        "en": "Atlas Trek"
+      },
+      "logo": "client-atlas-trek",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-pharmacie-al-amal",
+      "name": "Pharmacie Al Amal",
+      "label": {
+        "fr": "Pharmacie Al Amal",
+        "ar": "صيدلية الأمل",
+        "en": "Pharmacie Al Amal"
+      },
+      "logo": "client-pharmacie-al-amal",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-tapis-ait-tazra",
+      "name": "Tapis Aït Tazra",
+      "label": {
+        "fr": "Tapis Aït Tazra",
+        "ar": "زرابي آيت تازرة",
+        "en": "Tapis Aït Tazra"
+      },
+      "logo": "client-tapis-ait-tazra",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-sahara-auto",
+      "name": "Sahara Auto",
+      "label": {
+        "fr": "Sahara Auto",
+        "ar": "صحراء أوطو",
+        "en": "Sahara Auto"
+      },
+      "logo": "client-sahara-auto",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-academie-alif",
+      "name": "Académie Alif",
+      "label": {
+        "fr": "Académie Alif",
+        "ar": "أكاديمية ألف",
+        "en": "Académie Alif"
+      },
+      "logo": "client-academie-alif",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-epices-kammoun",
+      "name": "Épices Kammoun",
+      "label": {
+        "fr": "Épices Kammoun",
+        "ar": "توابل الكمون",
+        "en": "Épices Kammoun"
+      },
+      "logo": "client-epices-kammoun",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-bijoux-fiddah",
+      "name": "Bijoux Fiddah",
+      "label": {
+        "fr": "Bijoux Fiddah",
+        "ar": "مجوهرات فضة",
+        "en": "Bijoux Fiddah"
+      },
+      "logo": "client-bijoux-fiddah",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-oasis-club",
+      "name": "Oasis Club",
+      "label": {
+        "fr": "Oasis Club",
+        "ar": "نادي الواحة",
+        "en": "Oasis Club"
+      },
+      "logo": "client-oasis-club",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    },
+    {
+      "key": "fixture-menara-immobilier",
+      "name": "Menara Immobilier",
+      "label": {
+        "fr": "Menara Immobilier",
+        "ar": "منارة للعقار",
+        "en": "Menara Immobilier"
+      },
+      "logo": "client-menara-immobilier",
+      "opticalScale": 1.0,
+      "featured": false,
+      "website": null
+    }
+  ],
+  "menu": [
+    {
+      "title": {
+        "fr": "Supers promos",
+        "ar": "عروض مميّزة",
+        "en": "Special offers"
+      },
+      "icon": "promo",
+      "image": "product-promos-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Offres du moment",
+            "ar": "عروض الساعة",
+            "en": "Current offers"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Toutes nos offres",
+                "ar": "جميع عروضنا",
+                "en": "All our offers"
+              },
+              "description": {
+                "fr": "Roll-up, dépliants, cartes, affiches : demandez les offres en cours pour votre projet.",
+                "ar": "رول أب ومطويات وبطاقات وملصقات: اسألوا عن العروض الحالية لمشروعكم.",
+                "en": "Roll-ups, leaflets, cards, posters: ask about the current offers for your project."
+              },
+              "image": "product-promos-1"
+            },
+            {
+              "label": {
+                "fr": "T-shirts personnalisés",
+                "ar": "قمصان مخصّصة",
+                "en": "Custom T-shirts"
+              },
+              "description": {
+                "fr": "Des T-shirts clairs ou foncés imprimés à vos couleurs, pour l’équipe ou l’événement.",
+                "ar": "قمصان فاتحة أو داكنة مطبوعة بألوانكم، للفريق أو للمناسبات.",
+                "en": "Light or dark T-shirts printed in your colours, for a team or an event."
+              },
+              "image": "product-promos-2",
+              "page": {
+                "collection": "categories",
+                "key": "apparel"
+              },
+              "badge": {
+                "fr": "Promo",
+                "ar": "عرض",
+                "en": "Offer"
+              }
+            },
+            {
+              "label": {
+                "fr": "Mugs personnalisés",
+                "ar": "أكواب مخصّصة",
+                "en": "Custom mugs"
+              },
+              "description": {
+                "fr": "Votre visuel sur un mug blanc ou noir, à offrir ou à garder au bureau.",
+                "ar": "تصميمكم على كوب أبيض أو أسود، للإهداء أو للمكتب.",
+                "en": "Your design on a white or black mug, to give away or keep at the office."
+              },
+              "image": "product-promos-3",
+              "badge": {
+                "fr": "Promo",
+                "ar": "عرض",
+                "en": "Offer"
+              }
+            },
+            {
+              "label": {
+                "fr": "Cartes de visite",
+                "ar": "بطاقات الأعمال",
+                "en": "Business cards"
+              },
+              "description": {
+                "fr": "Rectangulaires, rondes, dorées ou en relief : des cartes qui sortent du lot.",
+                "ar": "مستطيلة أو دائرية أو مذهّبة أو بارزة: بطاقات تلفت الأنظار.",
+                "en": "Rectangular, round, gilded or embossed: cards that stand out."
+              },
+              "image": "product-promos-4",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              },
+              "badge": {
+                "fr": "Promo",
+                "ar": "عرض",
+                "en": "Offer"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Cartes de visite",
+        "ar": "بطاقات الأعمال",
+        "en": "Business cards"
+      },
+      "icon": "card",
+      "image": "product-cards-5",
+      "groups": [
+        {
+          "title": {
+            "fr": "Collections",
+            "ar": "المجموعات",
+            "en": "Collections"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Cartes classiques",
+                "ar": "بطاقات كلاسيكية",
+                "en": "Classic cards"
+              },
+              "description": {
+                "fr": "Recto verso, claires ou sombres : l’essentiel de votre activité, avec élégance.",
+                "ar": "بوجهين، فاتحة أو داكنة: أهمّ ما في نشاطكم بأناقة.",
+                "en": "Double-sided, light or dark: the essentials of your business, elegantly put."
+              },
+              "image": "product-cards-1",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              }
+            },
+            {
+              "label": {
+                "fr": "Cartes sur mesure",
+                "ar": "بطاقات حسب الطلب",
+                "en": "Custom cards"
+              },
+              "description": {
+                "fr": "Un univers graphique propre à chaque métier, du spa à l’immobilier.",
+                "ar": "هوية بصرية خاصة بكل مهنة، من السبا إلى العقار.",
+                "en": "A look of its own for every trade, from spas to real estate."
+              },
+              "image": "product-cards-2",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              }
+            },
+            {
+              "label": {
+                "fr": "Cartes avec QR code",
+                "ar": "بطاقات برمز QR",
+                "en": "QR code cards"
+              },
+              "description": {
+                "fr": "Un scan suffit pour retrouver votre site ou vos coordonnées.",
+                "ar": "مسحة واحدة تكفي للوصول إلى موقعكم أو بيانات الاتصال بكم.",
+                "en": "One scan leads to your website or contact details."
+              },
+              "image": "product-cards-3",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Finitions premium",
+            "ar": "تشطيبات راقية",
+            "en": "Premium finishes"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Cartes gaufrées & dorées",
+                "ar": "بطاقات بارزة ومذهّبة",
+                "en": "Embossed & gilded cards"
+              },
+              "description": {
+                "fr": "Un motif en relief et une touche d’or, à voir comme à toucher.",
+                "ar": "زخرفة بارزة ولمسة ذهبية، للعين واللمس معًا.",
+                "en": "A raised pattern and a touch of gold, made to be seen and felt."
+              },
+              "image": "product-cards-4",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              }
+            },
+            {
+              "label": {
+                "fr": "Cartes à tranche dorée",
+                "ar": "بطاقات بحافة ذهبية",
+                "en": "Gilt-edged cards"
+              },
+              "description": {
+                "fr": "Un fond profond et une tranche dorée pour une première impression marquante.",
+                "ar": "خلفية عميقة وحافة ذهبية لانطباع أول لا يُنسى.",
+                "en": "A deep background and gilt edge for a memorable first impression."
+              },
+              "image": "product-cards-5",
+              "page": {
+                "collection": "categories",
+                "key": "business-cards"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Flyers & Dépliants",
+        "ar": "منشورات ومطويات",
+        "en": "Flyers & leaflets"
+      },
+      "icon": "leaflet",
+      "image": "product-flyers-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Flyers",
+            "ar": "المنشورات",
+            "en": "Flyers"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Flyers découpés sur mesure",
+                "ar": "منشورات بقصّ خاص",
+                "en": "Die-cut flyers"
+              },
+              "description": {
+                "fr": "Une découpe à la forme de votre idée, pour un flyer que l’on garde en main.",
+                "ar": "قصّ على شكل فكرتكم، لمنشور يحتفظ به الجميع.",
+                "en": "Cut to the shape of your idea, for a flyer people hold on to."
+              },
+              "image": "product-flyers-1",
+              "page": {
+                "collection": "categories",
+                "key": "flyers"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Dépliants",
+            "ar": "المطويات",
+            "en": "Leaflets"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Dépliant 2 volets à rabat",
+                "ar": "مطوية ببابين",
+                "en": "Gate-fold leaflet"
+              },
+              "description": {
+                "fr": "Deux rabats s’ouvrent comme une porte sur votre offre.",
+                "ar": "جناحان ينفتحان كالباب على عرضكم.",
+                "en": "Two flaps open like a door onto your offer."
+              },
+              "image": "product-flyers-2",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            },
+            {
+              "label": {
+                "fr": "Dépliant croix",
+                "ar": "مطوية متقاطعة",
+                "en": "Cross-fold leaflet"
+              },
+              "description": {
+                "fr": "Compact une fois plié, généreux une fois ouvert.",
+                "ar": "صغيرة عند الطيّ، واسعة عند الفتح.",
+                "en": "Compact when folded, generous when open."
+              },
+              "image": "product-flyers-3",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            },
+            {
+              "label": {
+                "fr": "Dépliant accordéon",
+                "ar": "مطوية أكورديون",
+                "en": "Accordion leaflet"
+              },
+              "description": {
+                "fr": "Plusieurs volets pour dérouler votre histoire, étape par étape.",
+                "ar": "عدة طيّات تروي قصتكم خطوة بخطوة.",
+                "en": "Several panels that unfold your story step by step."
+              },
+              "image": "product-flyers-4",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Catalogues & Brochures",
+        "ar": "كتالوجات وكتيّبات",
+        "en": "Catalogues & brochures"
+      },
+      "icon": "book",
+      "image": "product-catalogues-2",
+      "groups": [
+        {
+          "title": {
+            "fr": "Éditions",
+            "ar": "الإصدارات",
+            "en": "Publications"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Brochures agrafées",
+                "ar": "كتيّبات مدبّسة",
+                "en": "Stapled brochures"
+              },
+              "description": {
+                "fr": "Légère et soignée, pour présenter vos services en quelques pages.",
+                "ar": "خفيفة ومتقنة، لتقديم خدماتكم في بضع صفحات.",
+                "en": "Light and neat, to present your services in a few pages."
+              },
+              "image": "product-catalogues-1",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            },
+            {
+              "label": {
+                "fr": "Catalogues dos carré collé",
+                "ar": "كتالوجات بتجليد مربّع",
+                "en": "Perfect-bound catalogues"
+              },
+              "description": {
+                "fr": "Un vrai dos imprimé et l’allure d’un livre pour vos collections.",
+                "ar": "كعب مطبوع ومظهر كتاب حقيقي لمجموعاتكم.",
+                "en": "A printed spine and the look of a real book for your collections."
+              },
+              "image": "product-catalogues-2",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            },
+            {
+              "label": {
+                "fr": "Rapports annuels",
+                "ar": "تقارير سنوية",
+                "en": "Annual reports"
+              },
+              "description": {
+                "fr": "Chiffres et résultats mis en page avec clarté et prestance.",
+                "ar": "أرقام ونتائج بإخراج واضح وراقٍ.",
+                "en": "Figures and results laid out with clarity and presence."
+              },
+              "image": "product-catalogues-3",
+              "page": {
+                "collection": "categories",
+                "key": "brochures"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "À spirale",
+            "ar": "بسلك حلزوني",
+            "en": "Wire-bound"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Planners & blocs-notes",
+                "ar": "مخطّطات ودفاتر ملاحظات",
+                "en": "Planners & notepads"
+              },
+              "description": {
+                "fr": "Une reliure spirale qui s’ouvre à plat, pour planifier et noter.",
+                "ar": "تجليد حلزوني يُفتح بالكامل، للتخطيط والتدوين.",
+                "en": "Wire binding that opens flat, for planning and notes."
+              },
+              "image": "product-catalogues-4",
+              "page": {
+                "collection": "services",
+                "key": "commercial-print"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Papeterie & Bureautique",
+        "ar": "قرطاسية ومكتبيات",
+        "en": "Stationery & office"
+      },
+      "icon": "letter",
+      "image": "product-stationery-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Correspondance",
+            "ar": "المراسلات",
+            "en": "Correspondence"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Papier à en-tête & enveloppes",
+                "ar": "ورق بترويسة وأظرفة",
+                "en": "Letterheads & envelopes"
+              },
+              "description": {
+                "fr": "Une correspondance coordonnée, du courrier jusqu’à l’enveloppe.",
+                "ar": "مراسلات متناسقة من الرسالة إلى الظرف.",
+                "en": "Coordinated correspondence, from letter to envelope."
+              },
+              "image": "product-stationery-1",
+              "page": {
+                "collection": "services",
+                "key": "commercial-print"
+              }
+            },
+            {
+              "label": {
+                "fr": "Chemises à rabat & carnets",
+                "ar": "ملفات عرض ودفاتر فواتير",
+                "en": "Folders & invoice pads"
+              },
+              "description": {
+                "fr": "Vos devis et dossiers remis dans une présentation à votre image.",
+                "ar": "عروض أسعاركم وملفاتكم في تقديم يعكس صورتكم.",
+                "en": "Quotes and files handed over in a presentation that reflects you."
+              },
+              "image": "product-stationery-2",
+              "page": {
+                "collection": "services",
+                "key": "commercial-print"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Au bureau",
+            "ar": "في المكتب",
+            "en": "At the desk"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Carnets personnalisés",
+                "ar": "دفاتر مخصّصة",
+                "en": "Custom notebooks"
+              },
+              "description": {
+                "fr": "À spirale ou à couverture rigide, votre marque accompagne chaque idée.",
+                "ar": "بسلك حلزوني أو بغلاف صلب، علامتكم ترافق كل فكرة.",
+                "en": "Wire-bound or hardcover, your brand goes with every idea."
+              },
+              "image": "product-stationery-3",
+              "page": {
+                "collection": "services",
+                "key": "commercial-print"
+              }
+            },
+            {
+              "label": {
+                "fr": "Calendriers & sous-mains",
+                "ar": "تقاويم ولوازم مكتب",
+                "en": "Calendars & desk pads"
+              },
+              "description": {
+                "fr": "Présents sur le bureau de vos clients, jour après jour.",
+                "ar": "حاضرة على مكاتب عملائكم يومًا بعد يوم.",
+                "en": "On your clients’ desks, day after day."
+              },
+              "image": "product-stationery-4",
+              "page": {
+                "collection": "services",
+                "key": "commercial-print"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Boîtes & Packaging",
+        "ar": "علب وتغليف",
+        "en": "Boxes & packaging"
+      },
+      "icon": "box",
+      "image": "product-packaging-4",
+      "groups": [
+        {
+          "title": {
+            "fr": "Boîtes",
+            "ar": "العلب",
+            "en": "Boxes"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Boîtes souples",
+                "ar": "علب مرنة",
+                "en": "Folding cartons"
+              },
+              "description": {
+                "fr": "Des étuis pliants personnalisés pour cosmétique, thé ou gourmandises.",
+                "ar": "علب قابلة للطيّ مخصّصة لمستحضرات التجميل والشاي والحلويات.",
+                "en": "Custom folding cartons for cosmetics, tea or treats."
+              },
+              "image": "product-packaging-1",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            },
+            {
+              "label": {
+                "fr": "Packaging alimentaire",
+                "ar": "تغليف المواد الغذائية",
+                "en": "Food packaging"
+              },
+              "description": {
+                "fr": "Pâtisserie, sushi, chocolat : un emballage aussi soigné que la recette.",
+                "ar": "حلويات وسوشي وشوكولاتة: تغليف متقن كالوصفة نفسها.",
+                "en": "Pastry, sushi, chocolate: packaging as refined as the recipe."
+              },
+              "image": "product-packaging-2",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            },
+            {
+              "label": {
+                "fr": "Boîtes d’expédition",
+                "ar": "علب الشحن",
+                "en": "Shipping boxes"
+              },
+              "description": {
+                "fr": "Des cartons à votre marque qui soignent l’arrivée du colis.",
+                "ar": "صناديق بعلامتكم تجعل وصول الطرد لحظة مميّزة.",
+                "en": "Branded boxes that make the delivery part of the experience."
+              },
+              "image": "product-packaging-3",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            },
+            {
+              "label": {
+                "fr": "Packaging luxe",
+                "ar": "تغليف فاخر",
+                "en": "Luxury packaging"
+              },
+              "description": {
+                "fr": "Boîtes rigides, rubans et dorures pour vos pièces d’exception.",
+                "ar": "علب صلبة وأشرطة وتذهيب لقطعكم الاستثنائية.",
+                "en": "Rigid boxes, ribbons and gilding for your finest pieces."
+              },
+              "image": "product-packaging-4",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Sacs & café",
+            "ar": "الأكياس والقهوة",
+            "en": "Bags & coffee"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Sacs en papier",
+                "ar": "أكياس ورقية",
+                "en": "Paper bags"
+              },
+              "description": {
+                "fr": "Votre marque sort de la boutique avec chaque client.",
+                "ar": "علامتكم تغادر المتجر مع كل زبون.",
+                "en": "Your brand leaves the shop with every customer."
+              },
+              "image": "paper-bags-pair",
+              "page": {
+                "collection": "categories",
+                "key": "paper-bags"
+              }
+            },
+            {
+              "label": {
+                "fr": "Sachets café",
+                "ar": "أكياس القهوة",
+                "en": "Coffee pouches"
+              },
+              "description": {
+                "fr": "Des sachets kraft ou noirs qui donnent envie d’y goûter.",
+                "ar": "أكياس كرافت أو سوداء تغري بالتذوّق.",
+                "en": "Kraft or black pouches that invite a taste."
+              },
+              "image": "coffee-packaging-kraft-black",
+              "page": {
+                "collection": "categories",
+                "key": "coffee-packaging"
+              }
+            },
+            {
+              "label": {
+                "fr": "Gobelets",
+                "ar": "أكواب ورقية",
+                "en": "Takeaway cups"
+              },
+              "description": {
+                "fr": "Le café à emporter devient votre meilleur ambassadeur.",
+                "ar": "القهوة المحمولة تصبح أفضل سفير لكم.",
+                "en": "Takeaway coffee becomes your best ambassador."
+              },
+              "image": "coffee-cups-takeaway",
+              "page": {
+                "collection": "categories",
+                "key": "coffee-cups"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Étiquettes & Adhésifs",
+        "ar": "ملصقات ولواصق",
+        "en": "Labels & stickers"
+      },
+      "icon": "sticker",
+      "image": "product-labels-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Étiquettes",
+            "ar": "بطاقات المنتجات",
+            "en": "Labels"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Étiquettes en rouleau",
+                "ar": "ملصقات في لفّات",
+                "en": "Roll labels"
+              },
+              "description": {
+                "fr": "Des étiquettes personnalisées pour vos produits et emballages.",
+                "ar": "ملصقات مخصّصة لمنتجاتكم وعبواتكم.",
+                "en": "Custom labels for your products and packaging."
+              },
+              "image": "product-labels-1",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            },
+            {
+              "label": {
+                "fr": "Étiquettes transparentes",
+                "ar": "ملصقات شفافة",
+                "en": "Clear labels"
+              },
+              "description": {
+                "fr": "Discrètes sur le verre, elles laissent parler le produit.",
+                "ar": "خفيفة الحضور على الزجاج، تترك المنتج يتحدّث.",
+                "en": "Discreet on glass, they let the product speak."
+              },
+              "image": "product-labels-2",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Adhésifs",
+            "ar": "اللواصق",
+            "en": "Adhesives"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Stickers découpés",
+                "ar": "ملصقات بقصّ خاص",
+                "en": "Die-cut stickers"
+              },
+              "description": {
+                "fr": "Découpés au contour de votre logo ou de votre illustration.",
+                "ar": "مقصوصة على حدود شعاركم أو رسمكم.",
+                "en": "Cut to the outline of your logo or illustration."
+              },
+              "image": "product-labels-3",
+              "page": {
+                "collection": "services",
+                "key": "packaging-labels"
+              }
+            },
+            {
+              "label": {
+                "fr": "Vinyle adhésif",
+                "ar": "فينيل لاصق",
+                "en": "Adhesive vinyl"
+              },
+              "description": {
+                "fr": "Habillage, décoration et signalétique sur mesure.",
+                "ar": "تغليف وديكور وتشوير حسب الطلب.",
+                "en": "Custom wraps, decoration and signage."
+              },
+              "image": "product-labels-4",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Affiches & Posters",
+        "ar": "ملصقات وبوسترات",
+        "en": "Posters"
+      },
+      "icon": "poster",
+      "image": "product-posters-4",
+      "groups": [
+        {
+          "title": {
+            "fr": "Communication",
+            "ar": "التواصل",
+            "en": "Communication"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Affiches de vitrine",
+                "ar": "ملصقات الواجهات",
+                "en": "Storefront posters"
+              },
+              "description": {
+                "fr": "Des couleurs éclatantes pour arrêter les passants.",
+                "ar": "ألوان زاهية توقف المارّة.",
+                "en": "Vivid colours that stop passers-by."
+              },
+              "image": "product-posters-1",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Affiches grand format",
+                "ar": "ملصقات كبيرة الحجم",
+                "en": "Large-format posters"
+              },
+              "description": {
+                "fr": "De grandes dimensions pour les lieux où tout se joue en un regard.",
+                "ar": "أبعاد كبيرة لأماكن يُحسم فيها كل شيء بنظرة.",
+                "en": "Large sizes for places where one glance decides."
+              },
+              "image": "product-posters-2",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Affiches d’événement",
+                "ar": "ملصقات الفعاليات",
+                "en": "Event posters"
+              },
+              "description": {
+                "fr": "Festival, salon ou spectacle : l’essentiel annoncé avec style.",
+                "ar": "مهرجان أو معرض أو عرض: الإعلان عن الأهم بأناقة.",
+                "en": "Festival, fair or show: the essentials announced in style."
+              },
+              "image": "product-posters-3",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Décoration",
+            "ar": "الديكور",
+            "en": "Decoration"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Posters décoratifs",
+                "ar": "بوسترات ديكور",
+                "en": "Decorative posters"
+              },
+              "description": {
+                "fr": "Une image forte pour sublimer un salon, un riad ou un bureau.",
+                "ar": "صورة قوية تجمّل الصالون أو الرياض أو المكتب.",
+                "en": "A strong image to lift a living room, riad or office."
+              },
+              "image": "product-posters-4",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Roll-up & PLV",
+        "ar": "رول أب وعارضات",
+        "en": "Roll-ups & displays"
+      },
+      "icon": "rollup",
+      "image": "product-rollup-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Point de vente",
+            "ar": "نقاط البيع",
+            "en": "Point of sale"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Roll-up & chevalets",
+                "ar": "رول أب وحوامل إعلانية",
+                "en": "Roll-ups & A-boards"
+              },
+              "description": {
+                "fr": "Faciles à installer, visibles dès l’entrée.",
+                "ar": "سهلة التركيب وظاهرة منذ المدخل.",
+                "en": "Easy to set up and visible from the door."
+              },
+              "image": "product-rollup-1",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Présentoirs PLV",
+                "ar": "حوامل عرض المنتجات",
+                "en": "Retail displays"
+              },
+              "description": {
+                "fr": "Au sol ou sur comptoir, vos produits passent au premier plan.",
+                "ar": "على الأرض أو على المنضدة، منتجاتكم في الواجهة.",
+                "en": "On the floor or the counter, your products take centre stage."
+              },
+              "image": "product-rollup-2",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Salons & événements",
+            "ar": "المعارض والفعاليات",
+            "en": "Fairs & events"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Comptoirs d’accueil",
+                "ar": "منصّات استقبال",
+                "en": "Welcome counters"
+              },
+              "description": {
+                "fr": "Un comptoir et des porte-brochures assortis pour accueillir vos visiteurs.",
+                "ar": "منصّة وحوامل كتيّبات متناسقة لاستقبال زوّاركم.",
+                "en": "A matching counter and brochure stands to greet your visitors."
+              },
+              "image": "product-rollup-3",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Murs d’image & X-banners",
+                "ar": "جدران عرض وإكس بانر",
+                "en": "Backdrops & X-banners"
+              },
+              "description": {
+                "fr": "Un fond de stand complet, pensé comme un décor.",
+                "ar": "خلفية جناح متكاملة كأنها ديكور.",
+                "en": "A complete stand backdrop, designed like a set."
+              },
+              "image": "product-rollup-4",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Supports souples",
+        "ar": "دعامات مرنة",
+        "en": "Flexible media"
+      },
+      "icon": "flag",
+      "image": "product-flexible-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Bâches",
+            "ar": "اللافتات القماشية",
+            "en": "Banners"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Bâches PVC",
+                "ar": "لافتات PVC",
+                "en": "PVC banners"
+              },
+              "description": {
+                "fr": "Résistante aux intempéries, pour vos façades et clôtures.",
+                "ar": "مقاومة لعوامل الطقس، للواجهات والأسوار.",
+                "en": "Weather-resistant, for façades and fences."
+              },
+              "image": "product-flexible-1",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Bâches microperforées",
+                "ar": "لافتات مثقّبة",
+                "en": "Mesh banners"
+              },
+              "description": {
+                "fr": "Une maille aérée qui laisse passer le vent sur les grandes surfaces.",
+                "ar": "نسيج مهوّى يسمح بمرور الريح على المساحات الكبيرة.",
+                "en": "An airy mesh that lets the wind through on large surfaces."
+              },
+              "image": "product-flexible-2",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Bâches textiles",
+                "ar": "لافتات نسيجية",
+                "en": "Textile banners"
+              },
+              "description": {
+                "fr": "Une matière légère au rendu textile, chaleureux et raffiné.",
+                "ar": "خامة خفيفة بملمس نسيجي دافئ وراقٍ.",
+                "en": "A light material with a warm, refined fabric finish."
+              },
+              "image": "product-flexible-3",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Drapeaux",
+            "ar": "الأعلام",
+            "en": "Flags"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Drapeaux publicitaires",
+                "ar": "أعلام إعلانية",
+                "en": "Advertising flags"
+              },
+              "description": {
+                "fr": "Du mouvement et de la hauteur pour se faire voir en extérieur.",
+                "ar": "حركة وارتفاع لحضور لافت في الخارج.",
+                "en": "Height and movement to be noticed outdoors."
+              },
+              "image": "product-flexible-4",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Supports rigides",
+        "ar": "دعامات صلبة",
+        "en": "Rigid media"
+      },
+      "icon": "panel",
+      "image": "product-rigid-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Plaques & panneaux",
+            "ar": "اللوحات",
+            "en": "Plaques & panels"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Plaques plexiglas sur pieds",
+                "ar": "لوحات بلكسي بقواعد",
+                "en": "Acrylic plaques on feet"
+              },
+              "description": {
+                "fr": "La transparence du plexiglas, posée sur un comptoir ou un bureau.",
+                "ar": "شفافية البلكسي على المنضدة أو المكتب.",
+                "en": "The clarity of acrylic, set on a counter or desk."
+              },
+              "image": "product-rigid-1",
+              "page": {
+                "collection": "services",
+                "key": "signage"
+              }
+            },
+            {
+              "label": {
+                "fr": "Panneaux rigides",
+                "ar": "ألواح صلبة",
+                "en": "Rigid panels"
+              },
+              "description": {
+                "fr": "Un panneau net et stable pour afficher votre marque.",
+                "ar": "لوح أنيق وثابت لإبراز علامتكم.",
+                "en": "A crisp, stable panel to display your brand."
+              },
+              "image": "product-rigid-2",
+              "page": {
+                "collection": "services",
+                "key": "signage"
+              }
+            },
+            {
+              "label": {
+                "fr": "Chevalets plexiglas",
+                "ar": "حوامل بلكسي",
+                "en": "Acrylic easels"
+              },
+              "description": {
+                "fr": "Autoportants, pour un accueil, une table ou une vitrine.",
+                "ar": "قائمة بذاتها، للاستقبال أو الطاولة أو الواجهة.",
+                "en": "Free-standing, for a reception, table or window."
+              },
+              "image": "product-rigid-3",
+              "page": {
+                "collection": "services",
+                "key": "signage"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Stands & enseignes",
+            "ar": "الأجنحة واللافتات",
+            "en": "Stands & signs"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Stands d’exposition",
+                "ar": "أجنحة المعارض",
+                "en": "Exhibition stands"
+              },
+              "description": {
+                "fr": "Un mur éclairé et son comptoir pour un stand prêt à recevoir.",
+                "ar": "جدار مضاء مع منصّته لجناح جاهز للاستقبال.",
+                "en": "A lit wall and its counter for a stand ready to welcome."
+              },
+              "image": "product-rigid-4",
+              "page": {
+                "collection": "services",
+                "key": "large-format"
+              }
+            },
+            {
+              "label": {
+                "fr": "Enseignes murales",
+                "ar": "لافتات جدارية",
+                "en": "Wall signs"
+              },
+              "description": {
+                "fr": "Votre nom en façade ou à l’accueil, avec relief et précision.",
+                "ar": "اسمكم على الواجهة أو في الاستقبال ببروز ودقّة.",
+                "en": "Your name on the façade or at reception, with depth and precision."
+              },
+              "image": "signage-acrylic-wall",
+              "page": {
+                "collection": "categories",
+                "key": "signage"
+              }
+            },
+            {
+              "label": {
+                "fr": "Totems & panneaux directionnels",
+                "ar": "أعمدة ولوحات توجيه",
+                "en": "Totems & wayfinding"
+              },
+              "description": {
+                "fr": "Guidez vos visiteurs avec une signalétique claire.",
+                "ar": "وجّهوا زوّاركم بلوحات واضحة.",
+                "en": "Guide your visitors with clear signage."
+              },
+              "image": "signage-wayfinding-stand",
+              "page": {
+                "collection": "categories",
+                "key": "signage"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Habillage de véhicules",
+        "ar": "تغليف المركبات",
+        "en": "Vehicle wraps"
+      },
+      "icon": "car",
+      "image": "product-vehicles-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Voitures",
+            "ar": "السيارات",
+            "en": "Cars"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Citadines",
+                "ar": "سيارات المدينة",
+                "en": "City cars"
+              },
+              "description": {
+                "fr": "Votre marque circule en ville, à chaque trajet.",
+                "ar": "علامتكم تجوب المدينة في كل رحلة.",
+                "en": "Your brand travels the city on every trip."
+              },
+              "image": "product-vehicles-1",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            },
+            {
+              "label": {
+                "fr": "Berlines",
+                "ar": "سيارات سيدان",
+                "en": "Saloon cars"
+              },
+              "description": {
+                "fr": "Des lignes graphiques qui suivent celles de la carrosserie.",
+                "ar": "خطوط تصميمية تنساب مع هيكل السيارة.",
+                "en": "Graphic lines that follow those of the bodywork."
+              },
+              "image": "product-vehicles-2",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Utilitaires",
+            "ar": "المركبات النفعية",
+            "en": "Commercial vehicles"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Fourgons",
+                "ar": "شاحنات صغيرة مغلقة",
+                "en": "Vans"
+              },
+              "description": {
+                "fr": "De grandes surfaces pour annoncer votre activité à chaque livraison.",
+                "ar": "مساحات كبيرة تعلن عن نشاطكم مع كل توصيل.",
+                "en": "Large surfaces that announce your business on every delivery."
+              },
+              "image": "product-vehicles-3",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            },
+            {
+              "label": {
+                "fr": "Pick-up",
+                "ar": "بيك أب",
+                "en": "Pick-ups"
+              },
+              "description": {
+                "fr": "Un habillage de caractère, du chantier à la route.",
+                "ar": "تغليف بطابع قوي من الورشة إلى الطريق.",
+                "en": "A wrap with character, from worksite to road."
+              },
+              "image": "product-vehicles-4",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Motos",
+            "ar": "الدراجات النارية",
+            "en": "Motorcycles"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Covering moto",
+                "ar": "تغليف الدراجات",
+                "en": "Motorcycle wraps"
+              },
+              "description": {
+                "fr": "Un covering sur mesure, du carénage au réservoir.",
+                "ar": "تغليف حسب الطلب من الهيكل إلى الخزّان.",
+                "en": "A custom wrap, from fairing to tank."
+              },
+              "image": "product-vehicles-5",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            },
+            {
+              "label": {
+                "fr": "Film pour bulle de moto",
+                "ar": "فيلم لزجاج الدراجة",
+                "en": "Windscreen film"
+              },
+              "description": {
+                "fr": "Un film posé avec soin sur la bulle de votre moto.",
+                "ar": "فيلم يُركَّب بعناية على زجاج دراجتكم.",
+                "en": "Film carefully applied to your motorcycle’s windscreen."
+              },
+              "image": "product-vehicles-6",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Vitres & Vitrophanie",
+        "ar": "تغليف الزجاج والواجهات",
+        "en": "Window graphics"
+      },
+      "icon": "window",
+      "image": "product-windows-1",
+      "groups": [
+        {
+          "title": {
+            "fr": "Vitrines",
+            "ar": "الواجهات",
+            "en": "Shopfronts"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Habillage de vitrine",
+                "ar": "تغليف الواجهات",
+                "en": "Shopfront graphics"
+              },
+              "description": {
+                "fr": "Une vitrine à vos couleurs qui invite à entrer.",
+                "ar": "واجهة بألوانكم تدعو إلى الدخول.",
+                "en": "A shopfront in your colours that invites people in."
+              },
+              "image": "product-windows-1",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            },
+            {
+              "label": {
+                "fr": "Vinyle microperforé",
+                "ar": "فينيل مثقّب",
+                "en": "Perforated vinyl"
+              },
+              "description": {
+                "fr": "Un décor côté rue, une vue préservée côté intérieur.",
+                "ar": "تصميم من جهة الشارع ورؤية محفوظة من الداخل.",
+                "en": "Graphics on the street side, a clear view from inside."
+              },
+              "image": "product-windows-2",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Intérieur",
+            "ar": "الداخل",
+            "en": "Interiors"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Film dépoli",
+                "ar": "فيلم مصنفر",
+                "en": "Frosted film"
+              },
+              "description": {
+                "fr": "Intimité et lumière pour vos bureaux et salles de réunion.",
+                "ar": "خصوصية وضوء لمكاتبكم وقاعات الاجتماعات.",
+                "en": "Privacy and light for offices and meeting rooms."
+              },
+              "image": "product-windows-3",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            },
+            {
+              "label": {
+                "fr": "Vitrophanie décorative",
+                "ar": "زخرفة الزجاج",
+                "en": "Decorative window film"
+              },
+              "description": {
+                "fr": "Des motifs translucides qui colorent la lumière.",
+                "ar": "زخارف شبه شفافة تلوّن الضوء.",
+                "en": "Translucent patterns that colour the light."
+              },
+              "image": "product-windows-4",
+              "page": {
+                "collection": "services",
+                "key": "windows-vehicles"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Souvenirs photos",
+        "ar": "هدايا الصور",
+        "en": "Photo gifts"
+      },
+      "icon": "photo",
+      "image": "product-souvenirs-4",
+      "groups": [
+        {
+          "title": {
+            "fr": "À offrir",
+            "ar": "للإهداء",
+            "en": "To give"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Magnets photo",
+                "ar": "مغناطيس بالصور",
+                "en": "Photo magnets"
+              },
+              "description": {
+                "fr": "Vos plus beaux moments, à portée de regard chaque jour.",
+                "ar": "أجمل لحظاتكم أمام أعينكم كل يوم.",
+                "en": "Your finest moments, in sight every day."
+              },
+              "image": "product-souvenirs-1"
+            },
+            {
+              "label": {
+                "fr": "Cartes postales",
+                "ar": "بطاقات بريدية",
+                "en": "Postcards"
+              },
+              "description": {
+                "fr": "Votre photo au recto, vos mots au verso.",
+                "ar": "صورتكم على الوجه وكلماتكم على الظهر.",
+                "en": "Your photo on the front, your words on the back."
+              },
+              "image": "product-souvenirs-2"
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "À exposer",
+            "ar": "للعرض",
+            "en": "To display"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Cadres photo",
+                "ar": "إطارات صور",
+                "en": "Photo frames"
+              },
+              "description": {
+                "fr": "Une photo personnalisée dans un cadre, un cadeau mémorable.",
+                "ar": "صورة مخصّصة داخل إطار، هدية لا تُنسى.",
+                "en": "A personalised photo in a frame, a memorable gift."
+              },
+              "image": "product-souvenirs-3"
+            },
+            {
+              "label": {
+                "fr": "Collages photo",
+                "ar": "كولاج صور",
+                "en": "Photo collages"
+              },
+              "description": {
+                "fr": "Plusieurs souvenirs réunis en une seule composition.",
+                "ar": "عدة ذكريات تجتمع في لوحة واحدة.",
+                "en": "Several memories brought together in one piece."
+              },
+              "image": "product-souvenirs-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "fr": "Goodies & Gadgets",
+        "ar": "هدايا دعائية",
+        "en": "Promotional gifts"
+      },
+      "icon": "gift",
+      "image": "product-goodies-4",
+      "groups": [
+        {
+          "title": {
+            "fr": "Objets publicitaires",
+            "ar": "هدايا الشركات",
+            "en": "Branded gifts"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Stylos personnalisés",
+                "ar": "أقلام مخصّصة",
+                "en": "Custom pens"
+              },
+              "description": {
+                "fr": "Métal, mat ou soft touch, avec votre logo.",
+                "ar": "معدنية أو مطفأة أو ناعمة الملمس، بشعاركم.",
+                "en": "Metal, matt or soft touch, with your logo."
+              },
+              "image": "product-goodies-1"
+            },
+            {
+              "label": {
+                "fr": "Porte-clés",
+                "ar": "حمّالات مفاتيح",
+                "en": "Key rings"
+              },
+              "description": {
+                "fr": "En métal, en acrylique ou en cuir, à votre image.",
+                "ar": "من المعدن أو الأكريليك أو الجلد، على صورتكم.",
+                "en": "In metal, acrylic or leather, made to suit you."
+              },
+              "image": "product-goodies-2"
+            },
+            {
+              "label": {
+                "fr": "Gourdes & bouteilles",
+                "ar": "قوارير وعبوات ماء",
+                "en": "Bottles & flasks"
+              },
+              "description": {
+                "fr": "Un objet utile que l’on emporte partout.",
+                "ar": "غرض مفيد يُحمل إلى كل مكان.",
+                "en": "A useful object people take everywhere."
+              },
+              "image": "product-goodies-3"
+            }
+          ]
+        },
+        {
+          "title": {
+            "fr": "Coffrets & textile",
+            "ar": "علب الهدايا والملابس",
+            "en": "Gift sets & textiles"
+          },
+          "items": [
+            {
+              "label": {
+                "fr": "Coffrets d’entreprise",
+                "ar": "أطقم هدايا الشركات",
+                "en": "Corporate gift sets"
+              },
+              "description": {
+                "fr": "Mug, gourde, clé USB, carnet : un ensemble coordonné à offrir.",
+                "ar": "كوب وقارورة ومفتاح USB ودفتر: طقم متناسق للإهداء.",
+                "en": "Mug, flask, USB key, notebook: a coordinated set to give."
+              },
+              "image": "product-goodies-4"
+            },
+            {
+              "label": {
+                "fr": "T-shirts imprimés",
+                "ar": "قمصان مطبوعة",
+                "en": "Printed T-shirts"
+              },
+              "description": {
+                "fr": "Votre logo porté par vos équipes et vos clients.",
+                "ar": "شعاركم يرتديه فريقكم وعملاؤكم.",
+                "en": "Your logo, worn by your teams and customers."
+              },
+              "image": "tshirts-folded",
+              "page": {
+                "collection": "categories",
+                "key": "apparel"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "key": "best-offers",
+      "title": {
+        "fr": "Nos meilleures offres",
+        "ar": "أفضل عروضنا",
+        "en": "Our best offers"
+      },
+      "badge": {
+        "fr": "Supers promos",
+        "ar": "عروض مميّزة",
+        "en": "Special offers"
+      },
+      "description": {
+        "fr": "Roll-up, dépliants, cartes, affiches : demandez les offres en cours pour votre projet.",
+        "ar": "رول أب ومطويات وبطاقات وملصقات: اسألوا عن العروض الحالية لمشروعكم.",
+        "en": "Roll-ups, leaflets, cards, posters: ask about the current offers for your project."
+      },
+      "image": "product-promos-1"
+    },
+    {
+      "key": "custom-t-shirts",
+      "title": {
+        "fr": "T-shirts personnalisés",
+        "ar": "قمصان مخصّصة",
+        "en": "Custom T-shirts"
+      },
+      "badge": {
+        "fr": "Promo",
+        "ar": "عرض",
+        "en": "Offer"
+      },
+      "description": {
+        "fr": "Des T-shirts clairs ou foncés imprimés à vos couleurs, pour l’équipe ou l’événement.",
+        "ar": "قمصان فاتحة أو داكنة مطبوعة بألوانكم، للفريق أو للمناسبات.",
+        "en": "Light or dark T-shirts printed in your colours, for a team or an event."
+      },
+      "image": "product-promos-2",
+      "page": {
+        "collection": "categories",
+        "key": "apparel"
+      }
+    },
+    {
+      "key": "custom-mugs",
+      "title": {
+        "fr": "Mugs personnalisés",
+        "ar": "أكواب مخصّصة",
+        "en": "Custom mugs"
+      },
+      "badge": {
+        "fr": "Promo",
+        "ar": "عرض",
+        "en": "Offer"
+      },
+      "description": {
+        "fr": "Votre visuel sur un mug blanc ou noir, à offrir ou à garder au bureau.",
+        "ar": "تصميمكم على كوب أبيض أو أسود، للإهداء أو للمكتب.",
+        "en": "Your design on a white or black mug, to give away or keep at the office."
+      },
+      "image": "product-promos-3"
+    },
+    {
+      "key": "business-cards",
+      "title": {
+        "fr": "Cartes de visite",
+        "ar": "بطاقات الأعمال",
+        "en": "Business cards"
+      },
+      "badge": {
+        "fr": "Promo",
+        "ar": "عرض",
+        "en": "Offer"
+      },
+      "description": {
+        "fr": "Rectangulaires, rondes, dorées ou en relief : des cartes qui sortent du lot.",
+        "ar": "مستطيلة أو دائرية أو مذهّبة أو بارزة: بطاقات تلفت الأنظار.",
+        "en": "Rectangular, round, gilded or embossed: cards that stand out."
+      },
+      "image": "product-promos-4",
+      "page": {
+        "collection": "categories",
+        "key": "business-cards"
+      }
+    }
+  ]
+}

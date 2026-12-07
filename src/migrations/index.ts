@@ -1,0 +1,51 @@
+import * as migration_20261202_104221_initial from './20261202_104221_initial';
+import * as migration_20261202_110000_publication_revision from './20261202_110000_publication_revision';
+import * as migration_20261203_063030_product_menu from './20261203_063030_product_menu';
+import * as migration_20261203_130856_product_descriptions from './20261203_130856_product_descriptions';
+import * as migration_20261203_150427_category_icons from './20261203_150427_category_icons';
+import * as migration_20261204_041203_special_offers from './20261204_041203_special_offers';
+import * as migration_20261207_025511_services_index from './20261207_025511_services_index';
+import * as migration_20261207_055927_offer_approval from './20261207_055927_offer_approval';
+
+export const migrations = [
+  {
+    up: migration_20261202_104221_initial.up,
+    down: migration_20261202_104221_initial.down,
+    name: '20261202_104221_initial',
+  },
+  {
+    up: migration_20261202_110000_publication_revision.up,
+    down: migration_20261202_110000_publication_revision.down,
+    name: '20261202_110000_publication_revision',
+  },
+  {
+    up: migration_20261203_063030_product_menu.up,
+    down: migration_20261203_063030_product_menu.down,
+    name: '20261203_063030_product_menu',
+  },
+  {
+    up: migration_20261203_130856_product_descriptions.up,
+    down: migration_20261203_130856_product_descriptions.down,
+    name: '20261203_130856_product_descriptions',
+  },
+  {
+    up: migration_20261203_150427_category_icons.up,
+    down: migration_20261203_150427_category_icons.down,
+    name: '20261203_150427_category_icons',
+  },
+  {
+    up: migration_20261204_041203_special_offers.up,
+    down: migration_20261204_041203_special_offers.down,
+    name: '20261204_041203_special_offers',
+  },
+  {
+    up: migration_20261207_025511_services_index.up,
+    down: migration_20261207_025511_services_index.down,
+    name: '20261207_025511_services_index',
+  },
+  {
+    up: migration_20261207_055927_offer_approval.up,
+    down: migration_20261207_055927_offer_approval.down,
+    name: '20261207_055927_offer_approval'
+  },
+];

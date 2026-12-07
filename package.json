@@ -1,0 +1,60 @@
+{
+  "name": "printhub-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "payload": "payload",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "generate": "payload generate:types && payload generate:importmap",
+    "import:demo": "payload run src/import/importDemo.ts",
+    "import:menu": "payload run src/import/importMenuOnly.ts",
+    "import:clients": "payload run src/import/importClientsOnly.ts",
+    "import:offers": "payload run src/import/importOffersOnly.ts",
+    "import:services": "payload run src/import/importServicesOnly.ts",
+    "replace:menu": "payload run src/import/replaceMenu.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "check:comments": "node scripts/check-comments.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "test": "vitest run",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:comments && npm run test"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.0",
+    "@fontsource/instrument-sans": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "@fontsource/noto-naskh-arabic": "^5.2.0",
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
+    "@payloadcms/ui": "3.94.2",
+    "graphql": "^16.8.1",
+    "next": "16.4.6",
+    "payload": "3.94.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.6",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.4.2",
+    "typescript": "5.7.3",
+    "vitest": "4.1.12"
+  }
+}

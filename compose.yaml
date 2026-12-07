@@ -1,0 +1,75 @@
+name: printhub
+
+x-application-environment: &application-environment
+  PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Run node scripts/create-env.mjs first}
+  SERVER_URL: ${SERVER_URL}
+  SHOW_DEMO_CONTENT: ${SHOW_DEMO_CONTENT}
+  SECURE_COOKIES: ${SECURE_COOKIES}
+  MEDIA_DIR: /app/storage/media
+  ARTWORK_DIR: /app/storage/artwork
+  DATABASE_URL: postgres://printhub_app:${DATABASE_APP_PASSWORD}@database:5432/printhub
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: printhub
+      POSTGRES_USER: printhub_owner
+      POSTGRES_PASSWORD: ${DATABASE_OWNER_PASSWORD}
+      APP_PASSWORD: ${DATABASE_APP_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./docker/create-app-role.sh:/docker-entrypoint-initdb.d/create-app-role.sh:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', 'localhost', '-U', 'printhub_owner', '-d', 'printhub']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: printhub-tools
+    build:
+      context: .
+      target: tools
+    environment:
+      <<: *application-environment
+      DATABASE_URL: postgres://printhub_owner:${DATABASE_OWNER_PASSWORD}@database:5432/printhub
+    depends_on:
+      database:
+        condition: service_healthy
+
+  app:
+    image: printhub-app
+    build:
+      context: .
+      target: runner
+    environment: *application-environment
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - storage:/app/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  demo-import:
+    image: printhub-tools
+    pull_policy: never
+    profiles: ['demo']
+    user: node
+    command: ['npm', 'run', 'import:demo']
+    environment:
+      <<: *application-environment
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL}
+      DEMO_EDITOR_EMAIL: ${DEMO_EDITOR_EMAIL}
+      DEMO_SALES_EMAIL: ${DEMO_SALES_EMAIL}
+      DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD}
+    volumes:
+      - storage:/app/storage
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  database:
+  storage:

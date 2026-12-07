@@ -1,0 +1,10 @@
+node_modules
+.next
+package-lock.json
+src/migrations
+src/payload-types.ts
+src/app/(payload)/admin/importMap.js
+src/styles/site.css
+demo-content
+storage
+next-env.d.ts
