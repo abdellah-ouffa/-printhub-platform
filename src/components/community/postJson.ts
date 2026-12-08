@@ -1,10 +1,11 @@
-export async function postJson(path: string, body: Record<string, unknown>): Promise<boolean> {
+import { protectedJson } from '@/components/forms/protectedPost'
+
+export async function postJson(
+  purpose: 'review' | 'newsletter',
+  body: Record<string, unknown>,
+): Promise<boolean> {
   try {
-    const response = await fetch(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    const response = await protectedJson(purpose, `/forms/${purpose}`, body)
     return response.ok
   } catch {
     return false

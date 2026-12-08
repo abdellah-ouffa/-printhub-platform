@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { createPdf } from '../support/pdf.js'
+import { formHeaders, resetProtection } from '../support/forms.js'
 import { staffApi, visitorApi } from '../support/staff.js'
+
+test.beforeEach(() => resetProtection())
 
 const PDF = {
   name: '../../plan client.pdf',
@@ -38,6 +41,7 @@ test('a quote keeps its gallery selection and protects the customer file', async
   const category = (await found.json()).docs[0]
   const image = category.gallery[2].image
   const response = await visitor.post('/forms/quote', {
+    headers: await formHeaders(visitor, 'quote'),
     multipart: { ...quoteFields({ category: category.id, image }), attachments: PDF },
   })
   expect(response.status()).toBe(201)
@@ -72,6 +76,7 @@ test('an image from another category is not attached to the quote', async () => 
   const [first, second] = categories.docs
   const image = second.gallery[0].image
   const response = await visitor.post('/forms/quote', {
+    headers: await formHeaders(visitor, 'quote'),
     multipart: quoteFields({ category: first.id, image }),
   })
   const quote = await findQuote(admin, (await response.json()).reference)
@@ -83,8 +88,9 @@ test('an image from another category is not attached to the quote', async () => 
 test('simultaneous repeats save one request', async () => {
   const [admin, visitor] = await Promise.all([staffApi('admin'), visitorApi()])
   const multipart = quoteFields()
+  const headers = await formHeaders(visitor, 'quote')
   const responses = await Promise.all(
-    [1, 2, 3].map(() => visitor.post('/forms/quote', { multipart })),
+    [1, 2, 3].map(() => visitor.post('/forms/quote', { headers, multipart })),
   )
   const bodies = await Promise.all(responses.map((response) => response.json()))
   expect(new Set(bodies.map((body) => body.reference)).size).toBe(1)
@@ -99,6 +105,7 @@ test('a damaged PDF is explained and nothing is saved', async () => {
   const [admin, visitor] = await Promise.all([staffApi('admin'), visitorApi()])
   const fields = quoteFields()
   const response = await visitor.post('/forms/quote', {
+    headers: await formHeaders(visitor, 'quote'),
     multipart: { ...fields, attachments: { ...PDF, buffer: Buffer.from('%PDF-1.4 damaged') } },
   })
   expect(response.status()).toBe(422)
@@ -117,13 +124,17 @@ test('disguised files, missing details and foreign sites are refused', async () 
     buffer: Buffer.from('MZ program'),
   }
   const rejected = await visitor.post('/forms/quote', {
+    headers: await formHeaders(visitor, 'quote'),
     multipart: { ...quoteFields(), attachments: disguised },
   })
   expect(rejected.status()).toBe(422)
   expect(await rejected.json()).toEqual({
     errors: [{ field: 'attachments', code: 'attachment-type' }],
   })
-  const incomplete = await visitor.post('/forms/quote', { multipart: quoteFields({ name: '' }) })
+  const incomplete = await visitor.post('/forms/quote', {
+    headers: await formHeaders(visitor, 'quote'),
+    multipart: quoteFields({ name: '' }),
+  })
   expect(incomplete.status()).toBe(422)
   const foreign = await visitor.post('/forms/quote', {
     multipart: quoteFields(),

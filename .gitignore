@@ -18,6 +18,10 @@ test-results/
 *.pfx
 *.dump
 *.sql
+!/ci/migrations/runtime-role.sql
+!/ci/migrations/seed-baseline.sql
+!/ci/migrations/verify-schema.sql
+!/ci/migrations/verify-upgrade.sql
 *.sql.gz
 *.bak
 *.backup

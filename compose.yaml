@@ -5,6 +5,9 @@ x-application-environment: &application-environment
   SERVER_URL: ${SERVER_URL}
   SHOW_DEMO_CONTENT: ${SHOW_DEMO_CONTENT}
   SECURE_COOKIES: ${SECURE_COOKIES}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
   MEDIA_DIR: /app/storage/media
   ARTWORK_DIR: /app/storage/artwork
   DATABASE_URL: postgres://printhub_app:${DATABASE_APP_PASSWORD}@database:5432/printhub
@@ -27,7 +30,7 @@ services:
       retries: 20
 
   migrate:
-    image: printhub-tools
+    image: ${TOOLS_IMAGE:-printhub-tools}
     build:
       context: .
       target: tools
@@ -39,13 +42,17 @@ services:
         condition: service_healthy
 
   app:
-    image: printhub-app
+    image: ${APP_IMAGE:-printhub-app}
     build:
       context: .
       target: runner
     environment: *application-environment
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
-      - '127.0.0.1:3000:3000'
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
       - storage:/app/storage
     depends_on:
@@ -53,7 +60,7 @@ services:
         condition: service_completed_successfully
 
   demo-import:
-    image: printhub-tools
+    image: ${TOOLS_IMAGE:-printhub-tools}
     pull_policy: never
     profiles: ['demo']
     user: node

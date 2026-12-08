@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { firstMediaId, staffApi, uniqueName, visitorApi } from '../support/staff.js'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const HOUR = 60 * 60 * 1000
 const IMAGE = path.resolve(import.meta.dirname, '../../demo-content/images/flyers-tabletop.webp')

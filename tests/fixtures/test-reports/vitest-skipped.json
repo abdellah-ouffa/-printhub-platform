@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "numTotalTests": 2,
+  "numPassedTests": 1,
+  "numFailedTests": 0,
+  "numFailedTestSuites": 0,
+  "testResults": [
+    {
+      "name": "tests/a.test.ts",
+      "status": "passed",
+      "message": "",
+      "assertionResults": [
+        {
+          "fullName": "store allows the limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "store needs a database",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}

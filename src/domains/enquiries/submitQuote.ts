@@ -59,6 +59,7 @@ async function saveQuote(
   req: PayloadRequest,
   input: QuoteInput,
   attachments: Attachment[],
+  customer: number | null,
 ): Promise<string> {
   const service = await keepIfPublic(req, 'services', input.service)
   const category = await keepIfPublic(req, 'categories', input.category)
@@ -70,6 +71,7 @@ async function saveQuote(
       service,
       category,
       image,
+      customer,
       reference: createReference(new Date()),
       status: 'new',
     },
@@ -96,6 +98,7 @@ export async function submitQuote(
   payload: Payload,
   input: QuoteInput,
   attachments: Attachment[],
+  customer: number | null = null,
 ): Promise<string> {
   const existing = await findReference(payload, input.submissionKey)
   if (existing) return existing
@@ -103,7 +106,7 @@ export async function submitQuote(
   const req = await createLocalReq({}, payload)
   await initTransaction(req)
   try {
-    const reference = await saveQuote(req, input, attachments)
+    const reference = await saveQuote(req, input, attachments, customer)
     await commitTransaction(req)
     return reference
   } catch (error) {

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
+import { BASE_URL } from './support/staff.js'
 
-const chrome = { browserName: 'chromium', channel: 'chrome' }
+const channel = process.env.PLAYWRIGHT_CHANNEL ?? 'chrome'
+const chrome = { browserName: 'chromium', ...(channel === 'chromium' ? {} : { channel }) }
 
 export default defineConfig({
   testDir: './tests',
@@ -8,8 +10,9 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 15_000 },
   workers: 1,
-  reporter: 'list',
-  use: { baseURL: 'http://localhost:3000', trace: 'retain-on-failure', ...chrome },
+  retries: 0,
+  reporter: process.env.PLAYWRIGHT_JSON_OUTPUT_NAME ? [['list'], ['json']] : 'list',
+  use: { baseURL: BASE_URL, trace: 'retain-on-failure', ...chrome },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'phone', use: { ...devices['iPhone 14'], ...chrome }, grep: /@responsive/ },

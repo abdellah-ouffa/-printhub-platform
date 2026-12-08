@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { createPdf } from '../support/pdf.js'
 import { staffApi, uniqueName, visitorApi } from '../support/staff.js'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const PDF = {
   name: 'plan client.pdf',

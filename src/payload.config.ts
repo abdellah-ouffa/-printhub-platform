@@ -23,6 +23,7 @@ import { Homepage } from '@/domains/content/Homepage'
 import { EnquiryArtwork } from '@/domains/enquiries/EnquiryArtwork'
 import { QuoteRequests } from '@/domains/enquiries/QuoteRequests'
 import { unconfiguredEmail } from '@/domains/identity/unconfiguredEmail'
+import { Customers } from '@/domains/customers/Customers'
 import { Users } from '@/domains/identity/Users'
 import { Media } from '@/domains/media/Media'
 import { PublicationState } from '@/domains/publishing/PublicationState'
@@ -84,6 +85,7 @@ export default buildConfig({
     EnquiryArtwork,
     Reviews,
     NewsletterSubscribers,
+    Customers,
     Users,
   ],
   globals: [Homepage, BusinessSettings, PublicationState],

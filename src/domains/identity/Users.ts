@@ -1,13 +1,14 @@
 import type { Access, CollectionConfig } from 'payload'
 import { env } from '@/config/env'
-import { adminFieldOnly, adminsOnly, hasRole } from './access'
+import { limitAuthentication, rememberDevice } from '@/domains/protection/loginLimits'
+import { adminFieldOnly, adminsOnly, hasRole, staffUser } from './access'
 
 const SESSION_SECONDS = 8 * 60 * 60
-const LOCK_MILLISECONDS = 10 * 60 * 1000
 
 const adminOrSelf: Access = ({ req }) => {
   if (hasRole(req, 'admin')) return true
-  return req.user ? { id: { equals: req.user.id } } : false
+  const staff = staffUser(req)
+  return staff ? { id: { equals: staff.id } } : false
 }
 
 export const Users: CollectionConfig = {
@@ -15,8 +16,7 @@ export const Users: CollectionConfig = {
   labels: { singular: 'Compte équipe', plural: 'Comptes équipe' },
   auth: {
     tokenExpiration: SESSION_SECONDS,
-    maxLoginAttempts: 5,
-    lockTime: LOCK_MILLISECONDS,
+    maxLoginAttempts: 0,
     cookies: { sameSite: 'Lax', secure: env.SECURE_COOKIES },
   },
   admin: {
@@ -24,8 +24,9 @@ export const Users: CollectionConfig = {
     defaultColumns: ['email', 'name', 'role'],
     group: 'Administration',
   },
+  hooks: { beforeOperation: [limitAuthentication], afterLogin: [rememberDevice] },
   access: {
-    admin: ({ req }) => Boolean(req.user),
+    admin: ({ req }) => Boolean(staffUser(req)),
     create: adminsOnly,
     delete: adminsOnly,
     unlock: adminsOnly,

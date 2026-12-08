@@ -1,0 +1,41 @@
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.99.0/24
+
+services:
+  database:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+
+  app:
+    environment:
+      TRUSTED_PROXIES: 172.30.99.10
+
+  app-second:
+    extends:
+      file: compose.yaml
+      service: app
+    ports: !override
+      - '127.0.0.1:${APP_SECOND_PORT:-3101}:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      TRUSTED_PROXIES: 172.30.99.10
+
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      PRINTHUB_SITE_ADDRESS: ':8080'
+      PRINTHUB_UPSTREAM: app:3000
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - '127.0.0.1:${PROXY_PORT:-3180}:8080'
+    networks:
+      default:
+        ipv4_address: 172.30.99.10
+    depends_on:
+      app:
+        condition: service_healthy

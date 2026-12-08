@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { request } from '@playwright/test'
 
-const environmentFile = path.resolve(import.meta.dirname, '../../.env')
+const environmentFile = path.resolve(
+  process.env.PRINTHUB_ENV_FILE ?? path.resolve(import.meta.dirname, '../../.env'),
+)
 const environment = Object.fromEntries(
   readFileSync(environmentFile, 'utf8')
     .split('\n')

@@ -5,6 +5,8 @@ import type { Locale } from '@/config/locales'
 import { newsletterSchema } from '@/domains/community/communitySchemas'
 import type { Messages } from '@/messages'
 import { LoadingDots } from '../LoadingDots'
+import { FormTrap } from '../forms/FormTrap'
+import { prepareForm } from '../forms/protectedPost'
 import { postJson } from './postJson'
 
 type Status = { kind: 'error' | 'success'; message: string } | null
@@ -20,6 +22,7 @@ export function NewsletterForm({ locale, text }: NewsletterFormProps) {
     const form = event.currentTarget
     const fields = new FormData(form)
     const input = { email: fields.get('email'), consent: fields.has('consent'), locale }
+    const website = fields.get('website') ?? ''
     const validation = newsletterSchema.safeParse(input)
     if (!validation.success) {
       const isEmailWrong = validation.error.issues.some((issue) => issue.path[0] === 'email')
@@ -27,7 +30,7 @@ export function NewsletterForm({ locale, text }: NewsletterFormProps) {
       return
     }
     setIsSending(true)
-    const isSaved = await postJson('/forms/newsletter', validation.data)
+    const isSaved = await postJson('newsletter', { ...validation.data, website })
     setIsSending(false)
     setStatus(
       isSaved ? { kind: 'success', message: text.saved } : { kind: 'error', message: text.failed },
@@ -36,7 +39,13 @@ export function NewsletterForm({ locale, text }: NewsletterFormProps) {
   }
 
   return (
-    <form className="newsletter" onSubmit={submit} noValidate>
+    <form
+      className="newsletter"
+      onSubmit={submit}
+      onFocus={() => prepareForm('newsletter')}
+      noValidate
+    >
+      <FormTrap />
       <div className="newsletter__row">
         <label className="visually-hidden" htmlFor="newsletter-email">
           {text.email}

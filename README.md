@@ -104,6 +104,64 @@ Every page has its own title, a description of at most 160 characters, a canonic
 
 Fonts are served by the site itself. Instrument Sans and Instrument Serif go through `next/font` (`src/app/(site)/[locale]/fonts.ts`), which preloads them and gives the fallback font the same proportions, so text does not jump when the fonts arrive. The Arabic fonts are in `public/fonts` (SIL Open Font License, copies included) and are preloaded only on Arabic pages. Uploaded images are reduced on upload to at most 2560 pixels in WebP, with five smaller copies from which each browser picks the one it needs; images near the top of a page load first and the others only when they come close to the screen. Images are cached by browsers for a day, fonts for a year.
 
+## Customer accounts
+
+Visitors create an account at `/fr/account` (also `/ar` and `/en`) with their e-mail. The page has two tabs, **Inscription** and **Connexion**; `?mode=login` opens the second. Signed-in customers see their quote requests with their reference and progress (Reçue, En cours, Devis envoyé, Acceptée, Clôturée), and the quote and contact forms fill in their name and e-mail. A request sent while signed in is linked to the account; requests are never matched by e-mail alone.
+
+Customer accounts (Demandes › Comptes clients) are separate from staff accounts and never open the admin. A customer can only read and change their own account, and can't read staff accounts, other customers or quote requests through the API. Passwords need 10 characters with a letter and a number. Sign-up and sign-in are covered by the abuse protection described below. Sessions last 30 days. Signing in as a customer in a browser signs out a staff session in that browser, and the reverse.
+
+**Google sign-in is switched off in the code** (`GOOGLE_SIGN_IN_SUSPENDED` in `src/domains/customers/google.ts`) until the account-linking issue in `docs/security-finding-google-account-linking.md` is fixed. Setting the Google keys alone does not show the button. Once the fix is in place, the setup is:
+
+**Turning on Google sign-in (free):**
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project for PrintHub, then open **APIs & Services › OAuth consent screen**. Choose **External**, enter the name PrintHub, the logo and a support e-mail, and publish it.
+2. Open **Credentials › Create credentials › OAuth client ID**, type **Web application**. Add the authorised redirect URI `https://<your domain>/auth/google/callback` (and `http://localhost:3000/auth/google/callback` for local testing).
+3. Put the client ID and secret in `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then restart the app. The **Continuer avec Google** button appears by itself; without these values it stays hidden.
+
+The sign-in uses Google's authorization-code flow with PKCE, a one-time state and nonce kept in a 10-minute cookie, and checks that the identity was issued by Google for this site, is not expired and has a verified e-mail. The identity is read from Google's token endpoint over HTTPS, as OpenID Connect allows. A Google identity whose e-mail already has an account is linked to it.
+
+Not yet available: password reset by e-mail and e-mail confirmation, which need an e-mail service. Until then, the sign-in tab asks customers who forgot their password to write through the contact page, and staff can set a new password in the admin. A full privacy policy page should replace the short notice on the sign-up page before launch.
+
+## Abuse protection
+
+The public forms (sign-up, sign-in, quote and contact, newsletter, reviews) and Payload's own sign-in endpoints are protected in layers. None of these layers proves that a visitor is a person; together they make automated abuse slower and more expensive. Ordinary page visits and search engines are not affected: nothing is checked before a page loads.
+
+- **Same-site check:** form posts must come from the site's own address (`SERVER_URL`).
+- **Form tokens:** when a visitor starts filling in a form, the browser fetches a short-lived token from `/forms/token`. It is signed with a key derived from `PAYLOAD_SECRET`, names the form it is for, becomes valid after about one second, and expires after two hours. Each token is used once; the database refuses a second use, even when two copies arrive at the same moment. A retry of the same quote request (same submission key) may reuse its token, so a lost reply never creates a duplicate. If a token is refused, the browser silently fetches a new one and sends the form once more; what the visitor typed stays in the form.
+- **Hidden field:** every public form has a field hidden from people, screen readers and the keyboard. A filled-in value means the post is refused.
+- **Shared limits:** counted in PostgreSQL, so every copy of the application sees the same numbers. Each limit uses a sliding window and stores only a keyed hash of the address or e-mail, never the address or e-mail itself.
+
+| What                                                                  | Limit                                             |
+| --------------------------------------------------------------------- | ------------------------------------------------- |
+| Sign-up / quote / review / newsletter, per address                    | 6 / 10 / 5 / 10 per hour                          |
+| Sign-in attempts, per address (customers and staff together)          | 30 per 15 minutes                                 |
+| Sign-in attempts, per account, from a device that has never signed in | 5 per 15 minutes, cleared by a successful sign-in |
+| Sign-in attempts, per known device                                    | 10 per 15 minutes                                 |
+| Staff password-reset requests                                         | 5 per hour per address, 3 per hour per account    |
+
+Accounts are never locked. After a successful sign-in, the browser keeps a signed "known device" cookie for 180 days. A device with that cookie skips the per-account limit (it still has its own limit and the per-address one), so someone attacking an account cannot keep its owner out. A device without the cookie waits at most 15 minutes after the attack stops.
+
+**Payload's own endpoints:** `/api/customers/login` and `/api/customers/forgot-password` are refused, because customers sign in only through `/forms/login` and have no self-service reset. `/api/users/login` (the admin sign-in page) goes through the same limits. Visitors can't create customers, quote requests, reviews or newsletter entries through `/api/...`, and GraphQL is turned off.
+
+**Request size:** limits are checked before anything is parsed: 16 KB for form and sign-in posts, 60 MB for a quote with attachments, 16 MB for staff uploads, and 2 MB for other API writes. A post without a `Content-Length` header is refused with 411. Form bodies are also counted while they are read, so a body larger than declared is cut off. A quote must finish uploading within 5 minutes, and at most 4 quotes are processed at once (16 wait in line).
+
+**When the database is unavailable:** protected posts and sign-ins are refused with 503 ("try again"), and the event is logged as an error. Protection is never switched off silently. Protection queries use at most 4 database connections at a time (out of 10), each limited to 2 seconds.
+
+**Clean-up:** expired limits and used tokens are deleted automatically in small batches while the site runs. The tables only hold entries from the last few hours.
+
+**Logs:** refused posts are logged as JSON, with a `security` field (`rate-limited`, `form-token-rejected`, `form-token-replayed`, `honeypot-filled`, `body-rejected`, `native-login-refused`, `recovery-refused`, `protection-unavailable`), the route, the rule and a keyed hash of the visitor's address. Passwords, tokens, e-mails, form content and files are never logged.
+
+### Reverse proxy (required in production)
+
+The application identifies visitors by their network address. `docker/start.mjs` starts the server and records each request's real address, trusting `X-Forwarded-For` only when the connection comes from an address listed in `TRUSTED_PROXIES`. Anyone else's forwarded headers are ignored.
+
+1. Put the site behind one reverse proxy (Caddy or nginx) on the same server, and keep the application port private. `compose.yaml` already publishes it only on `127.0.0.1`.
+2. Set `TRUSTED_PROXIES` in `.env` to the address the proxy connects from, as seen inside the container. For a proxy on the host this is the Docker network gateway; find it with `docker network inspect printhub_default` (for example `172.18.0.1`). Ranges such as `172.16.0.0/12` are allowed. Leave it empty when nothing sits in front of the application.
+3. The proxy must append the visitor's address to `X-Forwarded-For`. Caddy does this by default. In nginx, use `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` and `proxy_set_header X-Forwarded-Proto $scheme;`.
+4. Also set the proxy's own limits: a body limit just above 60 MB (nginx `client_max_body_size 61m;`), header and body read timeouts (nginx `client_header_timeout 15s; client_body_timeout 60s;`), and a connection limit per address.
+
+Restart the application after changing `TRUSTED_PROXIES`. If it is set wrongly, everyone behind the proxy shares one address and will reach the limits together; this shows in the logs as many `rate-limited` events from a single client hash.
+
 ## Contact page
 
 Its title and introduction come from **Page d’accueil → Contact**, its photo from the **Méthode** section, and its details from **Coordonnées**. Messages are saved in **Demandes de devis**, like quote requests, with no product, size or chosen deadline. `src/styles/contact.css` holds the form style shared with the quote form.
@@ -169,10 +227,10 @@ Migrations use the database owner account. The application uses a separate accou
 ## Known limits
 
 - **E-mail:** not configured. Nothing is sent, including password resets. An admin sets passwords in the admin.
-- **Customer accounts:** the page says the area is coming soon.
+- **Google sign-in:** switched off until the account-linking fix (see Customer accounts).
 - **Staff MFA:** not included. Needed before going live.
 - **Map:** no map image yet. Upload a licensed one under **Coordonnées**. The address, coordinates and directions links work.
-- **Rate limiting:** kept in memory per application copy. Use a trusted reverse proxy that sets `X-Forwarded-For`.
+- **Abuse protection:** reduces automated abuse but can't stop a large distributed attack on its own. That needs a network-level service in front of the site. There's no proof-of-work challenge; see the anti-abuse report for when to add one.
 - **Changed page addresses:** old addresses aren't redirected.
 - **Adobe Illustrator files:** customers can attach PDF, JPG, PNG and WebP. An `.ai` file works only if it was saved PDF-compatible, and it is stored as a PDF.
 - **Virus scanning, backups and monitoring:** not set up.

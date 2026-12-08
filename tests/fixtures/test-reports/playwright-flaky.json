@@ -1,0 +1,50 @@
+{
+  "suites": [
+    {
+      "title": "home.spec.js",
+      "specs": [
+        {
+          "title": "opens the home page",
+          "tests": [
+            {
+              "projectName": "desktop",
+              "status": "flaky",
+              "expectedStatus": "passed",
+              "results": [
+                {
+                  "status": "failed"
+                },
+                {
+                  "status": "passed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "shows the mobile menu",
+          "tests": [
+            {
+              "projectName": "desktop",
+              "status": "skipped",
+              "expectedStatus": "passed",
+              "results": [
+                {
+                  "status": "skipped"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "suites": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 1
+  }
+}
