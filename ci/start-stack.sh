@@ -16,6 +16,7 @@ compose() {
   docker compose -p "$PROJECT" --env-file "$ENV_FILE" -f compose.yaml -f ci/compose.ci.yaml "$@"
 }
 
-compose up -d --no-build --wait app app-second proxy
+compose up -d --no-build --wait app
+compose up -d --no-build --wait app-second proxy
 compose --profile demo run --rm demo-import
 compose ps
