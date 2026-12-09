@@ -10,8 +10,11 @@ import { LoadingDots } from '../LoadingDots'
 import { AttachmentField } from './AttachmentField'
 import { CategoryChoice } from './CategoryChoice'
 import { sendQuote } from './sendQuote'
+import { FormTrap } from '../forms/FormTrap'
+import { prepareForm } from '../forms/protectedPost'
 import { ServiceChoice } from './ServiceChoice'
 import { TextField } from './TextField'
+import { useCustomerPrefill } from './useCustomerPrefill'
 import { useQuoteSelection, type QuoteOption } from './useQuoteSelection'
 
 type QuoteFormProps = {
@@ -46,6 +49,7 @@ export function QuoteForm({
 }: QuoteFormProps) {
   const id = useId()
   const submissionKey = useRef<string | null>(null)
+  const formRef = useCustomerPrefill()
   const [submission, setSubmission] = useState<Submission>(NOT_SUBMITTED)
   const selection = useQuoteSelection({
     services,
@@ -97,7 +101,14 @@ export function QuoteForm({
   const isSending = submission.state === 'sending'
 
   return (
-    <form className="form" onSubmit={submit} noValidate>
+    <form
+      ref={formRef}
+      className="form"
+      onSubmit={submit}
+      onFocus={() => prepareForm('quote')}
+      noValidate
+    >
+      <FormTrap />
       <div className="form__head">
         <h3>{text.title}</h3>
         <span>{text.required}</span>

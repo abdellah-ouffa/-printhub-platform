@@ -1,6 +1,9 @@
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { logInToAdmin, staffApi, uniqueName } from '../support/staff.js'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const IMAGE = path.resolve(import.meta.dirname, '../../demo-content/images/flyers-tabletop.webp')
 const IMAGE_ALT = 'Image ajoutée pendant un essai'

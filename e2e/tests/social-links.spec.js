@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { logInToAdmin, staffApi } from '../support/staff.js'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const SETTINGS_PATH = '/api/globals/business-settings?locale=fr&depth=0'
 const NETWORKS = [
@@ -14,6 +17,16 @@ let originalLinks
 const saveLinks = async (socialLinks) => {
   const response = await editor.post(SETTINGS_PATH, { data: { socialLinks } })
   expect(response.ok()).toBe(true)
+}
+
+async function saveInAdmin(page) {
+  const saved = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'POST' &&
+      new URL(response.url()).pathname === '/api/globals/business-settings',
+  )
+  await page.locator('#action-save').click()
+  expect((await saved).ok()).toBe(true)
 }
 
 test.beforeEach(async () => {
@@ -68,25 +81,17 @@ test('editing and removing a link in the admin changes the website', async ({ pa
   await logInToAdmin(page, 'editor')
   await page.goto('/admin/globals/business-settings?locale=fr')
   await page.locator('#field-socialLinks__0__url').fill(EDITED_URL)
-  await page.locator('#action-save').click()
-  await expect
-    .poll(async () => {
-      await visitor.goto('/fr')
-      return links.first().getAttribute('href')
-    })
-    .toBe(EDITED_URL)
+  await saveInAdmin(page)
+  await visitor.goto('/fr')
+  await expect(links.first()).toHaveAttribute('href', EDITED_URL)
   await expect(menuLinks.first()).toHaveAttribute('href', EDITED_URL)
 
   await page.reload()
   await page.locator('#socialLinks-row-0 .array-actions__button').click()
   await page.locator('.array-actions__remove:visible').click()
-  await page.locator('#action-save').click()
-  await expect
-    .poll(async () => {
-      await visitor.goto('/fr')
-      return links.allTextContents()
-    })
-    .toEqual(['Instagram', 'YouTube'])
+  await saveInAdmin(page)
+  await visitor.goto('/fr')
+  await expect(links).toHaveText(['Instagram', 'YouTube'])
   await expect(menuLinks).toHaveCount(2)
 
   await saveLinks([])

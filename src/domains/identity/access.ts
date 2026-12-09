@@ -5,8 +5,16 @@ export type StaffRole = (typeof STAFF_ROLES)[number]
 
 type AuthenticatedRequest = Pick<PayloadRequest, 'user'>
 
+export function staffUser({ user }: AuthenticatedRequest) {
+  return user?.collection === 'users' ? user : null
+}
+
+export function customerUser({ user }: AuthenticatedRequest) {
+  return user?.collection === 'customers' ? user : null
+}
+
 export function hasRole(request: AuthenticatedRequest, ...roles: StaffRole[]): boolean {
-  const role = request.user?.role
+  const role = staffUser(request)?.role
   return role ? roles.includes(role) : false
 }
 

@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { firstMediaId, staffApi, uniqueName, visitorApi } from '../support/staff.js'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const moveTo = async (page, target) => {
   await target.waitFor()
@@ -117,7 +120,12 @@ test('staff changes to the product menu reach the website', async () => {
       image,
       visibility: 'visible',
       _status: 'published',
-      groups: [{ title: 'Colonne', items: [{ label: `Produit ${title}`, description: `Texte ${title}`, image }] }],
+      groups: [
+        {
+          title: 'Colonne',
+          items: [{ label: `Produit ${title}`, description: `Texte ${title}`, image }],
+        },
+      ],
     },
   })
   expect(created.status()).toBe(201)

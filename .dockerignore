@@ -1,6 +1,7 @@
 node_modules
 .next
 .env*
+ci/.env*
 !.env.example
 .git
 .github

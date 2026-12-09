@@ -1,0 +1,22 @@
+rules:
+  - id: printhub-forwarded-header-outside-guard
+    message: Client addresses come only from the request guard in docker/request-guard.mjs. Read clientAddress() from src/domains/protection/clientAddress.ts instead of forwarding headers, which visitors can forge.
+    severity: ERROR
+    languages: [javascript, typescript]
+    paths:
+      include:
+        - /src/
+    pattern-either:
+      - pattern: $HEADERS.get("=~/^(?i)(x-forwarded-for|x-real-ip|forwarded|cf-connecting-ip|true-client-ip)$/")
+      - pattern: $HEADERS["=~/^(?i)(x-forwarded-for|x-real-ip|forwarded|cf-connecting-ip|true-client-ip)$/"]
+  - id: printhub-raw-sql-interpolation
+    message: Build SQL with drizzle's sql template or parameters, never by joining strings.
+    severity: ERROR
+    languages: [typescript]
+    paths:
+      include:
+        - /src/
+    pattern-either:
+      - pattern: sql.raw(`...${$X}...`)
+      - pattern: $POOL.query(`...${$X}...`, ...)
+      - pattern: $POOL.query(`...${$X}...`)

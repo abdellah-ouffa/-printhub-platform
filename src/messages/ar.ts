@@ -1,3 +1,5 @@
+import { account } from './account/ar'
+
 import type { Messages } from './fr'
 
 export const ar: Messages = {
@@ -251,11 +253,7 @@ export const ar: Messages = {
     invalid: 'اختاروا تقييمًا، وأدخلوا اسمكم، واكتبوا 20 حرفًا على الأقل، وضعوا علامة الموافقة.',
     failed: 'فشل الإرسال. أعيدوا المحاولة.',
   },
-  account: {
-    kicker: 'فضاء الزبناء',
-    title: 'فضاء الزبناء قريبًا.',
-    text: 'إنشاء الحسابات غير متاح بعد. لبدء مشروعكم الآن، أرسلوا طلب عرض سعر.',
-  },
+  account,
   footer: { company: 'PrintHub' },
   notFound: {
     title: 'هذه الصفحة غير موجودة.',

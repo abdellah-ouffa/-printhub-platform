@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { resetProtection } from '../support/forms.js'
+
+test.beforeEach(() => resetProtection())
 
 const SECTIONS = [
   '',

@@ -2,7 +2,6 @@ import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { detectAttachmentType, readAttachments } from '@/domains/enquiries/attachments'
 import { quoteSchema, toQuoteErrors } from '@/domains/enquiries/quoteSchema'
-import { createRateLimiter } from '@/domains/enquiries/rateLimit'
 import { createReference } from '@/domains/enquiries/reference'
 
 const validQuote = {
@@ -52,13 +51,7 @@ describe('attachments', () => {
   })
 })
 
-describe('abuse protection', () => {
-  it('blocks a visitor above the limit and resets later', () => {
-    const isAllowed = createRateLimiter({ maximum: 2, windowMs: 1000 })
-    expect([0, 1, 2].map((time) => isAllowed('visitor', time))).toEqual([true, true, false])
-    expect(isAllowed('visitor', 1000)).toBe(true)
-  })
-
+describe('quote references', () => {
   it('creates references without ambiguous characters', () => {
     expect(createReference(new Date('2026-12-02'))).toMatch(/^PH-2026-[2-9A-HJ-NP-Z]{8}$/)
   })

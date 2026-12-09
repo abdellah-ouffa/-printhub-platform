@@ -18,6 +18,10 @@ test-results/
 *.pfx
 *.dump
 *.sql
+!/ci/migrations/runtime-role.sql
+!/ci/migrations/seed-baseline.sql
+!/ci/migrations/verify-schema.sql
+!/ci/migrations/verify-upgrade.sql
 *.sql.gz
 *.bak
 *.backup
@@ -31,3 +35,11 @@ credentials*.json
 .DS_Store
 Thumbs.db
 backups/
+/docs/
+/plans/
+/reports/
+/.*/
+!/.github/
+!/.semgrep/
+/*.md
+!/README.md

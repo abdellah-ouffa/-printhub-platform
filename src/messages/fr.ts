@@ -1,3 +1,5 @@
+import { account } from './account/fr'
+
 export const fr = {
   meta: {
     title: 'PrintHub — Impression, enseignes et signalétique à Marrakech',
@@ -252,11 +254,7 @@ export const fr = {
       'Choisissez une note, indiquez votre nom, écrivez 20 caractères minimum et cochez l’accord.',
     failed: 'L’envoi a échoué. Réessayez.',
   },
-  account: {
-    kicker: 'Espace client',
-    title: 'L’espace client arrive bientôt.',
-    text: 'La création de compte n’est pas encore ouverte. Pour démarrer un projet dès maintenant, envoyez une demande de devis.',
-  },
+  account,
   footer: { company: 'PrintHub' },
   notFound: {
     title: 'Cette page n’existe pas.',

@@ -1,0 +1,17 @@
+{
+	admin off
+	servers {
+		timeouts {
+			read_header 15s
+			read_body 5m
+			idle 2m
+		}
+	}
+}
+
+{$PRINTHUB_SITE_ADDRESS} {
+	request_body {
+		max_size 61MB
+	}
+	reverse_proxy {$PRINTHUB_UPSTREAM}
+}

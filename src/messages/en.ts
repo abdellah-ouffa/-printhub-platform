@@ -1,3 +1,5 @@
+import { account } from './account/en'
+
 import type { Messages } from './fr'
 
 export const en: Messages = {
@@ -253,11 +255,7 @@ export const en: Messages = {
       'Choose a rating, enter your name, write at least 20 characters and tick the agreement.',
     failed: 'Sending failed. Please try again.',
   },
-  account: {
-    kicker: 'Customer area',
-    title: 'The customer area is coming soon.',
-    text: 'Account creation is not open yet. To start a project now, send a quote request.',
-  },
+  account,
   footer: { company: 'PrintHub' },
   notFound: {
     title: 'This page doesn’t exist.',

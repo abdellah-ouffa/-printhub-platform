@@ -134,6 +134,15 @@ export const QuoteRequests: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
+      name: 'customer',
+      label: 'Compte client',
+      type: 'relationship',
+      relationTo: 'customers',
+      index: true,
+      access: submittedByVisitor,
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
       name: 'assignedTo',
       label: 'Responsable',
       type: 'relationship',

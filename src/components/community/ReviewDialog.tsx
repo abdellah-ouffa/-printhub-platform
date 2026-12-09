@@ -9,6 +9,8 @@ import { fill } from '@/messages/fill'
 import { Icon } from '../Icon'
 import { InkDots } from '../InkDots'
 import { LoadingDots } from '../LoadingDots'
+import { FormTrap } from '../forms/FormTrap'
+import { prepareForm } from '../forms/protectedPost'
 import { postJson } from './postJson'
 
 const RATINGS = [1, 2, 3, 4, 5]
@@ -42,7 +44,10 @@ export function ReviewDialog({ locale, text, closeLabel, reviews }: ReviewDialog
       return
     }
     setIsSending(true)
-    const isSaved = await postJson('/forms/review', validation.data)
+    const isSaved = await postJson('review', {
+      ...validation.data,
+      website: fields.get('website') ?? '',
+    })
     setIsSending(false)
     setIsSent(isSaved)
     setError(isSaved ? null : text.failed)
@@ -122,7 +127,13 @@ export function ReviewDialog({ locale, text, closeLabel, reviews }: ReviewDialog
                   </li>
                 ))}
               </ul>
-              <form className="avis__form" onSubmit={submit} noValidate>
+              <form
+                className="avis__form"
+                onSubmit={submit}
+                onFocus={() => prepareForm('review')}
+                noValidate
+              >
+                <FormTrap />
                 <fieldset className="rating">
                   <legend>{text.rating}</legend>
                   <div className="rating__stars">
