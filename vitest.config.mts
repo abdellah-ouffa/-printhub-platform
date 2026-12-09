@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    allowOnly: false,
     retry: 0,
     setupFiles: ['tests/setup.ts'],
   },

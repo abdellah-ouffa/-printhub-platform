@@ -38,6 +38,28 @@ async function customerApi(email) {
   return api
 }
 
+test('signup waits for hydration and accepts one normal company selection', async ({ page }) => {
+  const scripts = Promise.withResolvers()
+  await page.route('**/_next/static/**', async (route) => {
+    if (route.request().resourceType() === 'script') await scripts.promise
+    await route.continue()
+  })
+  const form = page.locator('.signup__form')
+  const company = form.getByRole('radio', { name: 'Entreprise' })
+  try {
+    await page.goto('/fr/account', { waitUntil: 'commit' })
+    await expect(company).toBeDisabled()
+    await expect(form.locator('.signup__submit')).toBeDisabled()
+    scripts.resolve()
+    await expect(company).toBeEnabled()
+    await form.locator('label[for="signup-company"]').click()
+    await expect(company).toBeChecked()
+    await expect(form.locator('input[name="company"]')).toBeVisible()
+  } finally {
+    scripts.resolve()
+  }
+})
+
 test('a visitor signs up, sends a prefilled request, follows it and signs back in @responsive', async ({
   page,
 }) => {
@@ -47,12 +69,10 @@ test('a visitor signs up, sends a prefilled request, follows it and signs back i
   await page.goto('/fr/account')
   await expect(page.locator('h1')).toContainText('compte PrintHub')
   const company = page.getByRole('radio', { name: 'Entreprise' })
-  await expect(async () => {
-    await company.click({ force: true })
-    await expect(form.locator('.segmented')).toHaveAttribute('data-choice', 'company', {
-      timeout: 1_000,
-    })
-  }).toPass({ timeout: 30_000 })
+  await expect(company).toBeEnabled()
+  await form.locator('label[for="signup-company"]').click()
+  await expect(company).toBeChecked()
+  await expect(form.locator('input[name="company"]')).toBeVisible()
   await form.locator('.signup__submit').click()
   await expect(form.locator('.signup__summary')).toHaveText(
     'Corrigez les champs signalés pour continuer.',

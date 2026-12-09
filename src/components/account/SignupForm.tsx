@@ -11,6 +11,7 @@ import { PasswordField } from './PasswordField'
 import { sendAccount } from './sendAccount'
 import { FormTrap } from '@/components/forms/FormTrap'
 import { prepareForm } from '@/components/forms/protectedPost'
+import { useIsHydrated } from '../hooks/useIsHydrated'
 
 type AccountType = 'person' | 'company'
 type SignupFormProps = { locale: Locale; text: Messages['account']; onSignedIn: () => void }
@@ -18,6 +19,7 @@ type SignupFormProps = { locale: Locale; text: Messages['account']; onSignedIn: 
 const value = (fields: FormData, name: string) => String(fields.get(name) ?? '')
 
 export function SignupForm({ locale, text, onSignedIn }: SignupFormProps) {
+  const isHydrated = useIsHydrated()
   const form = useRef<HTMLFormElement>(null)
   const [accountType, setAccountType] = useState<AccountType>('person')
   const [invalid, setInvalid] = useState<SignupField[]>([])
@@ -72,7 +74,7 @@ export function SignupForm({ locale, text, onSignedIn }: SignupFormProps) {
       >
         {problem}
       </p>
-      <fieldset className="account-type">
+      <fieldset className="account-type" disabled={!isHydrated}>
         <legend>{text.youAre}</legend>
         <div className="segmented" data-choice={accountType}>
           {(['person', 'company'] as const).map((type) => (
@@ -158,7 +160,8 @@ export function SignupForm({ locale, text, onSignedIn }: SignupFormProps) {
       <button
         className="btn btn--ink btn--lg signup__submit"
         type="submit"
-        aria-disabled={isSending}
+        disabled={!isHydrated}
+        aria-disabled={!isHydrated || isSending}
         aria-busy={isSending}
       >
         {text.create}
