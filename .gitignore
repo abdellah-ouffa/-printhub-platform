@@ -35,3 +35,11 @@ credentials*.json
 .DS_Store
 Thumbs.db
 backups/
+/docs/
+/plans/
+/reports/
+/.*/
+!/.github/
+!/.semgrep/
+/*.md
+!/README.md
