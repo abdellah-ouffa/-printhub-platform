@@ -2,7 +2,14 @@ import type { Access, CollectionConfig, FieldAccess } from 'payload'
 import { LOCALES } from '@/config/locales'
 import { env } from '@/config/env'
 import { limitAuthentication, rememberDevice } from '@/domains/protection/loginLimits'
-import { adminsOnly, customerUser, hasRole, nobody, STAFF_ROLES } from '@/domains/identity/access'
+import {
+  adminFieldOnly,
+  adminsOnly,
+  customerUser,
+  hasRole,
+  nobody,
+} from '@/domains/identity/access'
+import { limitProfileChanges } from './profileChanges'
 
 const SESSION_SECONDS = 30 * 24 * 60 * 60
 
@@ -11,10 +18,9 @@ const ownAccount = (req: Parameters<Access>[0]['req']) => {
   return customer ? { id: { equals: customer.id } } : false
 }
 
-const staffOrSelf: Access = ({ req }) => hasRole(req, ...STAFF_ROLES) || ownAccount(req)
 const salesOrSelf: Access = ({ req }) => hasRole(req, 'admin', 'sales') || ownAccount(req)
+const adminOrSelf: Access = ({ req }) => hasRole(req, 'admin') || ownAccount(req)
 
-const staffField: FieldAccess = ({ req }) => hasRole(req, ...STAFF_ROLES)
 const serverOnly: FieldAccess = () => false
 
 export const ACCOUNT_TYPES = ['person', 'company'] as const
@@ -34,12 +40,15 @@ export const Customers: CollectionConfig = {
     description:
       'Comptes créés par les clients sur le site. Ils ne donnent jamais accès à l’administration.',
   },
-  hooks: { beforeOperation: [limitAuthentication], afterLogin: [rememberDevice] },
+  hooks: {
+    beforeOperation: [limitAuthentication, limitProfileChanges],
+    afterLogin: [rememberDevice],
+  },
   access: {
     admin: () => false,
     create: nobody,
-    read: staffOrSelf,
-    update: salesOrSelf,
+    read: salesOrSelf,
+    update: adminOrSelf,
     delete: adminsOnly,
     unlock: adminsOnly,
   },
@@ -87,7 +96,7 @@ export const Customers: CollectionConfig = {
       label: 'Compte Google relié',
       type: 'text',
       index: true,
-      access: { read: staffField, create: serverOnly, update: serverOnly },
+      access: { read: adminFieldOnly, create: serverOnly, update: serverOnly },
       admin: { readOnly: true, position: 'sidebar' },
     },
   ],

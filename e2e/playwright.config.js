@@ -6,6 +6,7 @@ const chrome = { browserName: 'chromium', ...(channel === 'chromium' ? {} : { ch
 
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './support/global-setup.js',
   outputDir: './test-output',
   timeout: 90_000,
   expect: { timeout: 15_000 },

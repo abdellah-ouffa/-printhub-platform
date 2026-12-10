@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { disposableProject } from './disposable.js'
 
 const MINIMUM_AGE_MS = 1300
 
@@ -15,16 +16,8 @@ export async function formHeaders(api, purpose) {
   return { 'x-form-token': await formToken(api, purpose) }
 }
 
-const WORKING_PROJECT = 'printhub'
-
 export function testDatabaseContainer() {
-  const project = process.env.PRINTHUB_COMPOSE_PROJECT
-  if (!project || project === WORKING_PROJECT) {
-    throw new Error(
-      'Set PRINTHUB_COMPOSE_PROJECT to a disposable test stack. Tests never touch the working site.',
-    )
-  }
-  return `${project}-database-1`
+  return `${disposableProject()}-database-1`
 }
 
 export function resetProtection() {
