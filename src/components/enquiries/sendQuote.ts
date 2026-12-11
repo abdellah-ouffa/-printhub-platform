@@ -7,10 +7,11 @@ const responseSchema = z.union([
   z.object({
     errors: z.array(
       z.object({
-        field: z.enum(['name', 'contact', 'attachments', 'form']),
+        field: z.enum(['name', 'contact', 'message', 'attachments', 'form']),
         code: z.enum([
           'required',
           'invalid-contact',
+          'message-required',
           'attachment-type',
           'attachment-size',
           'attachment-count',

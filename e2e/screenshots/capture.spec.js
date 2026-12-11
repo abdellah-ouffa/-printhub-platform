@@ -52,6 +52,7 @@ test('admin screenshots', async ({ page }) => {
   const visitor = await visitorApi()
   await visitor.post('/forms/quote', {
     multipart: {
+      kind: 'contact',
       submissionKey: crypto.randomUUID(),
       locale: 'fr',
       name: 'Exemple de demande',

@@ -153,6 +153,7 @@ test('a quote retry may reuse its token but another quote may not', async () => 
   const visitor = await visitorApi()
   const headers = await formHeaders(visitor, 'quote')
   const fields = (submissionKey) => ({
+    kind: 'quote',
     submissionKey,
     locale: 'fr',
     name: 'Client essai',
@@ -182,6 +183,7 @@ test('a quote with more than 10 MB of attachments arrives whole', async () => {
   const file = (name) => ({ name, mimeType: 'application/pdf', buffer: createPdf(6 * 1024 * 1024) })
   const [first, second] = [file('plan-a.pdf'), file('plan-b.pdf')]
   const multipart = new FormData()
+  multipart.set('kind', 'quote')
   multipart.set('submissionKey', crypto.randomUUID())
   multipart.set('locale', 'fr')
   multipart.set('name', 'Client essai')

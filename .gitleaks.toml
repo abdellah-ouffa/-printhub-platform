@@ -4,8 +4,8 @@ title = "PrintHub secret scanning"
 useDefault = true
 
 [[allowlists]]
-description = "Fixed UUID used as the submission key of a test quote, not a credential"
+description = "Fixed submission UUID used by enquiry validation tests, not a credential"
 condition = "AND"
 targetRules = ["generic-api-key"]
-paths = ['''(^|/)tests/enquiries\.test\.ts$''']
+paths = ['''(^|/)tests/(enquiries|enquiryKinds)\.test\.ts$''']
 regexes = ['''^f3f0d2a4-7a0b-4a51-9d3a-0a1f2b3c4d5e$''']

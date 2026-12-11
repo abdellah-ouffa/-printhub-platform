@@ -191,6 +191,7 @@ export const ar: Messages = {
     errors: {
       required: 'أدخلوا اسمكم.',
       'invalid-contact': 'أدخلوا رقم هاتف أو بريدًا إلكترونيًا صحيحًا.',
+      'message-required': 'اكتبوا رسالتكم.',
       'attachment-type': 'أحد الملفات ليس PDF أو JPG أو PNG أو WebP قابلًا للقراءة.',
       'attachment-size': 'أحد الملفات يتجاوز 10 ميغابايت.',
       'attachment-count': 'أرفقوا 5 ملفات كحد أقصى.',
@@ -211,6 +212,7 @@ export const ar: Messages = {
   },
   contactForm: {
     title: 'راسلونا',
+    required: 'الحقول المطلوبة: الاسم ووسيلة التواصل والرسالة',
     projectType: 'موضوع رسالتكم',
     message: 'رسالتكم',
     messageHint: 'سؤال، فكرة، مشروع…',

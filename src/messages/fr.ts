@@ -190,6 +190,7 @@ export const fr = {
     errors: {
       required: 'Indiquez votre nom.',
       'invalid-contact': 'Indiquez un téléphone ou un e-mail valide.',
+      'message-required': 'Écrivez votre message.',
       'attachment-type': 'Un fichier n’est pas un PDF, JPG, PNG ou WebP lisible.',
       'attachment-size': 'Un fichier dépasse 10 Mo.',
       'attachment-count': 'Joignez 5 fichiers au maximum.',
@@ -210,6 +211,7 @@ export const fr = {
   },
   contactForm: {
     title: 'Écrivez-nous',
+    required: 'Champs requis : nom, contact et message',
     projectType: 'Votre message concerne',
     message: 'Votre message',
     messageHint: 'Une question, une idée, un projet…',

@@ -5,6 +5,7 @@ import { quoteSchema, toQuoteErrors } from '@/domains/enquiries/quoteSchema'
 import { createReference } from '@/domains/enquiries/reference'
 
 const validQuote = {
+  kind: 'quote',
   submissionKey: 'f3f0d2a4-7a0b-4a51-9d3a-0a1f2b3c4d5e',
   locale: 'fr',
   name: 'Sara Test',

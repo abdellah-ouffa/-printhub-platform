@@ -11,7 +11,7 @@ import {
 import { env } from '@/config/env'
 import { listFilter } from '@/domains/publishing/publicFilter'
 import type { Attachment } from './attachments'
-import type { QuoteInput } from './quoteSchema'
+import type { EnquiryInput } from './quoteSchema'
 import { createReference } from './reference'
 
 type SelectableCollection = 'services' | 'categories'
@@ -55,22 +55,36 @@ async function keepIfInCategory(
   return totalDocs > 0 ? image : null
 }
 
-async function saveQuote(
+async function quoteDetails(req: PayloadRequest, input: EnquiryInput) {
+  if (input.kind === 'contact') {
+    return { service: await keepIfPublic(req, 'services', input.service) }
+  }
+  const category = await keepIfPublic(req, 'categories', input.category)
+  return {
+    service: await keepIfPublic(req, 'services', input.service),
+    category,
+    image: await keepIfInCategory(req, category, input.image),
+    dimensions: input.dimensions,
+    deadline: input.deadline,
+  }
+}
+
+async function saveEnquiry(
   req: PayloadRequest,
-  input: QuoteInput,
+  input: EnquiryInput,
   attachments: Attachment[],
   customer: number | null,
 ): Promise<string> {
-  const service = await keepIfPublic(req, 'services', input.service)
-  const category = await keepIfPublic(req, 'categories', input.category)
-  const image = await keepIfInCategory(req, category, input.image)
   const quote = await req.payload.create({
     collection: 'quote-requests',
     data: {
-      ...input,
-      service,
-      category,
-      image,
+      kind: input.kind,
+      submissionKey: input.submissionKey,
+      locale: input.locale,
+      name: input.name,
+      contact: input.contact,
+      message: input.message,
+      ...(await quoteDetails(req, input)),
       customer,
       reference: createReference(new Date()),
       status: 'new',
@@ -94,9 +108,9 @@ async function discardFiles(attachments: Attachment[]): Promise<void> {
   )
 }
 
-export async function submitQuote(
+export async function submitEnquiry(
   payload: Payload,
-  input: QuoteInput,
+  input: EnquiryInput,
   attachments: Attachment[],
   customer: number | null = null,
 ): Promise<string> {
@@ -106,7 +120,7 @@ export async function submitQuote(
   const req = await createLocalReq({}, payload)
   await initTransaction(req)
   try {
-    const reference = await saveQuote(req, input, attachments, customer)
+    const reference = await saveEnquiry(req, input, attachments, customer)
     await commitTransaction(req)
     return reference
   } catch (error) {

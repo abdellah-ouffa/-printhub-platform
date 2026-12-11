@@ -192,6 +192,7 @@ export const en: Messages = {
     errors: {
       required: 'Enter your name.',
       'invalid-contact': 'Enter a valid phone number or email.',
+      'message-required': 'Write your message.',
       'attachment-type': 'One file is not a readable PDF, JPG, PNG or WebP.',
       'attachment-size': 'One file is larger than 10 MB.',
       'attachment-count': 'Attach 5 files at most.',
@@ -212,6 +213,7 @@ export const en: Messages = {
   },
   contactForm: {
     title: 'Write to us',
+    required: 'Required: name, contact and message',
     projectType: 'Your message is about',
     message: 'Your message',
     messageHint: 'A question, an idea, a project…',

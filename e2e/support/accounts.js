@@ -48,6 +48,7 @@ export async function signUp(label, extra = {}) {
 }
 
 export const quoteFields = (overrides = {}) => ({
+  kind: 'quote',
   submissionKey: crypto.randomUUID(),
   locale: 'fr',
   name: 'Client essai',
