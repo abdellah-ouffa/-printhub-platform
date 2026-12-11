@@ -21,12 +21,12 @@ export function credentialsFor(role) {
   }
 }
 
-export function visitorApi() {
-  return request.newContext({ baseURL: BASE_URL, extraHTTPHeaders: { Origin: BASE_URL } })
+export function visitorApi(baseURL = BASE_URL) {
+  return request.newContext({ baseURL, extraHTTPHeaders: { Origin: BASE_URL } })
 }
 
-export async function staffApi(role) {
-  const api = await visitorApi()
+export async function staffApi(role, baseURL = BASE_URL) {
+  const api = await visitorApi(baseURL)
   const response = await api.post('/api/users/login', { data: credentialsFor(role) })
   if (!response.ok()) throw new Error(`${role} login failed with ${response.status()}`)
   return api

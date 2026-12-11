@@ -10,13 +10,14 @@ import {
   type FormRejection,
 } from '@/domains/enquiries/publicFormGuard'
 import {
-  quoteSchema,
+  enquiryFields,
+  enquirySchema,
   toQuoteErrors,
   type QuoteError,
   type QuoteErrorCode,
   type QuoteResponse,
 } from '@/domains/enquiries/quoteSchema'
-import { submitQuote } from '@/domains/enquiries/submitQuote'
+import { submitEnquiry } from '@/domains/enquiries/submitQuote'
 import { createGate, GateClosedError } from '@/domains/protection/gate'
 import { BODY_LIMITS } from '@/domains/protection/rules'
 
@@ -55,7 +56,7 @@ function isRejectedArtwork(error: unknown): boolean {
 }
 
 async function save(request: Request, accepted: Accepted<FormData>): Promise<Response> {
-  const input = quoteSchema.safeParse(Object.fromEntries(accepted.body))
+  const input = enquirySchema.safeParse(enquiryFields(accepted.body))
   if (!input.success) return reject(422, ...toQuoteErrors(input.error))
   const files = await readAttachments(accepted.body.getAll('attachments'))
   if ('code' in files) return reject(422, { field: 'attachments', code: files.code })
@@ -65,7 +66,7 @@ async function save(request: Request, accepted: Accepted<FormData>): Promise<Res
   const { payload } = accepted
   try {
     const customer = await currentCustomer(payload, request.headers)
-    const reference = await submitQuote(
+    const reference = await submitEnquiry(
       payload,
       input.data,
       files.attachments,

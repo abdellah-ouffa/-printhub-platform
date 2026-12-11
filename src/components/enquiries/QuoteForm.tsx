@@ -98,6 +98,7 @@ export function QuoteForm({
     return error ? text.errors[error.code] : null
   }
   const formError = errorFor('form')
+  const messageError = errorFor('message')
   const isSending = submission.state === 'sending'
 
   return (
@@ -114,6 +115,7 @@ export function QuoteForm({
         <span>{text.required}</span>
       </div>
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="kind" value={isMessage ? 'contact' : 'quote'} />
       <ServiceChoice
         label={text.projectType}
         services={services}
@@ -169,8 +171,16 @@ export function QuoteForm({
           id={`${id}-message`}
           name="message"
           maxLength={4000}
+          required={isMessage}
           placeholder={text.messageHint}
+          aria-invalid={messageError ? true : undefined}
+          aria-describedby={messageError ? `${id}-message-error` : undefined}
         />
+        {messageError && (
+          <p className="field__error" id={`${id}-message-error`}>
+            {messageError}
+          </p>
+        )}
       </div>
       <AttachmentField text={text} error={errorFor('attachments')} />
       {formError && (

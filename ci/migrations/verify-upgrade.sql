@@ -14,4 +14,36 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Baseline quote request was not preserved';
   END IF;
+
+  IF (SELECT string_agg(reference || ':' || kind, ',' ORDER BY reference) FROM quote_requests
+      WHERE reference LIKE 'PH-UPGRADE-%') IS DISTINCT FROM
+     'PH-UPGRADE-0001:unclassified,PH-UPGRADE-0002:unclassified,PH-UPGRADE-0003:quote,PH-UPGRADE-0004:quote' THEN
+    RAISE EXCEPTION 'Legacy enquiries were not classified by the migration rule';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM quote_requests
+    WHERE reference LIKE 'PH-UPGRADE-%' AND (classified_by_id IS NOT NULL OR classified_at IS NOT NULL)
+  ) THEN
+    RAISE EXCEPTION 'The migration must not claim a staff classification';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM quote_requests
+    WHERE reference = 'PH-UPGRADE-0002' AND name = 'Contact Ancien' AND contact = '+212600000002'
+      AND locale = 'ar' AND message = 'Question sans détails' AND deadline = 'flexible' AND status = 'new'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM quote_requests
+    WHERE reference = 'PH-UPGRADE-0003' AND dimensions = '500 x A5' AND status = 'quoted'
+  ) THEN
+    RAISE EXCEPTION 'Legacy enquiry content was not preserved';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM enquiry_artwork a JOIN quote_requests q ON q.id = a.quote_id
+    WHERE q.reference = 'PH-UPGRADE-0002' AND a.filename = 'legacy-plan.pdf'
+      AND a.mime_type = 'application/pdf' AND a.filesize = 2048
+  ) THEN
+    RAISE EXCEPTION 'Legacy enquiry attachment was not preserved';
+  END IF;
 END $$;

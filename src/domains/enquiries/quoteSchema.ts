@@ -12,6 +12,7 @@ export const ATTACHMENT_TYPES = [
 ] as const
 
 const EMAIL_OR_PHONE = /^([^\s@]+@[^\s@]+\.[^\s@]{2,}|\+?[\d\s().-]{8,24})$/
+const FORM_CONTROLS = new Set(['website', 'attachments'])
 
 const optionalId = z
   .union([z.literal(''), z.coerce.number().int().positive()])
@@ -20,24 +21,46 @@ const optionalId = z
 
 const optionalText = (max: number) => z.string().trim().max(max).default('')
 
-export const quoteSchema = z.object({
+const sharedFields = {
   submissionKey: z.uuid(),
   locale: z.enum(LOCALES),
   service: optionalId,
+  name: z.string().trim().min(2).max(120),
+  contact: z.string().trim().max(160).regex(EMAIL_OR_PHONE),
+}
+
+const absent = z.never().optional()
+
+export const contactSchema = z.object({
+  ...sharedFields,
+  kind: z.literal('contact'),
+  message: z.string().trim().min(1).max(4000),
+  category: absent,
+  image: absent,
+  dimensions: absent,
+  deadline: absent,
+})
+
+export const quoteSchema = z.object({
+  ...sharedFields,
+  kind: z.literal('quote'),
   category: optionalId,
   image: optionalId,
   dimensions: optionalText(200),
   deadline: z.enum(DEADLINES).default('flexible'),
-  name: z.string().trim().min(2).max(120),
-  contact: z.string().trim().max(160).regex(EMAIL_OR_PHONE),
   message: optionalText(4000),
 })
 
+export const enquirySchema = z.discriminatedUnion('kind', [contactSchema, quoteSchema])
+
+export type ContactInput = z.infer<typeof contactSchema>
 export type QuoteInput = z.infer<typeof quoteSchema>
-export type QuoteField = 'name' | 'contact' | 'attachments' | 'form'
+export type EnquiryInput = z.infer<typeof enquirySchema>
+export type QuoteField = 'name' | 'contact' | 'message' | 'attachments' | 'form'
 export type QuoteErrorCode =
   | 'required'
   | 'invalid-contact'
+  | 'message-required'
   | 'attachment-type'
   | 'attachment-size'
   | 'attachment-count'
@@ -48,11 +71,24 @@ export type QuoteErrorCode =
 export type QuoteError = { field: QuoteField; code: QuoteErrorCode }
 export type QuoteResponse = { reference: string } | { errors: QuoteError[] }
 
+export function enquiryFields(form: FormData): Record<string, FormDataEntryValue> {
+  const fields: Record<string, FormDataEntryValue> = {}
+  for (const [key, value] of form.entries()) {
+    if (!FORM_CONTROLS.has(key)) fields[key] = value
+  }
+  return fields
+}
+
 export function toQuoteErrors(error: z.ZodError): QuoteError[] {
-  const fields = new Set(error.issues.map((issue) => issue.path[0]))
+  const fields = new Set(
+    error.issues.map((issue) =>
+      issue.path[0] === 'message' && issue.code === 'too_small' ? 'empty-message' : issue.path[0],
+    ),
+  )
   const errors: QuoteError[] = []
   if (fields.delete('name')) errors.push({ field: 'name', code: 'required' })
   if (fields.delete('contact')) errors.push({ field: 'contact', code: 'invalid-contact' })
+  if (fields.delete('empty-message')) errors.push({ field: 'message', code: 'message-required' })
   if (fields.size > 0) errors.push({ field: 'form', code: 'invalid-form' })
   return errors
 }

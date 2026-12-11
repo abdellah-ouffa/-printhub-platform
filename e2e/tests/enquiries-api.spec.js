@@ -12,6 +12,7 @@ const PDF = {
 }
 
 const quoteFields = (overrides = {}) => ({
+  kind: 'quote',
   submissionKey: crypto.randomUUID(),
   locale: 'fr',
   name: 'Client essai',

@@ -1,10 +1,13 @@
 import type { CollectionBeforeDeleteHook, CollectionConfig } from 'payload'
 import { LOCALES } from '@/config/locales'
 import { adminsOnly, nobody, salesTeam } from '@/domains/identity/access'
+import { classifyEnquiry } from './classification'
+import { allowsStatus, KIND_LABELS, STORED_KINDS } from './enquiryKinds'
 import { DEADLINES } from './quoteSchema'
 import { recordStatusChange } from './statusHistory'
 
 const submittedByVisitor = { update: () => false }
+const quoteDetail = { condition: (data: { kind?: string }) => data?.kind !== 'contact' }
 
 const QUOTE_STATUSES = [
   { label: 'Nouvelle', value: 'new' },
@@ -24,17 +27,64 @@ const deleteArtwork: CollectionBeforeDeleteHook = async ({ id, req }) => {
 
 export const QuoteRequests: CollectionConfig = {
   slug: 'quote-requests',
-  labels: { singular: 'Demande de devis', plural: 'Demandes de devis' },
+  labels: {
+    singular: { fr: 'Demande', ar: 'طلب', en: 'Enquiry' },
+    plural: { fr: 'Demandes reçues', ar: 'الطلبات الواردة', en: 'Enquiries' },
+  },
   admin: {
     group: 'Demandes',
     useAsTitle: 'reference',
-    defaultColumns: ['reference', 'name', 'contact', 'status', 'createdAt'],
+    defaultColumns: ['reference', 'kind', 'name', 'contact', 'status', 'createdAt'],
     listSearchableFields: ['reference', 'name', 'contact'],
+    components: { beforeListTable: ['/components/admin/EnquiryViews#EnquiryViews'] },
   },
   defaultSort: '-createdAt',
   access: { read: salesTeam, create: nobody, update: salesTeam, delete: adminsOnly },
-  hooks: { beforeChange: [recordStatusChange], beforeDelete: [deleteArtwork] },
+  hooks: {
+    beforeChange: [classifyEnquiry, recordStatusChange],
+    beforeDelete: [deleteArtwork],
+  },
   fields: [
+    {
+      name: 'kind',
+      label: { fr: 'Type', ar: 'النوع', en: 'Type' },
+      type: 'select',
+      required: true,
+      index: true,
+      options: STORED_KINDS.map((value) => ({ label: KIND_LABELS[value], value })),
+      admin: {
+        position: 'sidebar',
+        description: {
+          fr: 'Une demande « À classer » peut recevoir un type une seule fois.',
+          ar: 'يمكن تحديد نوع الطلب «بانتظار التصنيف» مرة واحدة فقط.',
+          en: 'A request marked “To classify” can be given a type once.',
+        },
+      },
+    },
+    {
+      name: 'classifiedBy',
+      label: { fr: 'Classée par', ar: 'صنّفه', en: 'Classified by' },
+      type: 'relationship',
+      relationTo: 'users',
+      access: submittedByVisitor,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        condition: (data) => Boolean(data?.classifiedAt),
+      },
+    },
+    {
+      name: 'classifiedAt',
+      label: { fr: 'Classée le', ar: 'تاريخ التصنيف', en: 'Classified on' },
+      type: 'date',
+      access: submittedByVisitor,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        date: { pickerAppearance: 'dayAndTime' },
+        condition: (data) => Boolean(data?.classifiedAt),
+      },
+    },
     {
       name: 'reference',
       label: 'Référence',
@@ -80,6 +130,7 @@ export const QuoteRequests: CollectionConfig = {
           type: 'relationship',
           relationTo: 'categories',
           access: submittedByVisitor,
+          admin: quoteDetail,
         },
       ],
     },
@@ -89,6 +140,7 @@ export const QuoteRequests: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       access: submittedByVisitor,
+      admin: quoteDetail,
     },
     {
       type: 'row',
@@ -98,6 +150,7 @@ export const QuoteRequests: CollectionConfig = {
           label: 'Dimensions ou quantité',
           type: 'text',
           access: submittedByVisitor,
+          admin: quoteDetail,
         },
         {
           name: 'deadline',
@@ -105,6 +158,7 @@ export const QuoteRequests: CollectionConfig = {
           type: 'select',
           options: [...DEADLINES],
           access: submittedByVisitor,
+          admin: quoteDetail,
         },
         {
           name: 'locale',
@@ -115,7 +169,12 @@ export const QuoteRequests: CollectionConfig = {
         },
       ],
     },
-    { name: 'message', label: 'Projet', type: 'textarea', access: submittedByVisitor },
+    {
+      name: 'message',
+      label: { fr: 'Message', ar: 'الرسالة', en: 'Message' },
+      type: 'textarea',
+      access: submittedByVisitor,
+    },
     {
       name: 'artwork',
       label: 'Fichiers du client',
@@ -131,6 +190,10 @@ export const QuoteRequests: CollectionConfig = {
       defaultValue: 'new',
       index: true,
       options: QUOTE_STATUSES,
+      filterOptions: ({ data, options }) =>
+        options.filter((option) =>
+          allowsStatus(data?.kind, typeof option === 'string' ? option : option.value),
+        ),
       admin: { position: 'sidebar' },
     },
     {

@@ -112,6 +112,7 @@ test('an ordinary quote upload passes through the proxy intact', async () => {
   const admin = await staffApi('admin')
   const plan = createPdf(3 * 1024 * 1024)
   const form = new FormData()
+  form.set('kind', 'quote')
   form.set('submissionKey', crypto.randomUUID())
   form.set('locale', 'fr')
   form.set('name', 'Client proxy')

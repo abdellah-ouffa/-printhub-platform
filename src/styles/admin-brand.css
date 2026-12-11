@@ -191,3 +191,60 @@
   justify-content: center;
   margin-top: 40px;
 }
+
+.printhub-enquiry-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.printhub-enquiry-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+  color: var(--theme-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.printhub-enquiry-view:hover {
+  border-color: #9e1277;
+}
+
+.printhub-enquiry-view:focus-visible {
+  outline: 2px solid #9e1277;
+  outline-offset: 2px;
+}
+
+.printhub-enquiry-view[aria-current='page'] {
+  border-color: #9e1277;
+  background: #9e1277;
+  color: #ffffff;
+}
+
+.printhub-enquiry-view__count {
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.printhub-enquiry-view[aria-current='page'] .printhub-enquiry-view__count {
+  background: #ffffff;
+  color: #7f0e60;
+}
+
+.printhub-enquiry-view--unclassified .printhub-enquiry-view__count {
+  background: #fff4c2;
+  color: #1b1714;
+}

@@ -8,6 +8,7 @@ import * as migration_20261207_025511_services_index from './20261207_025511_ser
 import * as migration_20261207_055927_offer_approval from './20261207_055927_offer_approval';
 import * as migration_20261207_134546_customer_accounts from './20261207_134546_customer_accounts';
 import * as migration_20261208_003512_anti_abuse from './20261208_003512_anti_abuse';
+import * as migration_20261210_100023_enquiry_kinds from './20261210_100023_enquiry_kinds';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261208_003512_anti_abuse.up,
     down: migration_20261208_003512_anti_abuse.down,
-    name: '20261208_003512_anti_abuse'
+    name: '20261208_003512_anti_abuse',
+  },
+  {
+    up: migration_20261210_100023_enquiry_kinds.up,
+    down: migration_20261210_100023_enquiry_kinds.down,
+    name: '20261210_100023_enquiry_kinds'
   },
 ];
