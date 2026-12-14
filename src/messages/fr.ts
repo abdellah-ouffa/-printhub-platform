@@ -194,6 +194,12 @@ export const fr = {
       'attachment-type': 'Un fichier n’est pas un PDF, JPG, PNG ou WebP lisible.',
       'attachment-size': 'Un fichier dépasse 10 Mo.',
       'attachment-count': 'Joignez 5 fichiers au maximum.',
+      'product-mismatch':
+        'Ce produit ne correspond pas au type de projet choisi. Changez le produit ou le type de projet.',
+      'invalid-quantity': 'Indiquez une quantité en nombre entier, par exemple 500.',
+      'date-required': 'Choisissez la date souhaitée.',
+      'invalid-date': 'Cette date n’existe pas. Choisissez une date valide.',
+      'past-date': 'Cette date est passée. Choisissez aujourd’hui ou une date à venir.',
       'invalid-form': 'Certaines informations ne sont pas valides. Vérifiez puis réessayez.',
       'too-many-requests': 'Trop de demandes envoyées. Réessayez dans quelques minutes.',
       'server-error': 'L’envoi a échoué. Vos informations sont conservées ici, réessayez.',

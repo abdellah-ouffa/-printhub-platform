@@ -1,27 +1,9 @@
-import { execFileSync, spawn } from 'node:child_process'
 import { expect, test } from '@playwright/test'
-import { resetProtection, testDatabaseContainer } from '../support/forms.js'
+import { resetProtection } from '../support/forms.js'
+import { race, sql } from '../support/rowLocks.js'
 import { BASE_URL, staffApi, uniqueName } from '../support/staff.js'
 
 const SECOND_INSTANCE = process.env.SECOND_INSTANCE_URL
-const database = (interactive = false) => [
-  'exec',
-  ...(interactive ? ['-i'] : []),
-  testDatabaseContainer(),
-  'psql',
-  '-qtA',
-  '-v',
-  'ON_ERROR_STOP=1',
-  '-U',
-  'printhub_owner',
-  '-d',
-  'printhub',
-]
-
-function sql(statement) {
-  return execFileSync('docker', [...database(), '-c', statement], { encoding: 'utf8' }).trim()
-}
-
 function insertLegacyRequest(status = 'new') {
   const reference = `PH-RACE-${Date.now().toString(36).toUpperCase()}`
   const id =
@@ -42,49 +24,6 @@ function stored(id) {
     classifiedBy: classifiedBy === '' ? null : Number(classifiedBy),
     classified: classifiedAt === 't',
     message,
-  }
-}
-
-const waitingOn = () =>
-  Number(
-    sql(`SELECT count(*) FROM pg_stat_activity
-      WHERE wait_event_type = 'Lock' AND query ILIKE '%quote_requests%'
-        AND cardinality(pg_blocking_pids(pid)) > 0`),
-  )
-
-async function holdRow(id) {
-  const session = spawn('docker', database(true), { stdio: ['pipe', 'pipe', 'inherit'] })
-  let output = ''
-  session.stdout.on('data', (chunk) => {
-    output += chunk
-  })
-  const closed = new Promise((resolve) => session.on('close', resolve))
-  session.stdin.write(
-    `BEGIN;\nSELECT pg_backend_pid() FROM quote_requests WHERE id = ${id} FOR UPDATE;\n`,
-  )
-  await expect.poll(() => output.trim()).toMatch(/^\d+$/)
-  return {
-    release: async () => {
-      session.stdin.end('COMMIT;\n')
-      expect(await closed).toBe(0)
-    },
-    abandon: () => session.kill(),
-  }
-}
-
-async function race(id, first, second) {
-  const lock = await holdRow(id)
-  try {
-    expect(waitingOn()).toBe(0)
-    const firstResponse = first()
-    await expect.poll(waitingOn).toBe(1)
-    const secondResponse = second()
-    await expect.poll(waitingOn).toBe(2)
-    await lock.release()
-    return await Promise.all([firstResponse, secondResponse])
-  } catch (error) {
-    lock.abandon()
-    throw error
   }
 }
 
@@ -112,8 +51,8 @@ test.describe('classification across two application instances', () => {
 
     const responses = await race(
       legacy.id,
-      () => sales.patch(url, { data: { kind: 'contact' } }),
-      () => admin.patch(url, { data: { kind: 'quote' } }),
+      () => sales.patch(url, { data: { kind: 'contact', revision: 0 } }),
+      () => admin.patch(url, { data: { kind: 'quote', revision: 0 } }),
     )
     const outcome = Object.fromEntries(
       ['contact', 'quote'].map((kind, index) => [kind, responses[index].status()]),
@@ -138,10 +77,11 @@ test.describe('classification across two application instances', () => {
 
     const [single, bulk] = await race(
       legacy.id,
-      () => sales.patch(`/api/quote-requests/${legacy.id}`, { data: { kind: 'contact' } }),
+      () =>
+        sales.patch(`/api/quote-requests/${legacy.id}`, { data: { kind: 'contact', revision: 0 } }),
       () =>
         admin.patch(`/api/quote-requests?where[id][equals]=${legacy.id}`, {
-          data: { kind: 'quote' },
+          data: { kind: 'quote', revision: 0 },
         }),
     )
     const bulkApplied = bulk.ok() && (await bulk.json()).docs.length === 1
@@ -162,8 +102,8 @@ test.describe('classification across two application instances', () => {
       const legacy = insertLegacyRequest()
       created.push(legacy.id)
       const url = `/api/quote-requests/${legacy.id}`
-      const classify = () => sales.patch(url, { data: { kind: 'contact' } })
-      const quoted = () => admin.patch(url, { data: { status: 'quoted' } })
+      const classify = () => sales.patch(url, { data: { kind: 'contact', revision: 0 } })
+      const quoted = () => admin.patch(url, { data: { status: 'quoted', revision: 0 } })
 
       const [classified, status] =
         order === 'classification first'

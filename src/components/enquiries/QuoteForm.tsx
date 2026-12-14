@@ -130,6 +130,7 @@ export function QuoteForm({
             category={selection.category}
             image={selection.image}
             onChoose={selection.chooseCategory}
+            error={errorFor('category')}
           />
           <TextField
             label={text.dimensions}

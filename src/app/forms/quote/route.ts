@@ -13,10 +13,12 @@ import {
   enquiryFields,
   enquirySchema,
   toQuoteErrors,
+  type EnquiryInput,
   type QuoteError,
   type QuoteErrorCode,
   type QuoteResponse,
 } from '@/domains/enquiries/quoteSchema'
+import { ProductMismatchError, resolveSelection } from '@/domains/enquiries/selection'
 import { submitEnquiry } from '@/domains/enquiries/submitQuote'
 import { createGate, GateClosedError } from '@/domains/protection/gate'
 import { BODY_LIMITS } from '@/domains/protection/rules'
@@ -55,25 +57,33 @@ function isRejectedArtwork(error: unknown): boolean {
   )
 }
 
+async function selectionProblem(
+  accepted: Accepted<FormData>,
+  input: EnquiryInput,
+): Promise<boolean> {
+  if (input.kind === 'contact') return false
+  return (await resolveSelection(accepted.payload, input)) === 'product-mismatch'
+}
+
+const PRODUCT_MISMATCH: QuoteError = { field: 'category', code: 'product-mismatch' }
+
 async function save(request: Request, accepted: Accepted<FormData>): Promise<Response> {
-  const input = enquirySchema.safeParse(enquiryFields(accepted.body))
-  if (!input.success) return reject(422, ...toQuoteErrors(input.error))
+  const parsed = enquirySchema.safeParse(enquiryFields(accepted.body))
+  if (!parsed.success) return reject(422, ...toQuoteErrors(parsed.error))
+  const input = parsed.data
+  if (await selectionProblem(accepted, input)) return reject(422, PRODUCT_MISMATCH)
   const files = await readAttachments(accepted.body.getAll('attachments'))
   if ('code' in files) return reject(422, { field: 'attachments', code: files.code })
-  const claimProblem = await accepted.claim(input.data.submissionKey)
+  const claimProblem = await accepted.claim(input.submissionKey)
   if (claimProblem) return refuse(claimProblem)
 
   const { payload } = accepted
   try {
     const customer = await currentCustomer(payload, request.headers)
-    const reference = await submitEnquiry(
-      payload,
-      input.data,
-      files.attachments,
-      customer?.id ?? null,
-    )
+    const reference = await submitEnquiry(payload, input, files.attachments, customer?.id ?? null)
     return respond({ reference }, 201)
   } catch (error) {
+    if (error instanceof ProductMismatchError) return reject(422, PRODUCT_MISMATCH)
     if (isRejectedArtwork(error)) {
       return reject(422, { field: 'attachments', code: 'attachment-type' })
     }

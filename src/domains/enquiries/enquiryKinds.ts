@@ -20,3 +20,14 @@ export function isSubmittedKind(value: unknown): value is SubmittedKind {
 export function allowsStatus(kind: unknown, status: unknown): boolean {
   return kind !== 'contact' || !QUOTE_ONLY_STATUSES.some((quoteOnly) => quoteOnly === status)
 }
+
+export const STATUSES = ['new', 'in-progress', 'quoted', 'won', 'closed'] as const
+export type EnquiryStatus = (typeof STATUSES)[number]
+
+export const STATUS_LABELS: Record<EnquiryStatus, { fr: string; ar: string; en: string }> = {
+  new: { fr: 'Nouvelle', ar: 'جديد', en: 'New' },
+  'in-progress': { fr: 'En cours', ar: 'قيد المعالجة', en: 'In progress' },
+  quoted: { fr: 'Devis envoyé', ar: 'تم إرسال العرض', en: 'Quote sent' },
+  won: { fr: 'Acceptée', ar: 'مقبول', en: 'Accepted' },
+  closed: { fr: 'Clôturée', ar: 'مغلق', en: 'Closed' },
+}

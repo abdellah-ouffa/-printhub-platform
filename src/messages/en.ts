@@ -196,6 +196,12 @@ export const en: Messages = {
       'attachment-type': 'One file is not a readable PDF, JPG, PNG or WebP.',
       'attachment-size': 'One file is larger than 10 MB.',
       'attachment-count': 'Attach 5 files at most.',
+      'product-mismatch':
+        'This product does not match the selected project type. Change the product or the project type.',
+      'invalid-quantity': 'Enter the quantity as a whole number, for example 500.',
+      'date-required': 'Choose your preferred date.',
+      'invalid-date': 'This date does not exist. Choose a valid date.',
+      'past-date': 'This date has passed. Choose today or a later date.',
       'invalid-form': 'Some information is not valid. Check it and try again.',
       'too-many-requests': 'Too many requests sent. Try again in a few minutes.',
       'server-error': 'Sending failed. Your details are still here, please try again.',

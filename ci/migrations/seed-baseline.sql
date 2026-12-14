@@ -13,6 +13,9 @@ VALUES ('PH-UPGRADE-0003', '00000000-0000-4000-8000-000000000003', 'Devis Dimens
 INSERT INTO quote_requests (reference, submission_key, name, contact, locale, deadline, status)
 VALUES ('PH-UPGRADE-0004', '00000000-0000-4000-8000-000000000004', 'Devis Échéance', 'delai@ci.printhub.test', 'fr', 'one-month', 'new');
 
+INSERT INTO quote_requests (reference, submission_key, name, contact, locale, message, dimensions, deadline, status)
+VALUES ('PH-UPGRADE-0005', '00000000-0000-4000-8000-000000000005', 'Devis Date Libre', 'date@ci.printhub.test', 'fr', 'Pour le 3 mars 2027, 200 pièces', '200 pièces, A4', 'specific', 'new');
+
 INSERT INTO enquiry_artwork (quote_id, url, filename, mime_type, filesize)
 SELECT id, '/api/enquiry-artwork/file/legacy-plan.pdf', 'legacy-plan.pdf', 'application/pdf', 2048
 FROM quote_requests WHERE reference = 'PH-UPGRADE-0002';

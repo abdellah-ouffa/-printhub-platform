@@ -13,8 +13,9 @@ import { listFilter } from '@/domains/publishing/publicFilter'
 import type { Attachment } from './attachments'
 import type { EnquiryInput } from './quoteSchema'
 import { createReference } from './reference'
+import { persistedSelection } from './selection'
 
-type SelectableCollection = 'services' | 'categories'
+type SelectableCollection = 'services'
 
 async function findReference(payload: Payload, submissionKey: string): Promise<string | null> {
   const { docs } = await payload.find({
@@ -59,13 +60,14 @@ async function quoteDetails(req: PayloadRequest, input: EnquiryInput) {
   if (input.kind === 'contact') {
     return { service: await keepIfPublic(req, 'services', input.service) }
   }
-  const category = await keepIfPublic(req, 'categories', input.category)
+  const selection = await persistedSelection(req, input)
   return {
-    service: await keepIfPublic(req, 'services', input.service),
-    category,
-    image: await keepIfInCategory(req, category, input.image),
+    ...selection,
+    image: await keepIfInCategory(req, selection.category, input.image),
     dimensions: input.dimensions,
+    quantity: input.quantity,
     deadline: input.deadline,
+    preferredDate: input.preferredDate,
   }
 }
 
@@ -88,6 +90,7 @@ async function saveEnquiry(
       customer,
       reference: createReference(new Date()),
       status: 'new',
+      revision: 0,
     },
     req,
   })

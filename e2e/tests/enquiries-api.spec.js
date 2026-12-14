@@ -61,7 +61,7 @@ test('a quote keeps its gallery selection and protects the customer file', async
   expect(download.headers()['cache-control']).toContain('no-store')
   expect(download.headers()['content-disposition']).toContain('attachment')
 
-  const change = { status: 'in-progress', name: 'Nom modifié' }
+  const change = { status: 'in-progress', name: 'Nom modifié', revision: quote.revision }
   await sales.patch(`/api/quote-requests/${quote.id}?locale=fr`, { data: change })
   const updated = await findQuote(sales, reference)
   expect(updated.name).toBe('Client essai')

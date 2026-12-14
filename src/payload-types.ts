@@ -682,7 +682,12 @@ export interface QuoteRequest {
   category?: (number | null) | Category;
   image?: (number | null) | Media;
   dimensions?: string | null;
+  quantity?: number | null;
   deadline?: ('flexible' | 'two-weeks' | 'one-month' | 'specific') | null;
+  /**
+   * Calendar date chosen by the customer, without a time. A wish to confirm.
+   */
+  preferredDate?: string | null;
   locale?: ('fr' | 'ar' | 'en') | null;
   message?: string | null;
   artwork?: {
@@ -694,6 +699,7 @@ export interface QuoteRequest {
   customer?: (number | null) | Customer;
   assignedTo?: (number | null) | User;
   internalNotes?: string | null;
+  revision: number;
   history?:
     | {
         status: string;
@@ -1233,7 +1239,9 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   category?: T;
   image?: T;
   dimensions?: T;
+  quantity?: T;
   deadline?: T;
+  preferredDate?: T;
   locale?: T;
   message?: T;
   artwork?: T;
@@ -1241,6 +1249,7 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   customer?: T;
   assignedTo?: T;
   internalNotes?: T;
+  revision?: T;
   history?:
     | T
     | {

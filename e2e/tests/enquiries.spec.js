@@ -54,7 +54,7 @@ test('a gallery choice reaches the saved quote with its protected file', async (
   expect(download.headers()['content-disposition']).toContain('attachment')
 
   await sales.patch(`/api/quote-requests/${quote.id}`, {
-    data: { status: 'in-progress', name: 'Changé' },
+    data: { status: 'in-progress', name: 'Changé', revision: quote.revision },
   })
   const updated = await findQuote(sales, reference)
   expect(updated.name).toBe(name)

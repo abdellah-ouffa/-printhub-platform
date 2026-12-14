@@ -1,21 +1,30 @@
 import type { CollectionBeforeDeleteHook, CollectionConfig } from 'payload'
+import { ASSIGNABLE_ROLES, validateAssignee } from './assignee'
 import { LOCALES } from '@/config/locales'
 import { adminsOnly, nobody, salesTeam } from '@/domains/identity/access'
 import { classifyEnquiry } from './classification'
-import { allowsStatus, KIND_LABELS, STORED_KINDS } from './enquiryKinds'
+import { allowsStatus, KIND_LABELS, STATUS_LABELS, STATUSES, STORED_KINDS } from './enquiryKinds'
+import { isCalendarDate } from './preferredDate'
 import { DEADLINES } from './quoteSchema'
+import { captureRevision, guardRevision } from './revision'
 import { recordStatusChange } from './statusHistory'
 
 const submittedByVisitor = { update: () => false }
 const quoteDetail = { condition: (data: { kind?: string }) => data?.kind !== 'contact' }
 
-const QUOTE_STATUSES = [
-  { label: 'Nouvelle', value: 'new' },
-  { label: 'En cours', value: 'in-progress' },
-  { label: 'Devis envoyé', value: 'quoted' },
-  { label: 'Acceptée', value: 'won' },
-  { label: 'Clôturée', value: 'closed' },
-]
+const validQuantity = (value: unknown) =>
+  value === null ||
+  value === undefined ||
+  (Number.isSafeInteger(value) && Number(value) >= 1) ||
+  'Indiquez une quantité entière positive.'
+
+const validPreferredDate = (value: unknown) =>
+  value === null ||
+  value === undefined ||
+  isCalendarDate(value) ||
+  'Indiquez une date réelle au format AAAA-MM-JJ.'
+
+const QUOTE_STATUSES = STATUSES.map((value) => ({ label: STATUS_LABELS[value], value }))
 
 const deleteArtwork: CollectionBeforeDeleteHook = async ({ id, req }) => {
   await req.payload.delete({
@@ -36,12 +45,20 @@ export const QuoteRequests: CollectionConfig = {
     useAsTitle: 'reference',
     defaultColumns: ['reference', 'kind', 'name', 'contact', 'status', 'createdAt'],
     listSearchableFields: ['reference', 'name', 'contact'],
-    components: { beforeListTable: ['/components/admin/EnquiryViews#EnquiryViews'] },
+    components: {
+      beforeListTable: ['/components/admin/EnquiryViews#EnquiryViews'],
+      views: {
+        edit: {
+          default: { Component: '/components/admin/enquiry/EnquiryWorkspace#EnquiryWorkspace' },
+        },
+      },
+    },
   },
   defaultSort: '-createdAt',
   access: { read: salesTeam, create: nobody, update: salesTeam, delete: adminsOnly },
   hooks: {
-    beforeChange: [classifyEnquiry, recordStatusChange],
+    beforeOperation: [captureRevision],
+    beforeChange: [guardRevision, classifyEnquiry, recordStatusChange],
     beforeDelete: [deleteArtwork],
   },
   fields: [
@@ -54,6 +71,7 @@ export const QuoteRequests: CollectionConfig = {
       options: STORED_KINDS.map((value) => ({ label: KIND_LABELS[value], value })),
       admin: {
         position: 'sidebar',
+        disableBulkEdit: true,
         description: {
           fr: 'Une demande « À classer » peut recevoir un type une seule fois.',
           ar: 'يمكن تحديد نوع الطلب «بانتظار التصنيف» مرة واحدة فقط.',
@@ -153,12 +171,38 @@ export const QuoteRequests: CollectionConfig = {
           admin: quoteDetail,
         },
         {
+          name: 'quantity',
+          label: { fr: 'Quantité', ar: 'الكمية', en: 'Quantity' },
+          type: 'number',
+          min: 1,
+          validate: validQuantity,
+          access: submittedByVisitor,
+          admin: { ...quoteDetail, step: 1 },
+        },
+        {
           name: 'deadline',
           label: 'Échéance',
           type: 'select',
           options: [...DEADLINES],
           access: submittedByVisitor,
           admin: quoteDetail,
+        },
+        {
+          name: 'preferredDate',
+          label: { fr: 'Date souhaitée', ar: 'التاريخ المرغوب', en: 'Preferred date' },
+          type: 'text',
+          maxLength: 10,
+          validate: validPreferredDate,
+          access: submittedByVisitor,
+          admin: {
+            condition: (data: { kind?: string; deadline?: string }) =>
+              data?.kind !== 'contact' && data?.deadline === 'specific',
+            description: {
+              fr: 'Date calendaire choisie par le client, sans heure. Souhait à confirmer.',
+              ar: 'تاريخ اختاره الزبون، بدون ساعة. رغبة تحتاج إلى تأكيد.',
+              en: 'Calendar date chosen by the customer, without a time. A wish to confirm.',
+            },
+          },
         },
         {
           name: 'locale',
@@ -184,7 +228,7 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'status',
-      label: 'Statut',
+      label: { fr: 'Statut', ar: 'الحالة', en: 'Status' },
       type: 'select',
       required: true,
       defaultValue: 'new',
@@ -194,7 +238,7 @@ export const QuoteRequests: CollectionConfig = {
         options.filter((option) =>
           allowsStatus(data?.kind, typeof option === 'string' ? option : option.value),
         ),
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', disableBulkEdit: true },
     },
     {
       name: 'customer',
@@ -207,12 +251,27 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'assignedTo',
-      label: 'Responsable',
+      label: { fr: 'Responsable', ar: 'المسؤول', en: 'Assigned to' },
       type: 'relationship',
       relationTo: 'users',
-      admin: { position: 'sidebar' },
+      validate: validateAssignee,
+      filterOptions: { role: { in: [...ASSIGNABLE_ROLES] } },
+      admin: { position: 'sidebar', disableBulkEdit: true },
     },
-    { name: 'internalNotes', label: 'Notes internes', type: 'textarea' },
+    {
+      name: 'internalNotes',
+      label: { fr: 'Notes internes', ar: 'ملاحظات داخلية', en: 'Internal notes' },
+      type: 'textarea',
+      admin: { disableBulkEdit: true },
+    },
+    {
+      name: 'revision',
+      type: 'number',
+      required: true,
+      defaultValue: 0,
+      min: 0,
+      admin: { hidden: true, disableBulkEdit: true },
+    },
     {
       name: 'history',
       label: 'Historique des statuts',

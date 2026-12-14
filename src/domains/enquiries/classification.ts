@@ -1,12 +1,7 @@
-import { sql, type PostgresAdapter } from '@payloadcms/db-postgres'
-import {
-  ValidationError,
-  type CollectionBeforeChangeHook,
-  type PayloadRequest,
-  type TypeWithID,
-} from 'payload'
+import { ValidationError, type CollectionBeforeChangeHook, type PayloadRequest } from 'payload'
 import { staffUser } from '@/domains/identity/access'
 import { allowsStatus, isSubmittedKind, UNCLASSIFIED } from './enquiryKinds'
+import { lockEnquiry } from './rowLock'
 
 type Stored = { kind?: unknown; status?: unknown }
 type Decision = {
@@ -39,17 +34,6 @@ export function decideClassification({ data, operation, originalDoc, req }: Deci
   }
 }
 
-async function lockStored(req: PayloadRequest, id: TypeWithID['id']): Promise<Stored | undefined> {
-  const adapter = req.payload.db as unknown as PostgresAdapter
-  const transactionID = await req.transactionID
-  const session = transactionID === undefined ? undefined : adapter.sessions[transactionID]
-  if (!session) throw new Error('quote-request-update-outside-transaction')
-  const { rows } = await session.db.execute(
-    sql`SELECT kind, status FROM quote_requests WHERE id = ${id} FOR UPDATE`,
-  )
-  return rows[0]
-}
-
 export const classifyEnquiry: CollectionBeforeChangeHook = async ({
   data,
   operation,
@@ -57,7 +41,7 @@ export const classifyEnquiry: CollectionBeforeChangeHook = async ({
   req,
 }) => {
   if (operation === 'update' && originalDoc) {
-    const current = await lockStored(req, originalDoc.id)
+    const current = await lockEnquiry(req, originalDoc.id)
     if (current?.kind !== originalDoc.kind || current?.status !== originalDoc.status) {
       refuse('kind', 'Cette demande vient d’être modifiée. Rechargez-la puis recommencez.')
     }

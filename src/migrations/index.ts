@@ -9,6 +9,8 @@ import * as migration_20261207_055927_offer_approval from './20261207_055927_off
 import * as migration_20261207_134546_customer_accounts from './20261207_134546_customer_accounts';
 import * as migration_20261208_003512_anti_abuse from './20261208_003512_anti_abuse';
 import * as migration_20261210_100023_enquiry_kinds from './20261210_100023_enquiry_kinds';
+import * as migration_20261211_044851_enquiry_revision from './20261211_044851_enquiry_revision';
+import * as migration_20261213_125938_quote_specifications from './20261213_125938_quote_specifications';
 
 export const migrations = [
   {
@@ -64,6 +66,16 @@ export const migrations = [
   {
     up: migration_20261210_100023_enquiry_kinds.up,
     down: migration_20261210_100023_enquiry_kinds.down,
-    name: '20261210_100023_enquiry_kinds'
+    name: '20261210_100023_enquiry_kinds',
+  },
+  {
+    up: migration_20261211_044851_enquiry_revision.up,
+    down: migration_20261211_044851_enquiry_revision.down,
+    name: '20261211_044851_enquiry_revision',
+  },
+  {
+    up: migration_20261213_125938_quote_specifications.up,
+    down: migration_20261213_125938_quote_specifications.down,
+    name: '20261213_125938_quote_specifications'
   },
 ];

@@ -9,6 +9,7 @@ type CategoryChoiceProps = {
   category: QuoteOption | undefined
   image: QuoteOption['presentations'][number] | undefined
   onChoose: (value: string) => void
+  error: string | null
 }
 
 export function CategoryChoice({
@@ -17,6 +18,7 @@ export function CategoryChoice({
   category,
   image,
   onChoose,
+  error,
 }: CategoryChoiceProps) {
   const id = useId()
   return (
@@ -26,6 +28,8 @@ export function CategoryChoice({
         id={id}
         name="category"
         value={category?.id ?? ''}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChoose(event.target.value)}
       >
         <option value="">{text.noProduct}</option>
@@ -35,6 +39,11 @@ export function CategoryChoice({
           </option>
         ))}
       </select>
+      {error && (
+        <p className="field__error" id={`${id}-error`}>
+          {error}
+        </p>
+      )}
       <input type="hidden" name="image" value={image?.id ?? ''} />
       {image && <p className="form__picked">{fill(text.picked, { label: image.label })}</p>}
     </div>

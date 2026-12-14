@@ -43,7 +43,9 @@ test.beforeAll(async () => {
   })
   const fields = quoteFields({ name: owner.name, contact: owner.email })
   quote = await findQuote(sales, await sendQuote(owner.api, fields, PDF))
-  await sales.patch(`/api/quote-requests/${quote.id}`, { data: { internalNotes: NOTE } })
+  await sales.patch(`/api/quote-requests/${quote.id}`, {
+    data: { internalNotes: NOTE, revision: quote.revision },
+  })
   const listed = await sales.get(`/api/enquiry-artwork?where[quote][equals]=${quote.id}`)
   ;[artwork] = (await listed.json()).docs
 })
