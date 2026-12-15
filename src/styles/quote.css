@@ -352,7 +352,7 @@
   gap: 8px;
 }
 .picker--product .picker__grid {
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .form .pick {
   position: relative;
@@ -477,7 +477,10 @@
   font-size: 14px;
 }
 .form .pick--product.pick--plain {
+  grid-column: 1 / -1;
   justify-content: center;
+  min-height: 52px;
+  padding: 10px;
   padding-inline-end: 40px;
 }
 .picker__empty {

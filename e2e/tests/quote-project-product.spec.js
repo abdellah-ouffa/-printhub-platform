@@ -117,6 +117,15 @@ test('changing project type clears an incompatible product and visual, and says 
   await page.goto(`/fr/quote?category=${category.id}&image=${image}`)
   const product = products(page).getByRole('radio', { name: category.title })
   await expect(product).toBeChecked()
+  const cards = products(page).locator('label.pick:not(.pick--plain)')
+  expect(await cards.count()).toBeGreaterThan(1)
+  const [first, second, group] = await Promise.all([
+    cards.nth(0).boundingBox(),
+    cards.nth(1).boundingBox(),
+    products(page).boundingBox(),
+  ])
+  expect(second.y).toBe(first.y)
+  expect(first.width).toBeLessThan(group.width / 2)
   await expect(page.locator('.picked img')).toHaveAttribute('src', /\S/)
   await expect(page.locator('input[name="image"]')).toHaveValue(String(image))
 
