@@ -24,15 +24,20 @@ const optionalText = (max: number) => z.string().trim().max(max).default('')
 
 const WHOLE_NUMBER = /^\d{1,16}$/
 
+export function readQuantity(value: string | undefined): number | null | 'invalid' {
+  const text = value?.trim() ?? ''
+  if (text === '') return null
+  const quantity = WHOLE_NUMBER.test(text) ? Number(text) : Number.NaN
+  return Number.isSafeInteger(quantity) && quantity >= 1 ? quantity : 'invalid'
+}
+
 const quantityField = z
   .string()
   .max(32)
   .optional()
   .transform((value, context) => {
-    const text = value?.trim() ?? ''
-    if (text === '') return null
-    const quantity = WHOLE_NUMBER.test(text) ? Number(text) : Number.NaN
-    if (Number.isSafeInteger(quantity) && quantity >= 1) return quantity
+    const quantity = readQuantity(value)
+    if (quantity !== 'invalid') return quantity
     context.addIssue({ code: 'custom', params: { quote: 'invalid-quantity' } })
     return z.NEVER
   })

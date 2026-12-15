@@ -1,14 +1,21 @@
 'use client'
 
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import type { Locale } from '@/config/locales'
-import { DEADLINES, type QuoteError, type QuoteField } from '@/domains/enquiries/quoteSchema'
+import {
+  type DEADLINES,
+  type QuoteError,
+  type QuoteErrorCode,
+  type QuoteField,
+} from '@/domains/enquiries/quoteSchema'
 import type { Messages } from '@/messages'
 import { fill } from '@/messages/fill'
 import { Icon } from '../Icon'
 import { LoadingDots } from '../LoadingDots'
 import { AttachmentField } from './AttachmentField'
 import { CategoryChoice } from './CategoryChoice'
+import { DeadlineField } from './DeadlineField'
 import { sendQuote } from './sendQuote'
 import { FormTrap } from '../forms/FormTrap'
 import { prepareForm } from '../forms/protectedPost'
@@ -31,11 +38,39 @@ type Submission =
   | { state: 'sending'; errors: QuoteError[] }
   | { state: 'sent'; reference: string }
 
+type Attempt = { key: string; content: string }
+
 const NOT_SUBMITTED: Submission = { state: 'editing', errors: [] }
 
-function focusFirstError(form: HTMLFormElement, errors: QuoteError[]): void {
-  const field = errors[0] ? form.elements.namedItem(errors[0].field) : null
+const subscribeToNothing = () => () => {}
+
+function useHydrated(): boolean {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  )
+}
+
+function contentOf(data: FormData): string {
+  return JSON.stringify(
+    [...data.entries()].map(([name, value]) =>
+      typeof value === 'string'
+        ? [name, value]
+        : [name, value.name, value.size, value.type, value.lastModified],
+    ),
+  )
+}
+
+function focusAfterRefusal(form: HTMLFormElement, errors: QuoteError[]): void {
+  const name = errors[0]?.field
+  const field = name
+    ? (form.querySelector<HTMLElement>(`[data-field="${name}"]`) ?? form.elements.namedItem(name))
+    : null
   if (field instanceof HTMLElement) field.focus()
+  if (!form.contains(document.activeElement)) {
+    form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
+  }
 }
 
 export function QuoteForm({
@@ -48,9 +83,13 @@ export function QuoteForm({
   isMessage = false,
 }: QuoteFormProps) {
   const id = useId()
-  const submissionKey = useRef<string | null>(null)
+  const hydrated = useHydrated()
+  const inFlight = useRef(false)
+  const attempt = useRef<Attempt | null>(null)
   const formRef = useCustomerPrefill()
   const [submission, setSubmission] = useState<Submission>(NOT_SUBMITTED)
+  const [deadline, setDeadline] = useState<(typeof DEADLINES)[number]>('flexible')
+  const [preferredDate, setPreferredDate] = useState<string | null>(null)
   const selection = useQuoteSelection({
     services,
     categories,
@@ -61,20 +100,39 @@ export function QuoteForm({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (submission.state === 'sending') return
+    if (inFlight.current) return
+    inFlight.current = true
     const form = event.currentTarget
-    submissionKey.current ??= crypto.randomUUID()
     const data = new FormData(form)
-    data.set('submissionKey', submissionKey.current)
+    const content = contentOf(data)
+    if (attempt.current?.content !== content) {
+      attempt.current = { key: crypto.randomUUID(), content }
+    }
+    data.set('submissionKey', attempt.current.key)
     setSubmission({ state: 'sending', errors: [] })
     const response = await sendQuote(data)
+    inFlight.current = false
     if ('reference' in response) {
-      submissionKey.current = null
+      attempt.current = null
       setSubmission({ state: 'sent', reference: response.reference })
       return
     }
-    setSubmission({ state: 'editing', errors: response.errors })
-    focusFirstError(form, response.errors)
+    flushSync(() => setSubmission({ state: 'editing', errors: response.errors }))
+    focusAfterRefusal(form, response.errors)
+  }
+
+  const replaceError = (field: QuoteField, code: QuoteErrorCode | null) =>
+    setSubmission((current) => {
+      if (current.state === 'sent') return current
+      const kept = current.errors.filter((entry) => entry.field !== field)
+      if (!code && kept.length === current.errors.length) return current
+      return { ...current, errors: code ? [...kept, { field, code }] : kept }
+    })
+
+  const startAgain = () => {
+    setDeadline('flexible')
+    setPreferredDate(null)
+    setSubmission(NOT_SUBMITTED)
   }
 
   if (submission.state === 'sent') {
@@ -82,11 +140,7 @@ export function QuoteForm({
       <div className="form form--sent" role="status">
         <h3>{text.sentTitle}</h3>
         <p>{fill(text.sentText, { reference: submission.reference })}</p>
-        <button
-          className="btn btn--line"
-          type="button"
-          onClick={() => setSubmission(NOT_SUBMITTED)}
-        >
+        <button className="btn btn--line" type="button" onClick={startAgain}>
           {text.another}
         </button>
       </div>
@@ -105,6 +159,8 @@ export function QuoteForm({
     <form
       ref={formRef}
       className="form"
+      method="post"
+      encType="multipart/form-data"
       onSubmit={submit}
       onFocus={() => prepareForm('quote')}
       noValidate
@@ -116,74 +172,91 @@ export function QuoteForm({
       </div>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="kind" value={isMessage ? 'contact' : 'quote'} />
-      <ServiceChoice
-        label={text.projectType}
-        services={services}
-        selected={selection.service}
-        onSelect={selection.setService}
-      />
-      {!isMessage && (
-        <>
-          <CategoryChoice
-            text={text}
-            categories={categories}
-            category={selection.category}
-            image={selection.image}
-            onChoose={selection.chooseCategory}
-            error={errorFor('category')}
-          />
-          <TextField
-            label={text.dimensions}
-            name="dimensions"
-            maxLength={200}
-            placeholder={text.dimensionsHint}
-          />
-          <div className="field">
-            <label htmlFor={`${id}-deadline`}>{text.deadline}</label>
-            <select id={`${id}-deadline`} name="deadline">
-              {DEADLINES.map((deadline) => (
-                <option key={deadline} value={deadline}>
-                  {text.deadlines[deadline]}
-                </option>
-              ))}
-            </select>
-          </div>
-        </>
-      )}
-      <TextField
-        label={text.name}
-        name="name"
-        autoComplete="name"
-        required
-        maxLength={120}
-        error={errorFor('name')}
-      />
-      <TextField
-        label={text.contact}
-        name="contact"
-        autoComplete="email"
-        required
-        maxLength={160}
-        error={errorFor('contact')}
-      />
-      <div className="field field--full">
-        <label htmlFor={`${id}-message`}>{text.message}</label>
-        <textarea
-          id={`${id}-message`}
-          name="message"
-          maxLength={4000}
-          required={isMessage}
-          placeholder={text.messageHint}
-          aria-invalid={messageError ? true : undefined}
-          aria-describedby={messageError ? `${id}-message-error` : undefined}
+      <fieldset className="form__fields" disabled={isSending}>
+        <ServiceChoice
+          label={text.projectType}
+          services={services}
+          selected={selection.service}
+          onSelect={selection.setService}
         />
-        {messageError && (
-          <p className="field__error" id={`${id}-message-error`}>
-            {messageError}
-          </p>
+        {!isMessage && (
+          <>
+            <CategoryChoice
+              text={text}
+              categories={categories}
+              category={selection.category}
+              image={selection.image}
+              onChoose={selection.chooseCategory}
+              error={errorFor('category')}
+            />
+            <TextField
+              label={text.quantity}
+              name="quantity"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={32}
+              placeholder={text.quantityHint}
+              error={errorFor('quantity')}
+              onChange={() => replaceError('quantity', null)}
+            />
+            <TextField
+              label={text.dimensions}
+              name="dimensions"
+              maxLength={200}
+              placeholder={text.dimensionsHint}
+            />
+            <DeadlineField
+              locale={locale}
+              text={text}
+              deadline={deadline}
+              onDeadline={(next) => {
+                setDeadline(next)
+                replaceError('preferredDate', null)
+              }}
+              date={preferredDate}
+              onDate={(next) => {
+                setPreferredDate(next)
+                replaceError('preferredDate', null)
+              }}
+              dateError={errorFor('preferredDate')}
+            />
+          </>
         )}
-      </div>
-      <AttachmentField text={text} error={errorFor('attachments')} />
+        <TextField
+          label={text.name}
+          name="name"
+          autoComplete="name"
+          required
+          maxLength={120}
+          error={errorFor('name')}
+        />
+        <TextField
+          label={text.contact}
+          name="contact"
+          autoComplete="email"
+          required
+          maxLength={160}
+          error={errorFor('contact')}
+        />
+        <div className="field field--full">
+          <label htmlFor={`${id}-message`}>{text.message}</label>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            maxLength={4000}
+            required={isMessage}
+            placeholder={text.messageHint}
+            aria-invalid={messageError ? true : undefined}
+            aria-describedby={messageError ? `${id}-message-error` : undefined}
+          />
+          {messageError && (
+            <p className="field__error" id={`${id}-message-error`}>
+              {messageError}
+            </p>
+          )}
+        </div>
+        <AttachmentField text={text} error={errorFor('attachments')} />
+      </fieldset>
       {formError && (
         <p className="field__error field--full" role="alert">
           {formError}
@@ -194,6 +267,7 @@ export function QuoteForm({
         <button
           className="btn btn--ink btn--lg"
           type="submit"
+          disabled={!hydrated}
           aria-disabled={isSending}
           aria-busy={isSending}
         >

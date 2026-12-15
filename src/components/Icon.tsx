@@ -14,6 +14,7 @@ type IconName =
   | 'play'
   | 'external'
   | 'search'
+  | 'calendar'
 
 const SHAPES: Record<IconName, { size: number; shape: ReactNode }> = {
   arrow: { size: 16, shape: <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /> },
@@ -48,6 +49,15 @@ const SHAPES: Record<IconName, { size: number; shape: ReactNode }> = {
       <>
         <circle cx="9" cy="9" r="5.6" />
         <path d="m13.2 13.2 3.8 3.8" />
+      </>
+    ),
+  },
+  calendar: {
+    size: 20,
+    shape: (
+      <>
+        <rect x="3" y="4.5" width="14" height="12.5" rx="1.5" />
+        <path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
       </>
     ),
   },
