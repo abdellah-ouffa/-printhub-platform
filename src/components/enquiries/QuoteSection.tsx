@@ -11,6 +11,7 @@ type QuoteSectionProps = {
   locale: Locale
   heading: Heading
   headingLevel?: 'h1' | 'h2'
+  initialService?: number | null
   initialCategory?: number | null
   initialImage?: number | null
 }
@@ -19,6 +20,7 @@ export async function QuoteSection({
   locale,
   heading,
   headingLevel: Title = 'h2',
+  initialService = null,
   initialCategory = null,
   initialImage = null,
 }: QuoteSectionProps) {
@@ -53,13 +55,20 @@ export async function QuoteSection({
         <QuoteForm
           locale={locale}
           text={quote}
-          services={services.map(({ id, title }) => ({ id, title }))}
-          categories={categories.map(({ id, title, serviceId, presentations }) => ({
+          services={services.map(({ id, title, summary, image }) => ({
+            id,
+            title,
+            summary,
+            thumbnail: image?.thumbnail ?? null,
+          }))}
+          categories={categories.map(({ id, title, serviceId, cover, presentations }) => ({
             id,
             title,
             serviceId,
+            thumbnail: cover?.thumbnail ?? null,
             presentations,
           }))}
+          initialService={initialService}
           initialCategory={initialCategory}
           initialImage={initialImage}
         />

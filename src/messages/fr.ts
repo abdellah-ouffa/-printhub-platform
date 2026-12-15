@@ -166,6 +166,13 @@ export const fr = {
     product: 'Produit du catalogue',
     noProduct: 'Aucun produit précis',
     picked: 'Visuel choisi : {label}',
+    unsure: 'Je ne sais pas encore / Autre',
+    unsureHint: 'Décrivez votre idée, l’atelier vous oriente.',
+    noProductForService:
+      'Pas de produit du catalogue pour ce type de projet : décrivez-le dans votre message.',
+    productRemoved: 'Produit retiré : {product} ne correspond pas à {service}.',
+    imageRemoved: 'Visuel retiré.',
+    removeImage: 'Retirer ce visuel',
     dimensions: 'Format ou dimensions',
     dimensionsHint: 'Ex. A5, 3 × 0,8 m',
     quantity: 'Quantité',

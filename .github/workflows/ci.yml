@@ -182,8 +182,8 @@ jobs:
       - name: No unexpected skips
         if: success() || failure()
         run: node scripts/check-test-report.mjs playwright test-results/playwright.json ci/expected-skips/playwright.json
-      - name: Quote date and quantity screenshots
-        run: npx playwright test --config screenshots.config.js quote-calendar
+      - name: Quote form screenshots
+        run: npx playwright test --config screenshots.config.js quote-calendar quote-selection
         working-directory: e2e
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ''

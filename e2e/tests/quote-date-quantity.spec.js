@@ -72,13 +72,13 @@ test('a visitor picks a date with the keyboard and staff see the exact day and q
   await expect(trigger).toHaveText(new RegExp(`^${fullDate(chosen, 'fr-MA')}$`, 'i'))
   await expect(page.locator('input[name="preferredDate"]')).toHaveValue(chosen)
 
-  const service = await page.locator('input[name="service"]:checked').inputValue()
+  await expect(page.locator('input[name="service"]:checked')).toHaveCount(0)
   await page.locator('.form button[type="submit"]').click()
   await expect(page.locator('.form--sent')).toBeVisible()
   const reference = /PH-\d{4}-\w{8}/.exec(await page.locator('.form--sent').innerText())[0]
   const id = Number(sql(`SELECT id FROM quote_requests WHERE reference = '${reference}'`))
   try {
-    expect(columns(id)).toBe(`750|${chosen}|specific|${service}|NULL`)
+    expect(columns(id)).toBe(`750|${chosen}|specific|NULL|NULL`)
     expect(sql(`SELECT dimensions FROM quote_requests WHERE id = ${id}`)).toBe('A5 recto verso')
     const { context, page: staff, workspace } = await openWorkspace(browser, { id })
     await expect(workspace.locator(`time[datetime="${chosen}"]`)).toHaveText(

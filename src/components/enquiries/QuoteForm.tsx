@@ -14,22 +14,29 @@ import { fill } from '@/messages/fill'
 import { Icon } from '../Icon'
 import { LoadingDots } from '../LoadingDots'
 import { AttachmentField } from './AttachmentField'
-import { CategoryChoice } from './CategoryChoice'
 import { DeadlineField } from './DeadlineField'
 import { sendQuote } from './sendQuote'
 import { submissionContent } from './submissionContent'
 import { FormTrap } from '../forms/FormTrap'
 import { prepareForm } from '../forms/protectedPost'
+import { ProductChoice } from './ProductChoice'
+import { ProjectChoice } from './ProjectChoice'
 import { ServiceChoice } from './ServiceChoice'
 import { TextField } from './TextField'
 import { useCustomerPrefill } from './useCustomerPrefill'
-import { useQuoteSelection, type QuoteOption } from './useQuoteSelection'
+import {
+  useQuoteSelection,
+  type QuoteOption,
+  type QuoteService,
+  type SelectionChange,
+} from './useQuoteSelection'
 
 type QuoteFormProps = {
   locale: Locale
   text: Messages['quote']
-  services: { id: number; title: string }[]
+  services: QuoteService[]
   categories?: QuoteOption[]
+  initialService?: number | null
   initialCategory?: number | null
   initialImage?: number | null
   isMessage?: boolean
@@ -53,15 +60,28 @@ function useHydrated(): boolean {
   )
 }
 
+function fieldNamed(form: HTMLFormElement, name: string): Element | null {
+  const marked = form.querySelector<HTMLElement>(`[data-field="${name}"]`)
+  if (marked) return marked
+  const named = form.elements.namedItem(name)
+  if (!(named instanceof RadioNodeList)) return named
+  const choices = [...named].filter((entry) => entry instanceof HTMLInputElement)
+  return choices.find((entry) => entry.checked) ?? choices[0] ?? null
+}
+
 function focusAfterRefusal(form: HTMLFormElement, errors: QuoteError[]): void {
   const name = errors[0]?.field
-  const field = name
-    ? (form.querySelector<HTMLElement>(`[data-field="${name}"]`) ?? form.elements.namedItem(name))
-    : null
+  const field = name ? fieldNamed(form, name) : null
   if (field instanceof HTMLElement) field.focus()
   if (!form.contains(document.activeElement)) {
     form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
   }
+}
+
+function announcement(text: Messages['quote'], change: SelectionChange | null): string {
+  if (!change) return ''
+  if (change.kind === 'image-removed') return text.imageRemoved
+  return fill(text.productRemoved, { product: change.product, service: change.service })
 }
 
 export function QuoteForm({
@@ -69,6 +89,7 @@ export function QuoteForm({
   text,
   services,
   categories = [],
+  initialService = null,
   initialCategory = null,
   initialImage = null,
   isMessage = false,
@@ -84,9 +105,9 @@ export function QuoteForm({
   const selection = useQuoteSelection({
     services,
     categories,
+    initialService,
     initialCategory,
     initialImage,
-    preselectService: !isMessage,
   })
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -157,6 +178,9 @@ export function QuoteForm({
       noValidate
     >
       <FormTrap />
+      <p className="visually-hidden" role="status">
+        {announcement(text, selection.change)}
+      </p>
       <div className="form__head">
         <h3>{text.title}</h3>
         <span>{text.required}</span>
@@ -164,20 +188,30 @@ export function QuoteForm({
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="kind" value={isMessage ? 'contact' : 'quote'} />
       <fieldset className="form__fields" disabled={isSending}>
-        <ServiceChoice
-          label={text.projectType}
-          services={services}
-          selected={selection.service}
-          onSelect={selection.setService}
-        />
-        {!isMessage && (
+        {isMessage ? (
+          <ServiceChoice
+            label={text.projectType}
+            services={services}
+            selected={selection.service}
+            onSelect={selection.chooseService}
+          />
+        ) : (
           <>
-            <CategoryChoice
+            <ProjectChoice
               text={text}
-              categories={categories}
+              services={services}
+              selected={selection.service}
+              unsure={selection.unsure}
+              onSelect={selection.chooseService}
+            />
+            <ProductChoice
+              text={text}
+              products={selection.products}
+              hasCatalogue={categories.length > 0}
               category={selection.category}
               image={selection.image}
               onChoose={selection.chooseCategory}
+              onRemoveImage={selection.removeImage}
               error={errorFor('category')}
             />
             <TextField

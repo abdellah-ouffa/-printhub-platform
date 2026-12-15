@@ -81,7 +81,10 @@ export default async function ServicePage({ params }: SlugParams) {
                 ))}
               </ul>
             )}
-            <Link className="btn btn--ink btn--lg" href={sitePath(locale, 'quote')}>
+            <Link
+              className="btn btn--ink btn--lg"
+              href={`${sitePath(locale, 'quote')}?service=${service.id}`}
+            >
               {common.askQuote} <Icon name="arrow" />
             </Link>
           </div>

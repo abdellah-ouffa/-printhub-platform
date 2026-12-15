@@ -330,7 +330,222 @@
     animation: none;
   }
   .datefield *,
-  .calendar * {
+  .calendar *,
+  .form .pick,
+  .form .pick * {
     transition: none;
+  }
+}
+
+.form .picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.form .picker > legend {
+  margin-bottom: 10px;
+}
+.picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.picker--product .picker__grid {
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+}
+.form .pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px;
+  padding-inline-end: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.form .pick .pick__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.form .pick:hover {
+  border-color: var(--ink);
+}
+.form .pick:has(.pick__input:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fbf6f1;
+}
+.form .pick:has(.pick__input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pick__media {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper-2);
+}
+.pick__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pick__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pick__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pick__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.form .pick:has(.pick__input:checked) .pick__summary {
+  color: #e3d5c8;
+}
+.pick__mark {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+}
+.pick__mark svg {
+  width: 14px;
+  height: 14px;
+  visibility: hidden;
+}
+.form .pick:has(.pick__input:checked) .pick__mark {
+  border-color: var(--card);
+  background: var(--card);
+}
+.form .pick:has(.pick__input:checked) .pick__mark svg {
+  visibility: visible;
+}
+.form .pick--product {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+}
+.pick--product .pick__media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.pick--product .pick__title {
+  font-size: 14px;
+}
+.form .pick--product.pick--plain {
+  justify-content: center;
+  padding-inline-end: 40px;
+}
+.picker__empty {
+  margin: 0;
+  padding: 10px 14px;
+  border-inline-start: 2px solid var(--line-2);
+  color: var(--muted);
+  font-size: 14px;
+}
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 10px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.picked__thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+.picked__label {
+  flex: 1 1 160px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.form .picked__remove {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.form .picked__remove:hover {
+  background: var(--ink);
+  color: #fbf6f1;
+}
+.form .picked__remove:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .picker--project .picker__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .picker--project .pick {
+    min-height: 56px;
+  }
+  .picker--project .pick__media {
+    width: 40px;
+    height: 40px;
+  }
+  .picker--project .pick__summary {
+    -webkit-line-clamp: 1;
+  }
+  .picker--product .picker__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

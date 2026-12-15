@@ -17,7 +17,7 @@ export type CategoryCard = {
   summary: string
   serviceId: number | null
   cover: ImageView | null
-  presentations: { id: number; label: string }[]
+  presentations: { id: number; label: string; thumbnail: string }[]
 }
 export type CategoryPage = CategoryCard & {
   gallery: GalleryItem[]
@@ -64,7 +64,11 @@ function toCategoryCard(category: Category): CategoryCard[] {
       summary: summary ?? '',
       serviceId: idOf(service),
       cover: gallery[0]?.image ?? null,
-      presentations: gallery.map((item) => ({ id: item.id, label: item.image.alt })),
+      presentations: gallery.map((item) => ({
+        id: item.id,
+        label: item.image.alt,
+        thumbnail: item.image.thumbnail,
+      })),
     },
   ]
 }

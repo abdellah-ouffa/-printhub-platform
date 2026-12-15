@@ -15,8 +15,10 @@ type IconName =
   | 'external'
   | 'search'
   | 'calendar'
+  | 'check'
 
 const SHAPES: Record<IconName, { size: number; shape: ReactNode }> = {
+  check: { size: 20, shape: <path d="M4.5 10.5 8.5 14.5 15.5 6" /> },
   arrow: { size: 16, shape: <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /> },
   menu: { size: 20, shape: <path d="M3 7h14M3 13h14" /> },
   close: { size: 20, shape: <path d="M5 5l10 10M15 5 5 15" /> },
