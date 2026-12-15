@@ -78,7 +78,7 @@ test('a public service link preselects its project type, and unknown links prese
   const admin = await staffApi('admin')
   const { category, service, other } = await catalogue(admin)
   const serviceTitle = await titleOf(admin, 'services', service)
-  const slug = (await (await admin.get(`/api/services/${service}?depth=0`)).json()).slug
+  const slug = (await (await admin.get(`/api/services/${service}?locale=fr&depth=0`)).json()).slug
   const elsewhere = (
     await (
       await admin.get(`/api/categories?where[service][equals]=${other}&locale=fr&depth=0&limit=50`)
@@ -206,6 +206,9 @@ test('project types without images or products, and products without images, sta
 })
 
 test('project and product cards follow the keyboard in Arabic @responsive', async ({ page }) => {
+  const admin = await staffApi('admin')
+  const { category, service } = await catalogue(admin)
+  const productTitle = await titleOf(admin, 'categories', category.id, 'ar')
   await page.goto('/ar/quote')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   const group = projects(page, 'ar')
@@ -227,8 +230,22 @@ test('project and product cards follow the keyboard in Arabic @responsive', asyn
   ])
   expect(markBox.x + markBox.width / 2).toBeLessThan(cardBox.x + cardBox.width / 2)
 
+  const withProducts = group.locator(`input[value="${service}"]`)
+  await withProducts.focus()
+  await page.keyboard.press('Space')
+  await expect(withProducts).toBeChecked()
   await page.keyboard.press('Tab')
-  await expect(products(page, 'ar').getByRole('radio', { name: LABELS.ar.none })).toBeFocused()
+  const choices = products(page, 'ar').getByRole('radio')
+  await expect(choices.first()).toHaveAccessibleName(LABELS.ar.none)
+  await expect(choices.first()).toBeFocused()
+  await expect(choices.first()).toBeChecked()
+  const product = products(page, 'ar').getByRole('radio', { name: productTitle, exact: true })
+  for (let step = 0; step < 20 && !(await product.isChecked()); step += 1) {
+    await page.keyboard.press('ArrowDown')
+  }
+  await expect(product).toBeFocused()
+  await expect(product).toBeChecked()
+  await expect(withProducts).toBeChecked()
   expect(await noHorizontalOverflow(page)).toBe(true)
 })
 
