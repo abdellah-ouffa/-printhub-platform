@@ -60,7 +60,7 @@ async function capture(browser, locale, label, options) {
   await quantity.fill('')
   await page.locator('.form button[type="submit"]').click()
   await page.locator('.datefield .field__error').waitFor()
-  await frame(page, quantity)
+  await frame(page, trigger)
   await page.screenshot({ path: shot(`${locale}-${label}-error-date`) })
   await context.close()
 }
