@@ -17,6 +17,7 @@ import { AttachmentField } from './AttachmentField'
 import { CategoryChoice } from './CategoryChoice'
 import { DeadlineField } from './DeadlineField'
 import { sendQuote } from './sendQuote'
+import { submissionContent } from './submissionContent'
 import { FormTrap } from '../forms/FormTrap'
 import { prepareForm } from '../forms/protectedPost'
 import { ServiceChoice } from './ServiceChoice'
@@ -49,16 +50,6 @@ function useHydrated(): boolean {
     subscribeToNothing,
     () => true,
     () => false,
-  )
-}
-
-function contentOf(data: FormData): string {
-  return JSON.stringify(
-    [...data.entries()].map(([name, value]) =>
-      typeof value === 'string'
-        ? [name, value]
-        : [name, value.name, value.size, value.type, value.lastModified],
-    ),
   )
 }
 
@@ -104,7 +95,7 @@ export function QuoteForm({
     inFlight.current = true
     const form = event.currentTarget
     const data = new FormData(form)
-    const content = contentOf(data)
+    const content = submissionContent(data)
     if (attempt.current?.content !== content) {
       attempt.current = { key: crypto.randomUUID(), content }
     }

@@ -55,20 +55,17 @@ export function DateField({ locale, text, value, onChange, error }: DateFieldPro
   return (
     <div className="field field--full datefield" ref={root}>
       <label id={`${id}-label`} htmlFor={`${id}-trigger`}>
-        {text.label}
+        {text.label} <span className="datefield__required">({text.required})</span>
       </label>
       <div className="datefield__control">
         <button
           ref={trigger}
           id={`${id}-trigger`}
           type="button"
-          role="combobox"
           className="datefield__trigger"
           data-field="preferredDate"
           data-empty={shown ? undefined : true}
-          aria-required
-          aria-invalid={error ? true : undefined}
-          aria-errormessage={error ? `${id}-error` : undefined}
+          data-invalid={error ? true : undefined}
           aria-haspopup="dialog"
           aria-expanded={opened !== null}
           aria-controls={opened ? `${id}-dialog` : undefined}

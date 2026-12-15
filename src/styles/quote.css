@@ -68,9 +68,13 @@
 .datefield__trigger[aria-expanded='true'] {
   border-color: var(--ink);
 }
-.datefield__trigger[aria-invalid='true'] {
+.datefield__trigger[data-invalid] {
   border-color: #a3123a;
   box-shadow: 0 1px 0 #a3123a;
+}
+.form .datefield .datefield__required {
+  color: var(--muted);
+  font-weight: 400;
 }
 .form .datefield .datefield__note {
   margin: 0;

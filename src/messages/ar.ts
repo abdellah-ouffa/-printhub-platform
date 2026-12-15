@@ -180,6 +180,7 @@ export const ar: Messages = {
     },
     date: {
       label: 'التاريخ المرغوب',
+      required: 'مطلوب',
       note: 'تاريخ مرغوب، يخضع لتأكيد PrintHub.',
       choose: 'اختيار تاريخ',
       dialog: 'اختيار التاريخ المرغوب',

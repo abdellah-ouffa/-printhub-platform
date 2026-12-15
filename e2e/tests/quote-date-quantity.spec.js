@@ -244,11 +244,14 @@ test('missing or refused dates and quantities are explained next to the field an
   await page.locator('.form button[type="submit"]').click()
   await expect(dateError).toBeVisible()
   await expect(quantityError).toHaveCount(0)
-  const trigger = page.getByRole('combobox', { name: /^Date souhaitée/ })
+  const trigger = page.getByRole('button', { name: 'Date souhaitée (requise) Choisir une date' })
   await expect(trigger).toBeFocused()
-  await expect(trigger).toHaveAttribute('aria-invalid', 'true')
-  await expect(trigger).toHaveAttribute('aria-required', 'true')
-  await expect(trigger).toHaveAccessibleErrorMessage('Choisissez la date souhaitée.')
+  await expect(trigger).toHaveRole('button')
+  await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog')
+  await expect(trigger).toHaveAttribute('data-invalid', 'true')
+  for (const unsupported of ['role', 'aria-required', 'aria-invalid', 'aria-errormessage']) {
+    await expect(trigger).not.toHaveAttribute(unsupported)
+  }
   await expect(trigger).toHaveAccessibleDescription(
     'Date souhaitée, sous réserve de confirmation par PrintHub. Choisissez la date souhaitée.',
   )

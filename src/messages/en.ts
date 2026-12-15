@@ -181,6 +181,7 @@ export const en: Messages = {
     },
     date: {
       label: 'Preferred date',
+      required: 'required',
       note: 'Preferred date, subject to PrintHub confirmation.',
       choose: 'Choose a date',
       dialog: 'Choose your preferred date',

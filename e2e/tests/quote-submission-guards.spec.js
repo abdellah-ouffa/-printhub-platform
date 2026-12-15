@@ -62,7 +62,7 @@ test('a quote is sent once, the form is locked while sending and edits get a new
   const name = uniqueName('Client envoi unique')
   const keys = []
   let mode = 'abort'
-  let release
+  let release = () => {}
   const held = new Promise((resolve) => {
     release = resolve
   })
@@ -88,24 +88,27 @@ test('a quote is sent once, the form is locked while sending and edits get a new
   await expect(nameField).toBeEnabled()
   await expect(message).toHaveValue('First wording')
   await send.click()
-  await expect(failure).toBeVisible()
   await expect.poll(() => keys.length).toBe(2)
+  await expect(failure).toBeVisible()
   expect(keys[0]).toMatch(/^[0-9a-f-]{36}$/)
   expect(keys[1]).toBe(keys[0])
 
   await message.fill('Second wording')
   mode = 'hold'
-  await form.evaluate((element) => {
-    element.requestSubmit()
-    element.requestSubmit()
-  })
-  await expect.poll(() => keys.length).toBe(3)
-  await expect(nameField).toBeDisabled()
-  await expect(message).toBeDisabled()
-  await expect(send).toHaveAttribute('aria-busy', 'true')
-  await send.click()
-  await form.evaluate((element) => element.requestSubmit())
-  release()
+  try {
+    await form.evaluate((element) => {
+      element.requestSubmit()
+      element.requestSubmit()
+    })
+    await expect.poll(() => keys.length).toBe(3)
+    await expect(send).toHaveAttribute('aria-disabled', 'true')
+    await expect(send).toHaveAttribute('aria-busy', 'true')
+    await expect(nameField).toBeDisabled()
+    await expect(message).toBeDisabled()
+    await form.evaluate((element) => element.requestSubmit())
+  } finally {
+    release()
+  }
   await expect(page.locator('.form--sent')).toBeVisible()
   await page.waitForTimeout(1000)
   expect(keys).toHaveLength(3)

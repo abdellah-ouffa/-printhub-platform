@@ -179,6 +179,7 @@ export const fr = {
     },
     date: {
       label: 'Date souhaitée',
+      required: 'requise',
       note: 'Date souhaitée, sous réserve de confirmation par PrintHub.',
       choose: 'Choisir une date',
       dialog: 'Choisir la date souhaitée',
