@@ -20,3 +20,6 @@ vulnerabilities:
   - id: CVE-2023-45853
     statement: "zlib minizip integer overflow (zlib1g). Exposure: Debian marks it will_not_fix: the bug is in minizip, which zlib1g does not ship. Node.js uses its own bundled zlib. Debian 12 package from the official node:24-bookworm-slim base (newest digest on 2026-12-08); Debian has published no fixed version. The runtime image runs only 'node start.mjs' as the unprivileged node user. Setuid bits are removed from every file in the image, and compose runs the app with no-new-privileges and all capabilities dropped. Mitigation: Remove when Debian or Trivy data closes it. Owner: PrintHub project owner."
     expired_at: 2027-01-31
+  - id: CVE-2026-91094
+    statement: "dpkg symlink traversal when unpacking quilt-format source packages (dpkg). Exposure: The app never runs dpkg, dpkg-source or any package installation at runtime; the image installs nothing after build. Debian 12 package from the official node:24-bookworm-slim base; Debian has deferred the fix and published no fixed version. The runtime image runs only 'node start.mjs' as the unprivileged node user. Setuid bits are removed from every file in the image, and compose runs the app with no-new-privileges and all capabilities dropped. Mitigation: Rebuild when Debian ships a fixed dpkg. Owner: PrintHub project owner."
+    expired_at: 2027-01-31
