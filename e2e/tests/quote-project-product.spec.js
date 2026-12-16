@@ -253,6 +253,10 @@ test('project and product cards follow the keyboard in Arabic @responsive', asyn
   await page.keyboard.press('Space')
   await expect(withProducts).toBeChecked()
   await page.keyboard.press('Tab')
+  if (await toggle.isVisible()) {
+    await expect(toggle).toBeFocused()
+    await page.keyboard.press('Tab')
+  }
   const choices = products(page, 'ar').getByRole('radio')
   await expect(choices.first()).toHaveAccessibleName(LABELS.ar.none)
   await expect(choices.first()).toBeFocused()
