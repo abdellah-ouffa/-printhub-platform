@@ -20,7 +20,9 @@ RUN DATABASE_URL=postgres://build:build@localhost:5432/build \
 FROM node:24-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
-RUN apt-get update \
+ARG SECURITY_UPDATES_DATE=unset
+RUN echo "security updates ${SECURITY_UPDATES_DATE}" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
