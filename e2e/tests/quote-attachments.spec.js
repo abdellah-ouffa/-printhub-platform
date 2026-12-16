@@ -21,12 +21,14 @@ test('files are checked before upload, can be removed, and only the kept ones ar
 }) => {
   const admin = await staffApi('admin')
   const name = uniqueName('Client fichiers')
-  const sentNames = []
-  page.on('request', (request) => {
-    if (!request.url().endsWith('/forms/quote')) return
-    const body = request.postDataBuffer()?.toString('latin1') ?? ''
-    for (const match of body.matchAll(/name="attachments"; filename="([^"]*)"/g)) {
-      sentNames.push(match[1])
+  await page.addInitScript(() => {
+    const send = window.fetch
+    window.__sentAttachments = []
+    window.fetch = (input, init) => {
+      if (String(input).endsWith('/forms/quote') && init?.body instanceof FormData) {
+        window.__sentAttachments.push(init.body.getAll('attachments').map((file) => file.name))
+      }
+      return send(input, init)
     }
   })
   await page.goto('/fr/quote')
@@ -94,7 +96,10 @@ test('files are checked before upload, can be removed, and only the kept ones ar
     'L’atelier étudie votre demande et vous recontacte avec les coordonnées indiquées.',
   )
   expect(new URL(page.url()).search).toBe('')
-  expect(sentNames).toEqual(['plan-a.pdf', 'plan-c.pdf', 'plan-a.pdf', 'plan-c.pdf'])
+  expect(await page.evaluate(() => window.__sentAttachments)).toEqual([
+    ['plan-a.pdf', 'plan-c.pdf'],
+    ['plan-a.pdf', 'plan-c.pdf'],
+  ])
 
   const reference = /PH-\d{4}-\w{8}/.exec(await page.locator('.form--sent').innerText())[0]
   const id = Number(sql(`SELECT id FROM quote_requests WHERE reference = '${reference}'`))

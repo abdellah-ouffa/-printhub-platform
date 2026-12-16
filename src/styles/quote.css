@@ -337,10 +337,6 @@
   .picker__more svg {
     transition: none;
   }
-  .picker--project .pick--extra,
-  .form .file {
-    animation: none;
-  }
 }
 
 .form .picker {
@@ -570,9 +566,6 @@
   .picker--project[data-collapsed] .pick--extra {
     display: none;
   }
-  .picker--project:not([data-collapsed]) .pick--extra {
-    animation: pick-in 0.18s ease-out;
-  }
   .form .picker__more {
     display: inline-flex;
     align-items: center;
@@ -725,7 +718,6 @@
   border: 1px solid #8a7d72;
   border-radius: 10px;
   background: #ffffff;
-  animation: pick-in 0.18s ease-out;
 }
 .file svg {
   flex: none;
@@ -779,6 +771,16 @@
   font-size: 16px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .form .file {
+    animation: pick-in 0.18s ease-out;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .picker--project:not([data-collapsed]) .pick--extra {
+    animation: pick-in 0.18s ease-out;
+  }
+}
 @keyframes pick-in {
   from {
     opacity: 0;

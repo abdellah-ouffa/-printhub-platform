@@ -239,12 +239,14 @@ test('project and product cards follow the keyboard in Arabic @responsive', asyn
   ])
   expect(markBox.x + markBox.width / 2).toBeLessThan(cardBox.x + cardBox.width / 2)
 
-  const more = group.getByRole('button', { name: /^عرض \d+ أنواع أخرى من المشاريع$/ })
-  if (await more.isVisible()) {
-    await more.focus()
+  const toggle = group.locator('.picker__more')
+  if (await toggle.isVisible()) {
+    await expect(toggle).toHaveAccessibleName(/^عرض \d+ أنواع أخرى من المشاريع$/)
+    await toggle.focus()
     await page.keyboard.press('Enter')
-    await expect(more).toHaveAttribute('aria-expanded', 'true')
-    await expect(more).toBeFocused()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await expect(toggle).toHaveAccessibleName('عرض أنواع أقل من المشاريع')
+    await expect(toggle).toBeFocused()
   }
   const withProducts = group.locator(`input[value="${service}"]`)
   await withProducts.focus()
