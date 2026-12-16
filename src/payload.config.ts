@@ -22,10 +22,11 @@ import { BusinessSettings } from '@/domains/content/BusinessSettings'
 import { Homepage } from '@/domains/content/Homepage'
 import { EnquiryArtwork } from '@/domains/enquiries/EnquiryArtwork'
 import { QuoteRequests } from '@/domains/enquiries/QuoteRequests'
-import { unconfiguredEmail } from '@/domains/identity/unconfiguredEmail'
 import { Customers } from '@/domains/customers/Customers'
 import { Users } from '@/domains/identity/Users'
 import { Media } from '@/domains/media/Media'
+import { NotificationSettings } from '@/domains/notifications/NotificationSettings'
+import { payloadEmail } from '@/domains/notifications/payloadEmail'
 import { PublicationState } from '@/domains/publishing/PublicationState'
 
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024
@@ -38,7 +39,7 @@ export default buildConfig({
   cors: [env.SERVER_URL],
   telemetry: false,
   graphQL: { disable: true },
-  email: unconfiguredEmail,
+  email: payloadEmail(),
   admin: {
     user: Users.slug,
     importMap: { baseDir: sourceDirectory },
@@ -88,7 +89,7 @@ export default buildConfig({
     Customers,
     Users,
   ],
-  globals: [Homepage, BusinessSettings, PublicationState],
+  globals: [Homepage, BusinessSettings, PublicationState, NotificationSettings],
   editor: articleEditor,
   db: postgresAdapter({
     pool: { connectionString: env.DATABASE_URL, max: 10 },

@@ -8,9 +8,12 @@ import {
   STORED_KINDS,
 } from '@/domains/enquiries/enquiryKinds'
 import { loadWorkspace, type HistoryEntry, type WorkspaceView } from '@/domains/enquiries/workspace'
+import { alertKindOf, notificationStatus } from '@/domains/notifications/notificationStatus'
 import { adminLanguage, fill, WORKSPACE_COPY, type AdminLanguage, type WorkspaceCopy } from './copy'
 import { formatDateTime, formatSize, mailHref, paragraphsOf, telHref, typeName } from './format'
 import { Entry, Summary, type Labels } from './EnquirySummary'
+import { NOTIFICATION_COPY } from './notificationCopy'
+import { NotificationPanel } from './NotificationPanel'
 import { StaffPanel } from './StaffPanel'
 
 function When({ value, language }: { value: string; language: AdminLanguage }) {
@@ -225,6 +228,9 @@ export async function EnquiryWorkspace({ doc, i18n, payload, user }: DocumentVie
     )
   }
   const labels = { copy, language }
+  const alerts = await notificationStatus(payload, view.id, alertKindOf(view.kind)).catch(
+    () => null,
+  )
   return (
     <article className="printhub-enquiry" aria-labelledby="enquiry-title">
       <SetDocumentStepNav
@@ -266,6 +272,15 @@ export async function EnquiryWorkspace({ doc, i18n, payload, user }: DocumentVie
               STATUSES.map((status) => [status, STATUS_LABELS[status][language]]),
             )}
           />
+          {alerts ? (
+            <NotificationPanel
+              id={view.id}
+              apiRoute={payload.config.routes.api}
+              language={language}
+              initial={alerts}
+              copy={NOTIFICATION_COPY[language]}
+            />
+          ) : null}
           <CustomerCard view={view} {...labels} />
           <History view={view} {...labels} />
         </div>

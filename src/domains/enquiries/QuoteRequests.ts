@@ -7,7 +7,10 @@ import { allowsStatus, KIND_LABELS, STATUS_LABELS, STATUSES, STORED_KINDS } from
 import { isCalendarDate } from './preferredDate'
 import { DEADLINES } from './quoteSchema'
 import { captureRevision, guardRevision } from './revision'
+import { requestDb } from './rowLock'
 import { recordStatusChange } from './statusHistory'
+import { cancelForEnquiry } from '@/domains/notifications/outbox'
+import { retryNotifications } from '@/domains/notifications/retryEndpoint'
 
 const submittedByVisitor = { update: () => false }
 const quoteDetail = { condition: (data: { kind?: string }) => data?.kind !== 'contact' }
@@ -27,6 +30,7 @@ const validPreferredDate = (value: unknown) =>
 const QUOTE_STATUSES = STATUSES.map((value) => ({ label: STATUS_LABELS[value], value }))
 
 const deleteArtwork: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  await cancelForEnquiry(await requestDb(req), Number(id))
   await req.payload.delete({
     collection: 'enquiry-artwork',
     where: { quote: { equals: id } },
@@ -55,6 +59,7 @@ export const QuoteRequests: CollectionConfig = {
     },
   },
   defaultSort: '-createdAt',
+  endpoints: [retryNotifications],
   access: { read: salesTeam, create: nobody, update: salesTeam, delete: adminsOnly },
   hooks: {
     beforeOperation: [captureRevision],

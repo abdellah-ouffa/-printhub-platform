@@ -710,3 +710,46 @@
   overflow: auto;
   white-space: pre-wrap;
 }
+
+.printhub-alerts__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.printhub-alert {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--theme-elevation-250);
+}
+
+.printhub-alert--accepted {
+  border-inline-start-color: #1f7a4d;
+}
+
+.printhub-alert--retry,
+.printhub-alert--held,
+.printhub-alert--queued {
+  border-inline-start-color: #b7791f;
+}
+
+.printhub-alert--failed,
+.printhub-alert--blocked {
+  border-inline-start-color: var(--brand-error, #a3161f);
+}
+
+.printhub-alert__who {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-alert__state {
+  font-weight: 600;
+}
+
+.printhub-alerts .printhub-enquiry__button {
+  justify-self: start;
+}

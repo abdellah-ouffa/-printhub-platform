@@ -68,4 +68,21 @@ The CI workflow supplies the required database, instance, browser and report set
 
 Use `.env.example` as the configuration reference. Keep the app port private behind a TLS reverse proxy and configure exact trusted proxy addresses. The application uses a restricted database role; migrations use a separate owner role. Preserve the database and storage volumes and provide off-host backups before production.
 
-Email delivery, staff MFA, malware scanning, operational monitoring and backup automation still require production work. Google sign-in remains suspended pending safe account linking. The live apparel customizer is not implemented. This repository does not claim production certification or measured traffic capacity.
+## Staff email alerts
+
+New contact messages and quote requests record a notification event in the same database transaction as the enquiry. A separate worker sends one branded alert per staff recipient; the public form never waits for SMTP. Administrators choose recipients, language and enablement under Administration > Email alerts. Sales staff see a sanitised delivery status on each enquiry and can request a retry.
+
+Delivery is disabled by default. Every message is checked at the final transport boundary: only addresses listed in `EMAIL_ALLOWED_RECIPIENTS` can receive mail, callers cannot add CC, BCC, envelope or raw options, and Payload account emails such as password recovery are never sent. Sends are paced across workers by `EMAIL_HOURLY_LIMIT` and `EMAIL_DAILY_LIMIT`; set them below the provider allowance.
+
+- `EMAIL_MODE=smtp` sends through `EMAIL_SMTP_HOST` with TLS and certificate verification (implicit TLS on port 465, required STARTTLS otherwise). Supply `EMAIL_SMTP_PASSWORD` only through ignored runtime secrets.
+- `EMAIL_MODE=catcher` sends plain SMTP to an internal test catcher named by `EMAIL_CATCHER_HOST`. It is used by CI and is never exposed publicly.
+
+Start the worker explicitly after migrations:
+
+```sh
+docker compose --profile notifications up -d notifications
+```
+
+The worker claims jobs with expiring leases, so several instances can run safely. It stops gracefully on `SIGTERM`. SMTP acceptance is not proof of inbox delivery, and an interrupted send whose outcome is unknown is marked for staff review instead of being resent automatically.
+
+Staff MFA, malware scanning, operational monitoring and backup automation still require production work. Google sign-in remains suspended pending safe account linking. The live apparel customizer is not implemented. This repository does not claim production certification or measured traffic capacity.

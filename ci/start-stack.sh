@@ -17,6 +17,6 @@ compose() {
 }
 
 compose up -d --no-build --wait app
-compose up -d --no-build --wait app-second proxy
+compose up -d --no-build --wait app-second proxy mailpit notifications notifications-second
 compose --profile demo run --rm demo-import
 compose ps

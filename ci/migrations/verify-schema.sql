@@ -75,12 +75,37 @@ BEGIN
   END;
 
   SELECT string_agg(t.name || ':' || p.privilege, ', ') INTO missing
-  FROM unnest(ARRAY['customers', 'security_rate_limits', 'security_form_tokens']) AS t(name)
+  FROM unnest(ARRAY['customers', 'security_rate_limits', 'security_form_tokens', 'notification_settings',
+    'notification_events', 'notification_deliveries', 'notification_audit', 'mail_budget_reservations']) AS t(name)
   CROSS JOIN unnest(ARRAY['SELECT', 'INSERT', 'UPDATE', 'DELETE']) AS p(privilege)
   WHERE NOT has_table_privilege('printhub_app', 'public.' || t.name, p.privilege);
   IF missing IS NOT NULL THEN
     RAISE EXCEPTION 'Runtime role lacks privileges: %', missing;
   END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM notification_settings WHERE enabled IS TRUE
+  ) THEN
+    RAISE EXCEPTION 'Email alerts must be disabled until an administrator enables them';
+  END IF;
+
+  SELECT string_agg(name, ', ') INTO missing
+  FROM unnest(ARRAY[
+    'notification_deliveries_event_recipient_unique',
+    'notification_deliveries_lease_check',
+    'notification_events_event_key_key'
+  ]) AS name
+  WHERE NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = name AND convalidated);
+  IF missing IS NOT NULL THEN
+    RAISE EXCEPTION 'Missing notification constraints: %', missing;
+  END IF;
+
+  BEGIN
+    INSERT INTO notification_events (event_key, kind, routing) VALUES ('verify:bad-kind', 'newsletter', 'routed');
+    RAISE EXCEPTION 'An unknown notification kind was accepted';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
 
   IF has_table_privilege('printhub_app', 'public.security_rate_limits', 'TRUNCATE') THEN
     RAISE EXCEPTION 'Runtime role should not own or truncate protection tables';

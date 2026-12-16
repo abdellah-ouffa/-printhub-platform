@@ -9,10 +9,13 @@ import {
   type PayloadRequest,
 } from 'payload'
 import { env } from '@/config/env'
+import { currentRoute } from '@/domains/notifications/NotificationSettings'
+import { recordEnquiryEvent } from '@/domains/notifications/outbox'
 import { listFilter } from '@/domains/publishing/publicFilter'
 import type { Attachment } from './attachments'
 import type { EnquiryInput } from './quoteSchema'
 import { createReference } from './reference'
+import { transactionDb } from './rowLock'
 import { persistedSelection } from './selection'
 
 type SelectableCollection = 'services'
@@ -102,6 +105,11 @@ async function saveEnquiry(
       req,
     })
   }
+  await recordEnquiryEvent(await transactionDb(req, 'enquiry-notification'), {
+    quoteId: quote.id,
+    kind: input.kind,
+    route: await currentRoute(req.payload, input.kind, req),
+  })
   return quote.reference
 }
 

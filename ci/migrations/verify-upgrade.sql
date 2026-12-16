@@ -22,6 +22,13 @@ BEGIN
   END IF;
 
   IF EXISTS (
+    SELECT 1 FROM notification_events e JOIN quote_requests q ON q.id = e.quote_request_id
+    WHERE q.reference LIKE 'PH-UPGRADE-%'
+  ) OR EXISTS (SELECT 1 FROM notification_deliveries) THEN
+    RAISE EXCEPTION 'Existing enquiries must not be queued for email alerts';
+  END IF;
+
+  IF EXISTS (
     SELECT 1 FROM quote_requests
     WHERE reference LIKE 'PH-UPGRADE-%' AND revision IS DISTINCT FROM 0
   ) THEN

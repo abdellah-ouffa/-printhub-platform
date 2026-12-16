@@ -5,3 +5,11 @@ VALUES ('ci:runtime-role', NULL, now() + interval '1 minute');
 DELETE FROM security_rate_limits WHERE bucket = 'ci:runtime-role';
 DELETE FROM security_form_tokens WHERE token_id = 'ci:runtime-role';
 SELECT count(*) FROM customers;
+INSERT INTO notification_events (event_key, kind, routing) VALUES ('ci:runtime-role', 'quote', 'routed');
+INSERT INTO notification_deliveries (event_id, recipient, status)
+SELECT id, 'ci@ci.printhub.test', 'queued' FROM notification_events WHERE event_key = 'ci:runtime-role';
+UPDATE notification_deliveries SET status = 'cancelled' WHERE recipient = 'ci@ci.printhub.test';
+INSERT INTO mail_budget_reservations (reserved_at, purpose) VALUES (now(), 'ci:runtime-role');
+DELETE FROM mail_budget_reservations WHERE purpose = 'ci:runtime-role';
+DELETE FROM notification_events WHERE event_key = 'ci:runtime-role';
+SELECT pg_advisory_xact_lock(7201516);

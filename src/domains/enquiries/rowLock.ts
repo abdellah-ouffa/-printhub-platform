@@ -11,6 +11,13 @@ export async function transactionDb(req: PayloadRequest, purpose: string) {
   return session.db
 }
 
+export async function requestDb(req: PayloadRequest) {
+  const adapter = req.payload.db as unknown as PostgresAdapter
+  const transactionID = await req.transactionID
+  const session = transactionID === undefined ? undefined : adapter.sessions[transactionID]
+  return session ? session.db : adapter.drizzle
+}
+
 export async function lockEnquiry(
   req: PayloadRequest,
   id: TypeWithID['id'],

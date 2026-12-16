@@ -122,11 +122,13 @@ export interface Config {
     homepage: Homepage;
     'business-settings': BusinessSetting;
     'publication-state': PublicationState;
+    'notification-settings': NotificationSetting;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'business-settings': BusinessSettingsSelect<false> | BusinessSettingsSelect<true>;
     'publication-state': PublicationStateSelect<false> | PublicationStateSelect<true>;
+    'notification-settings': NotificationSettingsSelect<false> | NotificationSettingsSelect<true>;
   };
   locale: 'fr' | 'ar' | 'en';
   widgets: {
@@ -1545,6 +1547,30 @@ export interface PublicationState {
   createdAt?: string | null;
 }
 /**
+ * Destinataires des alertes envoyées à l’équipe pour chaque nouvelle demande. Réservé aux administrateurs.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-settings".
+ */
+export interface NotificationSetting {
+  id: number;
+  /**
+   * Désactivé : les demandes restent enregistrées dans l’administration, sans alerte e-mail.
+   */
+  enabled?: boolean | null;
+  locale: 'fr' | 'ar' | 'en';
+  /**
+   * Une adresse par ligne. Seules les adresses également autorisées dans la configuration du serveur reçoivent les alertes.
+   */
+  quoteRecipients?: string | null;
+  /**
+   * Une adresse par ligne. Seules les adresses également autorisées dans la configuration du serveur reçoivent les alertes.
+   */
+  contactRecipients?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
@@ -1696,6 +1722,19 @@ export interface BusinessSettingsSelect<T extends boolean = true> {
  */
 export interface PublicationStateSelect<T extends boolean = true> {
   revision?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-settings_select".
+ */
+export interface NotificationSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  locale?: T;
+  quoteRecipients?: T;
+  contactRecipients?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

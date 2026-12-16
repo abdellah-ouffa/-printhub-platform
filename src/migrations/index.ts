@@ -11,6 +11,7 @@ import * as migration_20261208_003512_anti_abuse from './20261208_003512_anti_ab
 import * as migration_20261210_100023_enquiry_kinds from './20261210_100023_enquiry_kinds';
 import * as migration_20261211_044851_enquiry_revision from './20261211_044851_enquiry_revision';
 import * as migration_20261213_125938_quote_specifications from './20261213_125938_quote_specifications';
+import * as migration_20261216_053533_enquiry_notifications from './20261216_053533_enquiry_notifications';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261213_125938_quote_specifications.up,
     down: migration_20261213_125938_quote_specifications.down,
-    name: '20261213_125938_quote_specifications'
+    name: '20261213_125938_quote_specifications',
+  },
+  {
+    up: migration_20261216_053533_enquiry_notifications.up,
+    down: migration_20261216_053533_enquiry_notifications.down,
+    name: '20261216_053533_enquiry_notifications'
   },
 ];

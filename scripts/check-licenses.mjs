@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 
 const ALLOWED = [
   'MIT',
+  'MIT-0',
   'ISC',
   'Apache-2.0',
   'BSD-2-Clause',
