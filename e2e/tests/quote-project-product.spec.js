@@ -18,7 +18,7 @@ const projects = (page, locale = 'fr') =>
   page.getByRole('group', { name: LABELS[locale].project, exact: true })
 const products = (page, locale = 'fr') =>
   page.getByRole('group', { name: LABELS[locale].product, exact: true })
-const announcement = (page) => page.locator('form.form [role="status"]')
+const announcement = (page) => page.locator('form.form > [role="status"]').first()
 
 async function titleOf(admin, collection, id, locale = 'fr') {
   const response = await admin.get(`/api/${collection}/${id}?locale=${locale}&depth=0`)
@@ -239,6 +239,13 @@ test('project and product cards follow the keyboard in Arabic @responsive', asyn
   ])
   expect(markBox.x + markBox.width / 2).toBeLessThan(cardBox.x + cardBox.width / 2)
 
+  const more = group.getByRole('button', { name: /^عرض \d+ أنواع أخرى من المشاريع$/ })
+  if (await more.isVisible()) {
+    await more.focus()
+    await page.keyboard.press('Enter')
+    await expect(more).toHaveAttribute('aria-expanded', 'true')
+    await expect(more).toBeFocused()
+  }
   const withProducts = group.locator(`input[value="${service}"]`)
   await withProducts.focus()
   await page.keyboard.press('Space')

@@ -5,8 +5,9 @@ type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   error?: string | null
 }
 
-export function TextField({ label, error, ...input }: TextFieldProps) {
-  const id = useId()
+export function TextField({ label, error, id: given, ...input }: TextFieldProps) {
+  const generated = useId()
+  const id = given ?? generated
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>

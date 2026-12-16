@@ -70,6 +70,14 @@ test('a contact message is saved without a preselected service @responsive', asy
   await page.goto('/fr/contact')
   await expect(page.locator('input[name="service"]:checked')).toHaveCount(0)
   await page.locator('.form button[type="submit"]').click()
+  const summary = page.getByRole('group', { name: 'Vérifiez ces points avant l’envoi' })
+  await expect(summary).toBeFocused()
+  await expect(summary.getByRole('link')).toHaveText([
+    'Indiquez votre nom.',
+    'Indiquez un téléphone ou un e-mail valide.',
+    'Écrivez votre message.',
+  ])
+  await summary.getByRole('link').first().click()
   await expect(page.locator('.form input[name="name"]')).toBeFocused()
   await page.locator('.form input[name="name"]').fill(name)
   await page.locator('.form input[name="contact"]').fill('client@example.com')
@@ -85,8 +93,18 @@ test('a contact message is saved without a preselected service @responsive', asy
 test('an incomplete request explains what is missing', async ({ page }) => {
   await page.goto('/en/quote')
   await page.locator('.form button[type="submit"]').click()
-  await expect(page.getByText('Enter your name.')).toBeVisible()
+  const summary = page.getByRole('group', { name: 'Check these points before sending' })
+  await expect(summary).toBeFocused()
+  await expect(summary.getByRole('link')).toHaveText([
+    'Enter your name.',
+    'Enter a valid phone number or email.',
+  ])
+  await page.keyboard.press('Tab')
+  await expect(summary.getByRole('link').first()).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(page.locator('.form input[name="name"]')).toBeFocused()
+  await expect(page.locator('.form .field__error', { hasText: 'Enter your name.' })).toBeVisible()
+  expect(new URL(page.url()).hash).toBe('')
 })
 
 test('newsletter and reviews are stored, and reviews wait for moderation', async ({ page }) => {

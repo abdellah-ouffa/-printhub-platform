@@ -1,4 +1,5 @@
 import { BUSINESS_TIME_ZONE, CALENDAR_LOCALES, CALENDAR_OPTIONS } from '@/config/locales'
+import { readableSize } from '@/domains/enquiries/fileSize'
 import type { AdminLanguage } from './copy'
 
 const REGIONAL: Record<AdminLanguage, string> = CALENDAR_LOCALES
@@ -21,13 +22,7 @@ export function formatQuantity(value: number, language: AdminLanguage): string {
 
 export function formatSize(bytes: number | null, language: AdminLanguage): string | null {
   if (bytes === null || !Number.isFinite(bytes)) return null
-  const megabytes = bytes >= 1024 * 1024
-  return new Intl.NumberFormat(REGIONAL[language], {
-    style: 'unit',
-    unit: megabytes ? 'megabyte' : 'kilobyte',
-    unitDisplay: 'short',
-    maximumFractionDigits: 1,
-  }).format(megabytes ? bytes / (1024 * 1024) : Math.max(bytes / 1024, 0.1))
+  return readableSize(bytes, language)
 }
 
 const TYPE_NAMES: Record<string, string> = {

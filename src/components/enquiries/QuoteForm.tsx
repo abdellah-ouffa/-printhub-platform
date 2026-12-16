@@ -1,26 +1,22 @@
 'use client'
 
-import { useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
-import { flushSync } from 'react-dom'
+import { useId, useState, useSyncExternalStore } from 'react'
 import type { Locale } from '@/config/locales'
-import {
-  type DEADLINES,
-  type QuoteError,
-  type QuoteErrorCode,
-  type QuoteField,
-} from '@/domains/enquiries/quoteSchema'
+import type { QuoteField } from '@/domains/enquiries/quoteSchema'
 import type { Messages } from '@/messages'
 import { fill } from '@/messages/fill'
 import { Icon } from '../Icon'
 import { LoadingDots } from '../LoadingDots'
-import { AttachmentField } from './AttachmentField'
-import { DeadlineField } from './DeadlineField'
-import { sendQuote } from './sendQuote'
-import { submissionContent } from './submissionContent'
 import { FormTrap } from '../forms/FormTrap'
 import { prepareForm } from '../forms/protectedPost'
+import { AttachmentField } from './AttachmentField'
+import { DetailsSection } from './DetailsSection'
+import { ErrorSummary, summaryEntries } from './ErrorSummary'
+import { FormSection } from './FormSection'
+import { MessageField } from './MessageField'
 import { ProductChoice } from './ProductChoice'
 import { ProjectChoice } from './ProjectChoice'
+import { QuoteSent } from './QuoteSent'
 import { ServiceChoice } from './ServiceChoice'
 import { TextField } from './TextField'
 import { useCustomerPrefill } from './useCustomerPrefill'
@@ -30,6 +26,7 @@ import {
   type QuoteService,
   type SelectionChange,
 } from './useQuoteSelection'
+import { useQuoteSubmission } from './useQuoteSubmission'
 
 type QuoteFormProps = {
   locale: Locale
@@ -41,14 +38,6 @@ type QuoteFormProps = {
   initialImage?: number | null
   isMessage?: boolean
 }
-type Submission =
-  | { state: 'editing'; errors: QuoteError[] }
-  | { state: 'sending'; errors: QuoteError[] }
-  | { state: 'sent'; reference: string }
-
-type Attempt = { key: string; content: string }
-
-const NOT_SUBMITTED: Submission = { state: 'editing', errors: [] }
 
 const subscribeToNothing = () => () => {}
 
@@ -69,13 +58,11 @@ function fieldNamed(form: HTMLFormElement, name: string): Element | null {
   return choices.find((entry) => entry.checked) ?? choices[0] ?? null
 }
 
-function focusAfterRefusal(form: HTMLFormElement, errors: QuoteError[]): void {
-  const name = errors[0]?.field
-  const field = name ? fieldNamed(form, name) : null
-  if (field instanceof HTMLElement) field.focus()
-  if (!form.contains(document.activeElement)) {
-    form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
-  }
+function reveal(field: Element | null): void {
+  if (!(field instanceof HTMLElement)) return
+  field.focus({ preventScroll: true })
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  field.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
 }
 
 function announcement(text: Messages['quote'], change: SelectionChange | null): string {
@@ -96,12 +83,9 @@ export function QuoteForm({
 }: QuoteFormProps) {
   const id = useId()
   const hydrated = useHydrated()
-  const inFlight = useRef(false)
-  const attempt = useRef<Attempt | null>(null)
   const formRef = useCustomerPrefill()
-  const [submission, setSubmission] = useState<Submission>(NOT_SUBMITTED)
-  const [deadline, setDeadline] = useState<(typeof DEADLINES)[number]>('flexible')
-  const [preferredDate, setPreferredDate] = useState<string | null>(null)
+  const [files, setFiles] = useState<File[]>([])
+  const { submission, summary, submit, replaceError, reset } = useQuoteSubmission(files)
   const selection = useQuoteSelection({
     services,
     categories,
@@ -110,67 +94,62 @@ export function QuoteForm({
     initialImage,
   })
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (inFlight.current) return
-    inFlight.current = true
-    const form = event.currentTarget
-    const data = new FormData(form)
-    const content = submissionContent(data)
-    if (attempt.current?.content !== content) {
-      attempt.current = { key: crypto.randomUUID(), content }
-    }
-    data.set('submissionKey', attempt.current.key)
-    setSubmission({ state: 'sending', errors: [] })
-    const response = await sendQuote(data)
-    inFlight.current = false
-    if ('reference' in response) {
-      attempt.current = null
-      setSubmission({ state: 'sent', reference: response.reference })
-      return
-    }
-    flushSync(() => setSubmission({ state: 'editing', errors: response.errors }))
-    focusAfterRefusal(form, response.errors)
-  }
-
-  const replaceError = (field: QuoteField, code: QuoteErrorCode | null) =>
-    setSubmission((current) => {
-      if (current.state === 'sent') return current
-      const kept = current.errors.filter((entry) => entry.field !== field)
-      if (!code && kept.length === current.errors.length) return current
-      return { ...current, errors: code ? [...kept, { field, code }] : kept }
-    })
-
-  const startAgain = () => {
-    setDeadline('flexible')
-    setPreferredDate(null)
-    setSubmission(NOT_SUBMITTED)
-  }
-
   if (submission.state === 'sent') {
-    return (
-      <div className="form form--sent" role="status">
-        <h3>{text.sentTitle}</h3>
-        <p>{fill(text.sentText, { reference: submission.reference })}</p>
-        <button className="btn btn--line" type="button" onClick={startAgain}>
-          {text.another}
-        </button>
-      </div>
-    )
+    const startAgain = () => {
+      setFiles([])
+      reset()
+    }
+    return <QuoteSent text={text} reference={submission.reference} onAnother={startAgain} />
   }
 
   const errorFor = (field: QuoteField): string | null => {
     const error = submission.errors.find((entry) => entry.field === field)
     return error ? text.errors[error.code] : null
   }
-  const formError = errorFor('form')
-  const messageError = errorFor('message')
+  const entries = summaryEntries(submission.errors, text.errors, id, isMessage)
   const isSending = submission.state === 'sending'
+  const contactFields = (
+    <>
+      <TextField
+        id={`${id}-name`}
+        label={text.name}
+        name="name"
+        autoComplete="name"
+        required
+        maxLength={120}
+        error={errorFor('name')}
+        onChange={() => replaceError('name', null)}
+      />
+      <TextField
+        id={`${id}-contact`}
+        label={text.contact}
+        name="contact"
+        autoComplete="email"
+        required
+        maxLength={160}
+        error={errorFor('contact')}
+        onChange={() => replaceError('contact', null)}
+      />
+    </>
+  )
+  const attachmentField = (
+    <AttachmentField
+      id={`${id}-attachments`}
+      locale={locale}
+      text={text}
+      files={files}
+      onChange={(next) => {
+        setFiles(next)
+        replaceError('attachments', null)
+      }}
+      error={errorFor('attachments')}
+    />
+  )
 
   return (
     <form
       ref={formRef}
-      className="form"
+      className={isMessage ? 'form' : 'form form--quote'}
       method="post"
       encType="multipart/form-data"
       onSubmit={submit}
@@ -181,112 +160,82 @@ export function QuoteForm({
       <p className="visually-hidden" role="status">
         {announcement(text, selection.change)}
       </p>
+      <p className="visually-hidden" role="status">
+        {isSending ? text.sending : ''}
+      </p>
       <div className="form__head">
         <h3>{text.title}</h3>
         <span>{text.required}</span>
       </div>
+      {entries.length > 0 && (
+        <ErrorSummary
+          ref={summary}
+          title={text.errorSummary}
+          entries={entries}
+          onSelect={(field) => {
+            const form = summary.current?.closest('form')
+            if (form) reveal(fieldNamed(form, field))
+          }}
+        />
+      )}
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="kind" value={isMessage ? 'contact' : 'quote'} />
       <fieldset className="form__fields" disabled={isSending}>
         {isMessage ? (
-          <ServiceChoice
-            label={text.projectType}
-            services={services}
-            selected={selection.service}
-            onSelect={selection.chooseService}
-          />
-        ) : (
           <>
-            <ProjectChoice
-              text={text}
+            <ServiceChoice
+              label={text.projectType}
               services={services}
               selected={selection.service}
-              unsure={selection.unsure}
               onSelect={selection.chooseService}
             />
-            <ProductChoice
-              text={text}
-              products={selection.products}
-              hasCatalogue={categories.length > 0}
-              category={selection.category}
-              image={selection.image}
-              onChoose={selection.chooseCategory}
-              onRemoveImage={selection.removeImage}
-              error={errorFor('category')}
+            {contactFields}
+            <MessageField
+              id={`${id}-message`}
+              label={text.message}
+              hint={text.messageHint}
+              required
+              error={errorFor('message')}
+              onChange={() => replaceError('message', null)}
             />
-            <TextField
-              label={text.quantity}
-              name="quantity"
-              inputMode="numeric"
-              autoComplete="off"
-              maxLength={32}
-              placeholder={text.quantityHint}
-              error={errorFor('quantity')}
-              onChange={() => replaceError('quantity', null)}
-            />
-            <TextField
-              label={text.dimensions}
-              name="dimensions"
-              maxLength={200}
-              placeholder={text.dimensionsHint}
-            />
-            <DeadlineField
+            {attachmentField}
+          </>
+        ) : (
+          <>
+            <FormSection step={1} title={text.sections.project} hint={text.sections.projectHint}>
+              <ProjectChoice
+                text={text}
+                services={services}
+                selected={selection.service}
+                unsure={selection.unsure}
+                onSelect={selection.chooseService}
+              />
+              <ProductChoice
+                text={text}
+                products={selection.products}
+                hasCatalogue={categories.length > 0}
+                category={selection.category}
+                image={selection.image}
+                onChoose={selection.chooseCategory}
+                onRemoveImage={selection.removeImage}
+                error={errorFor('category')}
+                anchor={`${id}-category`}
+              />
+            </FormSection>
+            <DetailsSection
+              formId={id}
               locale={locale}
               text={text}
-              deadline={deadline}
-              onDeadline={(next) => {
-                setDeadline(next)
-                replaceError('preferredDate', null)
-              }}
-              date={preferredDate}
-              onDate={(next) => {
-                setPreferredDate(next)
-                replaceError('preferredDate', null)
-              }}
-              dateError={errorFor('preferredDate')}
+              errorFor={errorFor}
+              clearError={replaceError}
             />
+            <FormSection step={3} title={text.sections.contact} hint={text.sections.contactHint}>
+              {contactFields}
+              {attachmentField}
+            </FormSection>
           </>
         )}
-        <TextField
-          label={text.name}
-          name="name"
-          autoComplete="name"
-          required
-          maxLength={120}
-          error={errorFor('name')}
-        />
-        <TextField
-          label={text.contact}
-          name="contact"
-          autoComplete="email"
-          required
-          maxLength={160}
-          error={errorFor('contact')}
-        />
-        <div className="field field--full">
-          <label htmlFor={`${id}-message`}>{text.message}</label>
-          <textarea
-            id={`${id}-message`}
-            name="message"
-            maxLength={4000}
-            required={isMessage}
-            placeholder={text.messageHint}
-            aria-invalid={messageError ? true : undefined}
-            aria-describedby={messageError ? `${id}-message-error` : undefined}
-          />
-          {messageError && (
-            <p className="field__error" id={`${id}-message-error`}>
-              {messageError}
-            </p>
-          )}
-        </div>
-        <AttachmentField text={text} error={errorFor('attachments')} />
       </fieldset>
-      {formError && (
-        <p className="field__error field--full" role="alert">
-          {formError}
-        </p>
-      )}
       <div className="form__foot">
         <small>{text.privacy}</small>
         <button

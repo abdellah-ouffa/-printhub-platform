@@ -222,18 +222,24 @@ test('missing or refused dates and quantities are explained next to the field an
   const quantity = page.getByLabel('Quantité')
   await quantity.fill('2,5')
   await quantity.blur()
-  const quantityError = page.getByText('Indiquez une quantité en nombre entier, par exemple 500.')
+  const summary = page.getByRole('group', { name: 'Vérifiez ces points avant l’envoi' })
+  const quantityText = 'Indiquez une quantité en nombre entier, par exemple 500.'
+  const quantityError = page.locator('.form .field__error', { hasText: quantityText })
   await expect(quantityError).toHaveCount(0)
 
   await page.getByLabel('À une date précise').check()
   await page.locator('.form button[type="submit"]').click()
   await expect(quantityError).toBeVisible()
+  await expect(summary).toBeFocused()
+  await summary.getByRole('link', { name: quantityText }).click()
   await expect(quantity).toBeFocused()
   await expect(quantity).toHaveAttribute('aria-invalid', 'true')
   expect((await quantity.getAttribute('aria-describedby')).split(' ')).toContain(
     await quantityError.getAttribute('id'),
   )
-  const dateError = page.getByText('Choisissez la date souhaitée.')
+  const dateError = page.locator('.form .field__error', {
+    hasText: 'Choisissez la date souhaitée.',
+  })
   await expect(dateError).toHaveCount(0)
 
   await quantity.fill('0')
@@ -245,6 +251,9 @@ test('missing or refused dates and quantities are explained next to the field an
   await expect(dateError).toBeVisible()
   await expect(quantityError).toHaveCount(0)
   const trigger = page.getByRole('button', { name: 'Date souhaitée (requise) Choisir une date' })
+  await expect(summary).toBeFocused()
+  await expect(summary.getByRole('link')).toHaveText(['Choisissez la date souhaitée.'])
+  await summary.getByRole('link').press('Enter')
   await expect(trigger).toBeFocused()
   await expect(trigger).toHaveRole('button')
   await expect(trigger).toHaveAttribute('aria-haspopup', 'dialog')
@@ -266,7 +275,9 @@ test('missing or refused dates and quantities are explained next to the field an
       input.value = value
     }, tampered)
     await page.locator('.form button[type="submit"]').click()
-    await expect(page.getByText(message)).toBeVisible()
+    await expect(page.locator('.form .field__error', { hasText: message })).toBeVisible()
+    await expect(summary).toBeFocused()
+    await summary.getByRole('link', { name: message }).click()
     await expect(trigger).toBeFocused()
   }
   expect(savedNamed(name)).toBe(0)

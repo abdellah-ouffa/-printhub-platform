@@ -84,7 +84,7 @@ test('a quote is sent once, the form is locked while sending and edits get a new
 
   await send.click()
   await expect(failure).toBeVisible()
-  await expect(send).toBeFocused()
+  await expect(page.getByRole('group', { name: 'Check these points before sending' })).toBeFocused()
   await expect(nameField).toBeEnabled()
   await expect(message).toHaveValue('First wording')
   await send.click()

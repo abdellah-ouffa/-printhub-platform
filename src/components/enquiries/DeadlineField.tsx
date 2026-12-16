@@ -16,6 +16,7 @@ type DeadlineFieldProps = {
   date: string | null
   onDate: (date: string | null) => void
   dateError: string | null
+  anchor?: string
 }
 
 export function DeadlineField({
@@ -26,11 +27,12 @@ export function DeadlineField({
   date,
   onDate,
   dateError,
+  anchor,
 }: DeadlineFieldProps) {
   const id = useId()
   return (
     <>
-      <fieldset className="field field--full">
+      <fieldset className="field field--full" id={anchor}>
         <legend>{text.deadline}</legend>
         <div className="chips">
           {DEADLINES.map((option) => (

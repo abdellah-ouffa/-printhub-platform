@@ -13,6 +13,7 @@ type ProductChoiceProps = {
   onChoose: (id: number | null) => void
   onRemoveImage: () => void
   error: string | null
+  anchor?: string
 }
 
 function ProductCard({
@@ -71,6 +72,7 @@ export function ProductChoice({
   onChoose,
   onRemoveImage,
   error,
+  anchor,
 }: ProductChoiceProps) {
   const id = useId()
   const group = useRef<HTMLFieldSetElement>(null)
@@ -82,7 +84,12 @@ export function ProductChoice({
     onRemoveImage()
   }
   return (
-    <fieldset ref={group} className="field field--full picker picker--product">
+    <fieldset
+      ref={group}
+      id={anchor}
+      className="field field--full picker picker--product"
+      data-invalid={error ? '' : undefined}
+    >
       <legend>{text.product}</legend>
       {products.length === 0 ? (
         <>

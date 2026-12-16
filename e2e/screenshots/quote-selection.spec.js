@@ -36,6 +36,8 @@ async function capture(browser, locale, label, options, selection) {
   await page.goto(`/${locale}/quote`)
   await frame(page, projects)
   await page.screenshot({ path: shot(`${locale}-${label}-project-default`) })
+  const more = projects.locator('.picker__more')
+  if (await more.isVisible()) await more.click()
   await projects.locator(`input[value="${selection.service}"]`).focus()
   await page.keyboard.press('Space')
   await frame(page, products)

@@ -1,7 +1,10 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import type { Messages } from '@/messages'
+import { fill } from '@/messages/fill'
 import { Icon } from '../Icon'
 import type { QuoteService } from './useQuoteSelection'
+
+const ALWAYS_SHOWN = 3
 
 type ProjectChoiceProps = {
   text: Messages['quote']
@@ -11,15 +14,30 @@ type ProjectChoiceProps = {
   onSelect: (id: number | null) => void
 }
 
+export function foldedServices(services: QuoteService[], selected: number | null): number[] {
+  return services
+    .filter((service, index) => index >= ALWAYS_SHOWN && service.id !== selected)
+    .map((service) => service.id)
+}
+
 export function ProjectChoice({ text, services, selected, unsure, onSelect }: ProjectChoiceProps) {
   const id = useId()
+  const [expanded, setExpanded] = useState(false)
   if (services.length === 0) return null
+  const folded = foldedServices(services, selected)
+  const collapsed = !expanded && folded.length > 0
   return (
-    <fieldset className="field field--full picker picker--project">
+    <fieldset
+      className="field field--full picker picker--project"
+      data-collapsed={collapsed ? '' : undefined}
+    >
       <legend>{text.projectType}</legend>
-      <div className="picker__grid">
+      <div className="picker__grid" id={`${id}-grid`}>
         {services.map((service) => (
-          <label className="pick" key={service.id}>
+          <label
+            className={folded.includes(service.id) ? 'pick pick--extra' : 'pick'}
+            key={service.id}
+          >
             <input
               className="pick__input"
               type="radio"
@@ -72,6 +90,18 @@ export function ProjectChoice({ text, services, selected, unsure, onSelect }: Pr
           </span>
         </label>
       </div>
+      {folded.length > 0 && (
+        <button
+          className="picker__more"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={`${id}-grid`}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? text.showFewer : fill(text.showMore, { count: folded.length })}
+          <Icon name="next" />
+        </button>
+      )}
     </fieldset>
   )
 }
