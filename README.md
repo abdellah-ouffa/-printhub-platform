@@ -85,4 +85,6 @@ docker compose --profile notifications up -d notifications
 
 The worker claims jobs with expiring leases, so several instances can run safely. It stops gracefully on `SIGTERM`. SMTP acceptance is not proof of inbox delivery, and an interrupted send whose outcome is unknown is marked for staff review instead of being resent automatically.
 
+Network failures and temporary refusals are retried with backoff up to a fixed number of attempts. A recognised provider hourly-limit reply pauses all sending for an hour without spending those attempts and is retried automatically, up to a bounded number of waits. Alerts held while delivery was switched off, cancelled deliveries and accepted deliveries are never resumed automatically; staff send held or failed alerts again from the enquiry.
+
 Staff MFA, malware scanning, operational monitoring and backup automation still require production work. Google sign-in remains suspended pending safe account linking. The live apparel customizer is not implemented. This repository does not claim production certification or measured traffic capacity.

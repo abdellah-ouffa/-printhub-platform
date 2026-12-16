@@ -34,6 +34,34 @@ async function earliestRoom(
   return new Date(freedAt.getTime() + windowSeconds * 1000)
 }
 
+async function providerHold(tx: Db, now: Date): Promise<Date | null> {
+  const { rows } = await tx.execute(
+    sql`SELECT max(held_until) AS until FROM mail_provider_holds
+      WHERE held_from <= ${at(now)} AND held_until > ${at(now)}`,
+  )
+  const until = (rows[0] as { until: string | Date | null } | undefined)?.until
+  if (!until) return null
+  return until instanceof Date ? until : new Date(until)
+}
+
+export async function holdProvider(
+  db: TransactionalDb,
+  options: { now: Date; until: Date; reason: string },
+): Promise<void> {
+  const { now, until, reason } = options
+  await db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(${BUDGET_LOCK})`)
+    await tx.execute(
+      sql`INSERT INTO mail_provider_holds (held_from, held_until, reason)
+        VALUES (${at(now)}, ${at(until)}, ${reason})`,
+    )
+    await tx.execute(
+      sql`DELETE FROM mail_provider_holds WHERE id IN (
+        SELECT id FROM mail_provider_holds WHERE held_until <= ${at(now)} LIMIT ${PRUNE_BATCH})`,
+    )
+  })
+}
+
 export async function reserveBudget(
   db: TransactionalDb,
   options: { now: Date; limits: MailLimit[]; count: number; purpose: string },
@@ -42,7 +70,7 @@ export async function reserveBudget(
   return db.transaction(async (tx) => {
     await tx.execute(sql`SET LOCAL statement_timeout = 5000`)
     await tx.execute(sql`SELECT pg_advisory_xact_lock(${BUDGET_LOCK})`)
-    let until: Date | null = null
+    let until: Date | null = await providerHold(tx, now)
     for (const limit of limits) {
       const room = await earliestRoom(tx, now, limit, count)
       if (room && (!until || room > until)) until = room

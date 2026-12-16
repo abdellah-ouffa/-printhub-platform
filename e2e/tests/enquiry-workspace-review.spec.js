@@ -8,6 +8,7 @@ import {
   read,
   seedWorkspace,
   workspaceUrl,
+  staffStatus,
 } from '../support/enquiryWorkspace.js'
 import { resetProtection } from '../support/forms.js'
 import { staffApi, uniqueName } from '../support/staff.js'
@@ -81,13 +82,13 @@ test('edits made while a save is pending stay as an unsaved draft and one click 
       button.click()
       form.requestSubmit()
     })
-    await expect(workspace.getByRole('status')).toHaveText('Enregistrement…')
+    await expect(staffStatus(workspace)).toHaveText('Enregistrement…')
     await workspace.locator('form').evaluate((form) => form.requestSubmit())
     await expect(notes).toBeEditable()
     await notes.fill(newer)
     await assigned.selectOption(String(adminUser.id))
     await saves.release()
-    await expect(workspace.getByRole('status')).toHaveText(
+    await expect(staffStatus(workspace)).toHaveText(
       'Modifications enregistrées. Vos changements plus récents ne sont pas encore enregistrés.',
     )
     expect(saves.count()).toBe(1)
@@ -100,7 +101,7 @@ test('edits made while a save is pending stay as an unsaved draft and one click 
 
     await page.unroute(`**${apiUrl(record)}?depth=0`)
     await workspace.getByRole('button', { name: 'Enregistrer' }).click()
-    await expect(workspace.getByRole('status')).toHaveText('Modifications enregistrées.')
+    await expect(staffStatus(workspace)).toHaveText('Modifications enregistrées.')
     expect(await read(admin, record)).toMatchObject({
       internalNotes: newer,
       assignedTo: adminUser.id,
@@ -139,7 +140,7 @@ test('internal navigation asks before leaving unsaved notes and keeps them on st
 
     await notes.fill('Note propre')
     await workspace.getByRole('button', { name: 'Enregistrer' }).click()
-    await expect(workspace.getByRole('status')).toHaveText('Modifications enregistrées.')
+    await expect(staffStatus(workspace)).toHaveText('Modifications enregistrées.')
     await breadcrumb.click()
     await page.waitForURL(LIST_URL)
     await expect(dialog).toHaveCount(0)

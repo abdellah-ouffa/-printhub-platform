@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { vi } from 'vitest'
+import type { Reservation } from '@/domains/notifications/budget'
 import type { AlertContent } from '@/domains/notifications/alertTemplate'
 import { createMailGate } from '@/domains/notifications/mailGate'
 import { readMailSettings, type ActiveMailSettings } from '@/domains/notifications/mailSettings'
@@ -20,7 +21,13 @@ const later = (seconds: number) => new Date(Date.now() + seconds * 1000)
 
 export function context(
   db: WorkerContext['db'],
-  options: { route?: Route; send?: (mail: unknown) => Promise<unknown>; quota?: boolean } = {},
+  options: {
+    route?: Route
+    send?: (mail: unknown) => Promise<unknown>
+    quota?: boolean
+    clock?: () => Date
+    reserve?: (count: number) => Promise<Reservation>
+  } = {},
 ) {
   const sendMail = vi.fn(
     options.send ??
@@ -48,13 +55,14 @@ export function context(
   const ctx: WorkerContext = {
     db,
     owner: randomUUID(),
-    clock: () => new Date(),
+    clock: options.clock ?? (() => new Date()),
     random: () => 0.5,
     gate: createMailGate({
       settings,
       transport: { sendMail: sendMail as (mail: unknown) => Promise<unknown> },
-      reserve: async () =>
-        options.quota === false ? { ok: false, until: later(3600) } : { ok: true },
+      reserve:
+        options.reserve ??
+        (async () => (options.quota === false ? { ok: false, until: later(3600) } : { ok: true })),
     }),
     route: async () => options.route ?? ROUTE,
     content: async (id) => content(id),

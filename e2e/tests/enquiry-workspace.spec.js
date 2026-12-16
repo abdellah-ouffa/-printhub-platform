@@ -46,6 +46,7 @@ test('sales read a structured quote with escaped customer text', async ({ browse
       'Message original',
       'Fichiers du client',
       'Espace équipe',
+      'Alerte e-mail à l’équipe',
       'Client',
       'Historique',
     ])

@@ -26,13 +26,14 @@ export type ClaimedDelivery = {
   kind: AlertKind
   recipient: string
   attempts: number
+  quotaWaits: number
 }
 
 export type Completion =
   | { status: 'accepted'; messageId: string | null }
   | { status: 'retry'; error: string; nextAttemptAt: Date }
   | { status: 'failed' | 'blocked' | 'held' | 'cancelled'; error: string; attempted?: boolean }
-  | { status: 'queued'; error: string; nextAttemptAt: Date }
+  | { status: 'queued'; error: string; nextAttemptAt: Date; quotaWait?: boolean }
 
 const at = (value: Date) => sql`${value.toISOString()}::timestamptz`
 const REQUEUEABLE = sql`('failed', 'blocked', 'held', 'cancelled', 'retry')`
@@ -80,9 +81,9 @@ export async function claimDeliveries(
         SET status = 'processing', lease_owner = ${owner}::uuid,
           lease_expires_at = ${at(expires)}, updated_at = ${at(now)}
         FROM due WHERE d.id = due.id
-        RETURNING d.id, d.event_id, d.recipient, d.attempts
+        RETURNING d.id, d.event_id, d.recipient, d.attempts, d.quota_waits
       )
-      SELECT c.id, c.event_id, c.recipient, c.attempts, e.event_key, e.quote_request_id, e.kind
+      SELECT c.id, c.event_id, c.recipient, c.attempts, c.quota_waits, e.event_key, e.quote_request_id, e.kind
       FROM claimed c JOIN notification_events e ON e.id = c.event_id
       ORDER BY c.id`,
   )
@@ -94,6 +95,7 @@ export async function claimDeliveries(
     kind: row.kind === 'contact' ? 'contact' : 'quote',
     recipient: String(row.recipient),
     attempts: Number(row.attempts),
+    quotaWaits: Number(row.quota_waits),
   }))
 }
 
@@ -139,7 +141,8 @@ function completionSet(completion: Completion, now: Date): Statement {
         next_attempt_at = ${at(completion.nextAttemptAt)}, attempts = attempts + 1`
     case 'queued':
       return sql`status = 'queued', last_error = ${completion.error},
-        next_attempt_at = ${at(completion.nextAttemptAt)}`
+        next_attempt_at = ${at(completion.nextAttemptAt)},
+        quota_waits = quota_waits + ${completion.quotaWait ? 1 : 0}`
     default:
       return sql`status = ${completion.status}, last_error = ${completion.error},
         attempts = attempts + ${completion.attempted ? 1 : 0}`
@@ -188,7 +191,7 @@ export async function requeueForEnquiry(
     sql`INSERT INTO notification_deliveries AS d (event_id, recipient, status, next_attempt_at)
       SELECT ${eventId}, recipient, 'queued', ${at(now)}
       FROM json_array_elements_text(${JSON.stringify(recipients)}::json) AS recipient
-      ON CONFLICT (event_id, recipient) DO UPDATE SET status = 'queued', attempts = 0,
+      ON CONFLICT (event_id, recipient) DO UPDATE SET status = 'queued', attempts = 0, quota_waits = 0,
         last_error = NULL, next_attempt_at = ${at(now)}, updated_at = ${at(now)}
       WHERE d.status IN ${REQUEUEABLE}
       RETURNING d.id`,

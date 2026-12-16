@@ -54,6 +54,9 @@ export async function openWorkspace(browser, record, options = {}) {
   return { context, page, workspace: page.locator('article.printhub-enquiry') }
 }
 
+export const staffStatus = (workspace) =>
+  workspace.getByRole('region', { name: 'Espace équipe' }).getByRole('status')
+
 export async function expectNoHorizontalOverflow(page) {
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

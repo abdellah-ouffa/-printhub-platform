@@ -172,7 +172,7 @@ test('account emails such as password recovery are never sent', async () => {
   expect(await messagesTo(catcher, email)).toEqual([])
 })
 
-test('staff see a sanitised delivery status on the enquiry', async ({ page }) => {
+test('staff see a sanitised delivery status on the enquiry', async ({ browser }) => {
   const visitor = await visitorApi()
   const reference = await sendQuote(visitor, quoteFields({ name: 'Statut alerte' }))
   const quote = await findQuote(sales, reference)
@@ -180,12 +180,18 @@ test('staff see a sanitised delivery status on the enquiry', async ({ page }) =>
   await expect
     .poll(() => deliveryStates(quote.id), { timeout: 30_000 })
     .toEqual([`${FIRST}:accepted:`, `${SECOND}:accepted:`])
-  await logInToAdmin(page, 'sales')
-  await page.goto(`/admin/collections/quote-requests/${quote.id}`)
-  const panel = page.locator('section[aria-labelledby="enquiry-alerts"]')
-  await expect(panel.getByRole('heading', { name: 'Alerte e-mail à l’équipe' })).toBeVisible()
-  await expect(panel.locator('[data-state="accepted"]')).toHaveCount(2)
-  await expect(panel).toContainText('Acceptée ne garantit pas l’arrivée en boîte de réception.')
-  await expect(panel).not.toContainText('@')
-  await expect(panel.getByRole('button')).toHaveCount(0)
+  const context = await browser.newContext({ locale: 'fr' })
+  const page = await context.newPage()
+  try {
+    await logInToAdmin(page, 'sales')
+    await page.goto(`/admin/collections/quote-requests/${quote.id}`)
+    const panel = page.getByRole('region', { name: 'Alerte e-mail à l’équipe' })
+    await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Alerte e-mail à l’équipe')
+    await expect(panel.locator('[data-state="accepted"]')).toHaveCount(2)
+    await expect(panel).toContainText('Acceptée ne garantit pas l’arrivée en boîte de réception.')
+    await expect(panel).not.toContainText('@')
+    await expect(panel.getByRole('button')).toHaveCount(0)
+  } finally {
+    await context.close()
+  }
 })

@@ -27,6 +27,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"recipient" varchar(254) NOT NULL,
   	"status" varchar(20) NOT NULL CHECK ("status" IN ('queued', 'processing', 'sending', 'accepted', 'retry', 'failed', 'blocked', 'held', 'cancelled')),
   	"attempts" integer DEFAULT 0 NOT NULL CHECK ("attempts" >= 0),
+  	"quota_waits" integer DEFAULT 0 NOT NULL CHECK ("quota_waits" >= 0),
   	"next_attempt_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"lease_owner" uuid,
   	"lease_expires_at" timestamp(3) with time zone,
@@ -55,12 +56,21 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"purpose" varchar(40) NOT NULL
   );
   CREATE INDEX "mail_budget_reservations_reserved_at_idx" ON "mail_budget_reservations" USING btree ("reserved_at");
+  CREATE TABLE "mail_provider_holds" (
+  	"id" bigserial PRIMARY KEY NOT NULL,
+  	"held_from" timestamp(3) with time zone NOT NULL,
+  	"held_until" timestamp(3) with time zone NOT NULL CHECK ("held_until" > "held_from"),
+  	"reason" varchar(40) NOT NULL,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
+  );
+  CREATE INDEX "mail_provider_holds_held_until_idx" ON "mail_provider_holds" USING btree ("held_until");
   `)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
-   DROP TABLE "mail_budget_reservations";
+   DROP TABLE "mail_provider_holds";
+  DROP TABLE "mail_budget_reservations";
   DROP TABLE "notification_audit";
   DROP TABLE "notification_deliveries";
   DROP TABLE "notification_events";

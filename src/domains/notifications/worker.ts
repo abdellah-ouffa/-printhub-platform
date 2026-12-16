@@ -1,7 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises'
 import type { Locale } from '@/config/locales'
 import { renderAlert, type AlertContent } from './alertTemplate'
-import type { TransactionalDb } from './budget'
+import { holdProvider, type TransactionalDb } from './budget'
 import type { MailGate, SendOutcome } from './mailGate'
 import {
   claimDeliveries,
@@ -18,6 +18,8 @@ import type { Failure } from './smtpOutcome'
 import { LONGEST_SEND_SECONDS } from './smtpTransport'
 
 export const MAX_ATTEMPTS = 6
+export const MAX_QUOTA_WAITS = 48
+export const PROVIDER_PAUSE_SECONDS = 3600
 export const LEASE_SECONDS = LONGEST_SEND_SECONDS + 30
 const SUMMARY_EVERY_MS = 60_000
 
@@ -38,7 +40,20 @@ export function backoffSeconds(attempts: number, random: () => number): number {
   return Math.round(capped * (0.8 + 0.4 * random()))
 }
 
+function afterQuota(ctx: WorkerContext, delivery: ClaimedDelivery): Completion {
+  if (delivery.quotaWaits + 1 >= MAX_QUOTA_WAITS) {
+    return { status: 'failed', error: 'provider-quota', attempted: true }
+  }
+  return {
+    status: 'queued',
+    error: 'provider-quota',
+    nextAttemptAt: new Date(ctx.clock().getTime() + PROVIDER_PAUSE_SECONDS * 1000),
+    quotaWait: true,
+  }
+}
+
 function afterFailure(ctx: WorkerContext, delivery: ClaimedDelivery, failure: Failure): Completion {
+  if (failure.code === 'provider-quota') return afterQuota(ctx, delivery)
   const attempts = delivery.attempts + 1
   if (failure.transient && attempts < MAX_ATTEMPTS) {
     const delay = backoffSeconds(attempts, ctx.random) * 1000
@@ -80,6 +95,13 @@ function completionFor(
 }
 
 async function settle(ctx: WorkerContext, delivery: ClaimedDelivery, completion: Completion) {
+  if (completion.status === 'queued' && completion.quotaWait) {
+    await holdProvider(ctx.db, {
+      now: ctx.clock(),
+      until: completion.nextAttemptAt,
+      reason: 'provider-quota',
+    })
+  }
   const recorded = await completeDelivery(ctx.db, delivery.id, ctx.owner, completion, ctx.clock())
   ctx.log({
     delivery: delivery.id,

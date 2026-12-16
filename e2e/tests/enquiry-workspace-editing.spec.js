@@ -7,6 +7,7 @@ import {
   read,
   revisionErrors,
   seedWorkspace,
+  staffStatus,
 } from '../support/enquiryWorkspace.js'
 import { resetProtection } from '../support/forms.js'
 import { race } from '../support/rowLocks.js'
@@ -49,7 +50,7 @@ test('staff save notes, assignment and status by keyboard with a recorded histor
     await expect(save).toBeFocused()
     expect(await save.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none')
     await page.keyboard.press('Enter')
-    await expect(workspace.getByRole('status')).toHaveText('Modifications enregistrées.')
+    await expect(staffStatus(workspace)).toHaveText('Modifications enregistrées.')
     await expect(workspace.locator('.printhub-enquiry__status')).toHaveText('En cours')
     await expect(workspace.locator('.printhub-enquiry__history')).toContainText(
       `Statut : En cours par ${salesUser.name}`,
@@ -162,10 +163,10 @@ test.describe('simultaneous staff edits across both application instances', () =
       await conflict
         .getByRole('button', { name: 'Garder mon brouillon sur la version actuelle' })
         .click()
-      await expect(workspace.getByRole('status')).toContainText('Version actuelle chargée')
+      await expect(staffStatus(workspace)).toContainText('Version actuelle chargée')
       await expect(notes).toHaveValue(draft)
       await workspace.getByRole('button', { name: 'Enregistrer' }).click()
-      await expect(workspace.getByRole('status')).toHaveText('Modifications enregistrées.')
+      await expect(staffStatus(workspace)).toHaveText('Modifications enregistrées.')
       expect(await read(adminSecond, record)).toMatchObject({
         internalNotes: draft,
         revision: acceptedRevision + 1,

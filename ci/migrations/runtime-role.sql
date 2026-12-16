@@ -11,5 +11,8 @@ SELECT id, 'ci@ci.printhub.test', 'queued' FROM notification_events WHERE event_
 UPDATE notification_deliveries SET status = 'cancelled' WHERE recipient = 'ci@ci.printhub.test';
 INSERT INTO mail_budget_reservations (reserved_at, purpose) VALUES (now(), 'ci:runtime-role');
 DELETE FROM mail_budget_reservations WHERE purpose = 'ci:runtime-role';
+INSERT INTO mail_provider_holds (held_from, held_until, reason)
+VALUES (now(), now() + interval '1 minute', 'ci:runtime-role');
+DELETE FROM mail_provider_holds WHERE reason = 'ci:runtime-role';
 DELETE FROM notification_events WHERE event_key = 'ci:runtime-role';
 SELECT pg_advisory_xact_lock(7201516);

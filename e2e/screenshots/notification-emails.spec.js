@@ -2,11 +2,17 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { quoteFields, sendQuote } from '../support/accounts.js'
+import { findQuote, quoteFields, sendQuote } from '../support/accounts.js'
 import { resetProtection } from '../support/forms.js'
-import { configureAlerts, fullMessage, mailpit, messagesAbout } from '../support/mailpit.js'
+import {
+  configureAlerts,
+  deliveryStates,
+  fullMessage,
+  mailpit,
+  messagesAbout,
+} from '../support/mailpit.js'
 import { AXE_TAGS } from '../support/quoteForm.js'
-import { ALLOWED_ALERT_RECIPIENTS, staffApi, visitorApi } from '../support/staff.js'
+import { ALLOWED_ALERT_RECIPIENTS, logInToAdmin, staffApi, visitorApi } from '../support/staff.js'
 
 const OUTPUT = path.resolve(
   process.env.QUOTE_SCREENSHOT_DIR ?? path.join(import.meta.dirname, '../../docs/screenshots'),
@@ -19,6 +25,27 @@ const VIEWPORTS = {
 }
 const LONG_NAME =
   'Association culturelle et sportive des jeunes artisans de la médina — Bureau régional'
+
+async function capturePanel(browser, quoteId) {
+  const views = {}
+  for (const [label, viewport] of Object.entries(VIEWPORTS)) {
+    const context = await browser.newContext({ viewport, locale: 'fr', reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await logInToAdmin(page, 'sales')
+    await page.goto(`/admin/collections/quote-requests/${quoteId}`)
+    const panel = page.getByRole('region', { name: 'Alerte e-mail à l’équipe' })
+    await expect(panel.locator('[data-state="accepted"]')).toHaveCount(1)
+    await expect(panel).not.toContainText('@')
+    await panel.screenshot({ path: path.join(OUTPUT, `admin-delivery-panel-${label}.png`) })
+    const audit = await new AxeBuilder({ page })
+      .include('[aria-labelledby="enquiry-alerts"]')
+      .withTags(AXE_TAGS)
+      .analyze()
+    views[label] = audit.violations.map((violation) => violation.id)
+    await context.close()
+  }
+  return views
+}
 
 async function capture(browser, html, name, { dark = false, blockImages = false } = {}) {
   const results = {}
@@ -82,6 +109,13 @@ test('notification email previews', async ({ browser }) => {
         writeFileSync(path.join(OUTPUT, `${locale}-html-check.json`), await check.text())
       }
       report[locale] = await capture(browser, message.HTML, `${locale}-quote`)
+      if (locale === 'fr') {
+        const quote = await findQuote(admin, reference)
+        await expect
+          .poll(() => deliveryStates(quote.id), { timeout: 30_000 })
+          .toEqual([`${RECIPIENT}:accepted:`])
+        report.panel = await capturePanel(browser, quote.id)
+      }
       await capture(browser, message.HTML, `${locale}-quote-dark`, { dark: true })
       await capture(browser, message.HTML, `${locale}-quote-images-blocked`, { blockImages: true })
     }
