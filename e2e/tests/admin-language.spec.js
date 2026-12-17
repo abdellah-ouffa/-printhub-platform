@@ -59,7 +59,7 @@ test('first sign-in follows the browser language and falls back to French', asyn
     try {
       await logInToAdmin(page, 'sales')
       await expect(languageSelect(page, label)).toBeVisible()
-      await expect(page.locator('nav')).toContainText(group)
+      await expect(page.locator('.nav__wrap')).toContainText(group)
       expect(await languageCookie(context)).toBeUndefined()
     } finally {
       await context.close()
@@ -106,7 +106,7 @@ test('the chosen interface language persists and stays independent of the conten
     await page.waitForURL(/\/admin\/login/)
     await logInToAdmin(page, 'sales')
     await expect(languageSelect(page, 'Langue de l’interface')).toHaveValue('fr')
-    await expect(page.locator('nav')).toContainText('Demandes')
+    await expect(page.locator('.nav__wrap')).toContainText('Demandes')
   } finally {
     await context.close()
   }
@@ -122,8 +122,8 @@ test('Arabic interface reads right to left with coherent labels and unchanged cu
     await languageSelect(page, 'Langue de l’interface').selectOption('ar')
     await expect(languageSelect(page, 'لغة الواجهة')).toHaveValue('ar')
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-    await expect(page.locator('nav')).toContainText('الطلبات')
-    await expect(page.locator('nav')).toContainText('ملفات العملاء')
+    await expect(page.locator('.nav__wrap')).toContainText('الطلبات')
+    await expect(page.locator('.nav__wrap')).toContainText('ملفات العملاء')
 
     await page.goto(`/admin/collections/quote-requests/${record.id}?locale=fr`)
     const workspace = page.locator('article.printhub-enquiry')
@@ -168,8 +168,8 @@ test('customers and editors never reach alert settings or request records', asyn
   try {
     await logInToAdmin(page, 'editor')
     await expect(languageSelect(page, 'Interface language')).toBeVisible()
-    await expect(page.locator('nav')).not.toContainText('Email alerts')
-    await expect(page.locator('nav')).not.toContainText('Enquiries')
+    await expect(page.locator('.nav__wrap')).not.toContainText('Email alerts')
+    await expect(page.locator('.nav__wrap')).not.toContainText('Enquiries')
     await page.goto('/admin/globals/notification-settings')
     await expect(page.locator('input[name="quoteRecipients"], textarea')).toHaveCount(0)
   } finally {

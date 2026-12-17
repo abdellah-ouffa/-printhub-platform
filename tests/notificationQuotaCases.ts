@@ -63,6 +63,19 @@ describe.skipIf(!DATABASE_URL)('recovery from a provider quota', () => {
   const refuse = async (mail: { to: string[] }) => {
     throw quotaAtRecipient(mail.to)
   }
+  const refuseTogether = (expected: number) => {
+    let arrived = 0
+    let release = () => {}
+    const together = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    return async (mail: { to: string[] }) => {
+      arrived += 1
+      if (arrived >= expected) release()
+      await Promise.race([together, new Promise((resolve) => setTimeout(resolve, 2000))])
+      throw quotaAtRecipient(mail.to)
+    }
+  }
 
   afterEach(() => cleanUp(store.pool))
   afterAll(async () => {
@@ -77,7 +90,7 @@ describe.skipIf(!DATABASE_URL)('recovery from a provider quota', () => {
     const quoteId = await createEnquiry(store.pool)
     await recordEnquiryEvent(store.db, { quoteId, kind: 'quote', route: ROUTE })
 
-    const before = worker(clock.now, refuse)
+    const before = worker(clock.now, refuseTogether(2))
     await drain(before.ctx)
     expect(before.sendMail).toHaveBeenCalledTimes(2)
     const waiting = await deliveries(store.pool, quoteId)
