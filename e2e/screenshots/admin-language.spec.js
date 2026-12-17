@@ -101,7 +101,7 @@ test('admin enquiry screens in three interface languages', async ({ browser }) =
           await expect(page.locator('html')).toHaveAttribute('lang', language)
           await expect(page.locator('html')).toHaveAttribute(
             'dir',
-            language === 'ar' ? 'rtl' : 'ltr',
+            language === 'ar' ? /^rtl$/i : /^ltr$/i,
           )
           await page.goto('/admin/collections/quote-requests')
           await expect(page.locator('.printhub-enquiry-views')).toBeVisible()

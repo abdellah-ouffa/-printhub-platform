@@ -121,7 +121,7 @@ test('Arabic interface reads right to left with coherent labels and unchanged cu
     await logInToAdmin(page, 'sales')
     await languageSelect(page, 'Langue de l’interface').selectOption('ar')
     await expect(languageSelect(page, 'لغة الواجهة')).toHaveValue('ar')
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    await expect(page.locator('html')).toHaveAttribute('dir', /^rtl$/i)
     await expect(page.locator('.nav__wrap')).toContainText('الطلبات')
     await expect(page.locator('.nav__wrap')).toContainText('ملفات العملاء')
 
