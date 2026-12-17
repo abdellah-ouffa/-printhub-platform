@@ -43,6 +43,7 @@ export default buildConfig({
   email: payloadEmail(),
   admin: {
     user: Users.slug,
+    dateFormat: 'PPp',
     importMap: { baseDir: sourceDirectory },
     components: {
       graphics: {

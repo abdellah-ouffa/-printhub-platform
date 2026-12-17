@@ -88,6 +88,7 @@ test('the chosen interface language persists and stays independent of the conten
     await expect(page.locator('.printhub-enquiry-views')).toContainText('Toutes les demandes')
     await expect(page.locator('thead')).toContainText('Référence')
     await expect(page.locator('thead')).toContainText('Téléphone ou e-mail')
+    await expect(page.locator('tbody .cell-createdAt').first()).not.toContainText(/AM|PM/)
 
     await page.reload()
     await expect(languageSelect(page, 'Langue de l’interface')).toHaveValue('fr')
