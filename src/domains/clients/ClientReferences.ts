@@ -1,12 +1,13 @@
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { requireClientApproval } from './clientApproval'
 import { validateWebsite } from './websiteValidation'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const ClientReferences = editorialCollection({
   slug: 'client-references',
-  labels: { singular: 'Client', plural: 'Nos clients' },
+  labels: COLLECTION_LABELS.clients,
   titleField: 'companyName',
-  group: 'Marketing',
+  group: ADMIN_GROUPS.marketing,
   orderable: true,
   beforeChange: [requireClientApproval],
   fields: [

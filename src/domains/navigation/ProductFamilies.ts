@@ -1,6 +1,7 @@
 import type { Field } from 'payload'
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { MENU_ICONS } from './menuIcons'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 const itemFields: Field[] = [
   {
@@ -46,9 +47,9 @@ const itemFields: Field[] = [
 
 export const ProductFamilies = editorialCollection({
   slug: 'product-families',
-  labels: { singular: 'Catégorie du menu', plural: 'Menu produits' },
+  labels: COLLECTION_LABELS.productFamilies,
   titleField: 'title',
-  group: 'Catalogue',
+  group: ADMIN_GROUPS.catalog,
   orderable: true,
   fields: [
     {

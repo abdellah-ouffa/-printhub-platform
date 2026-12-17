@@ -6,6 +6,7 @@ import { fr } from '@payloadcms/translations/languages/fr'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { env } from '@/config/env'
+import { ADMIN_TRANSLATIONS } from '@/config/adminLabels'
 import { DEFAULT_LOCALE } from '@/config/locales'
 import { Announcements } from '@/domains/campaigns/Announcements'
 import { Campaigns } from '@/domains/campaigns/Campaigns'
@@ -50,6 +51,7 @@ export default buildConfig({
       },
       afterLogin: ['/components/admin/AdminBrand#AdminSignature'],
       afterNavLinks: ['/components/admin/AdminBrand#AdminSignature'],
+      actions: ['/components/admin/InterfaceLanguage#InterfaceLanguage'],
     },
     meta: {
       titleSuffix: ' · PrintHub',
@@ -62,7 +64,11 @@ export default buildConfig({
       openGraph: { siteName: 'PrintHub', title: 'PrintHub' },
     },
   },
-  i18n: { supportedLanguages: { fr, ar, en }, fallbackLanguage: 'fr' },
+  i18n: {
+    supportedLanguages: { fr, ar, en },
+    fallbackLanguage: 'fr',
+    translations: ADMIN_TRANSLATIONS,
+  },
   localization: {
     defaultLocale: DEFAULT_LOCALE,
     fallback: false,

@@ -2,12 +2,13 @@ import type { CollectionConfig } from 'payload'
 import { LOCALES } from '@/config/locales'
 import { adminsOnly, anyStaff, contentTeam, nobody } from '@/domains/identity/access'
 import { refreshWebsite } from '@/domains/publishing/contentRevision'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
-  labels: { singular: 'Avis client', plural: 'Avis clients' },
+  labels: COLLECTION_LABELS.reviews,
   admin: {
-    group: 'Demandes',
+    group: ADMIN_GROUPS.requests,
     useAsTitle: 'name',
     defaultColumns: ['name', 'rating', 'moderation', 'createdAt'],
   },

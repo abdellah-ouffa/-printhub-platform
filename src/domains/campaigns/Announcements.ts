@@ -1,11 +1,12 @@
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { requireOrderedSchedule, scheduleFields } from '@/domains/publishing/scheduleFields'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const Announcements = editorialCollection({
   slug: 'announcements',
-  labels: { singular: 'Annonce', plural: 'Annonces' },
+  labels: COLLECTION_LABELS.announcements,
   titleField: 'message',
-  group: 'Marketing',
+  group: ADMIN_GROUPS.marketing,
   orderable: true,
   beforeChange: [requireOrderedSchedule],
   fields: [

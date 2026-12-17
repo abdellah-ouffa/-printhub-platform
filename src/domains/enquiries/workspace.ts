@@ -217,7 +217,7 @@ export async function loadWorkspace(
   payload: Payload,
   user: TypedUser | null | undefined,
   id: number,
-  language: Locale,
+  contentLocale: Locale,
 ): Promise<WorkspaceView | null> {
   if (!user || !hasRole({ user }, 'admin', 'sales')) return null
   let doc: QuoteRequest
@@ -228,7 +228,7 @@ export async function loadWorkspace(
       overrideAccess: false,
       user,
       depth: 1,
-      locale: language,
+      locale: contentLocale,
     })
   } catch {
     return null

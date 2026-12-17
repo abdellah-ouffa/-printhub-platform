@@ -140,6 +140,16 @@ test('only staff who can read the enquiry may retry, from the admin origin', asy
     .poll(() => deliveryStates(quote.id), { timeout: 60_000 })
     .toEqual([`${FIRST}:accepted:`, `${BLOCKED}:blocked:not-allowlisted`])
   expect(await messagesAbout(catcher, reference)).toHaveLength(1)
+
+  await configureAlerts(admin, { enabled: false })
+  try {
+    const paused = await sales.post(path)
+    expect(paused.status()).toBe(409)
+    expect((await paused.json()).error).toBe('notifications-disabled')
+    expect(auditCount(quote.id)).toBe(1)
+  } finally {
+    await configureAlerts(admin, { enabled: true })
+  }
 })
 
 test('routing settings and delivery records stay private', async () => {
@@ -188,7 +198,13 @@ test('staff see a sanitised delivery status on the enquiry', async ({ browser })
     const panel = page.getByRole('region', { name: 'Alerte e-mail à l’équipe' })
     await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Alerte e-mail à l’équipe')
     await expect(panel.locator('[data-state="accepted"]')).toHaveCount(2)
-    await expect(panel).toContainText('Acceptée ne garantit pas l’arrivée en boîte de réception.')
+    await expect(panel.locator('[data-system="routing"]')).toHaveText('Activé · 2 destinataire(s)')
+    await expect(panel.locator('[data-system="worker"]')).toContainText(
+      'Actif (boîte de test) · signal reçu',
+    )
+    await expect(panel).toContainText(
+      'Acceptée par le serveur SMTP ne garantit pas l’arrivée en boîte de réception.',
+    )
     await expect(panel).not.toContainText('@')
     await expect(panel.getByRole('button')).toHaveCount(0)
   } finally {

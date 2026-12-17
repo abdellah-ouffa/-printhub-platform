@@ -34,7 +34,7 @@ async function earliestRoom(
   return new Date(freedAt.getTime() + windowSeconds * 1000)
 }
 
-async function providerHold(tx: Db, now: Date): Promise<Date | null> {
+export async function providerHold(tx: Db, now: Date): Promise<Date | null> {
   const { rows } = await tx.execute(
     sql`SELECT max(held_until) AS until FROM mail_provider_holds
       WHERE held_from <= ${at(now)} AND held_until > ${at(now)}`,

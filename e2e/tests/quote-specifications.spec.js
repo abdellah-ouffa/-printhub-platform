@@ -54,8 +54,11 @@ test('a quote stores the exact preferred day and quantity, and staff read them c
     const entry = workspace.locator('.printhub-enquiry__entry', {
       has: page.locator(`time[datetime="${preferredDate}"]`),
     })
-    await expect(entry.locator('dt')).toHaveText('Date souhaitée par le client')
-    await expect(entry).toContainText('Souhait du client, à confirmer.')
+    await expect(entry.locator('dt')).toHaveText('Date souhaitée — à confirmer')
+    const dimensions = workspace.locator('.printhub-enquiry__entry', {
+      has: page.locator('dt', { hasText: /^Format ou dimensions$/ }),
+    })
+    await expect(dimensions.locator('dd')).toHaveText('Format A5, kraft')
     const quantity = workspace.locator('.printhub-enquiry__entry', {
       has: page.locator('dt', { hasText: /^Quantité$/ }),
     })

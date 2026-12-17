@@ -1,8 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { NotificationStatus } from '@/domains/notifications/notificationStatus'
 import type { DeliveryView } from '@/domains/notifications/outbox'
+import {
+  canRetry,
+  displayStateOf,
+  eventNote,
+  needsInboxCheck,
+  problemOf,
+  systemLines,
+  waitsForWorker,
+} from './alertDisplay'
 import { fill, type AdminLanguage } from './copy'
 import { formatDateTime } from './format'
 import type { NotificationCopy } from './notificationCopy'
@@ -18,17 +27,6 @@ type Props = {
 type Phase =
   { name: 'idle' } | { name: 'busy' } | { name: 'done'; message: string; failed: boolean }
 
-function notesOf(status: NotificationStatus, copy: NotificationCopy): string[] {
-  const notes: string[] = []
-  if (status.delivery === 'disabled') notes.push(copy.deliveryDisabled)
-  if (status.delivery === 'incomplete') notes.push(copy.deliveryIncomplete)
-  if (!status.alertsEnabled) notes.push(copy.alertsOff)
-  if (!status.event) notes.push(copy.noEvent)
-  else if (status.event.routing === 'disabled') notes.push(copy.routingDisabled)
-  else if (status.event.routing === 'unrouted') notes.push(copy.routingUnrouted)
-  return notes
-}
-
 function DeliveryLine({
   delivery,
   number,
@@ -40,9 +38,8 @@ function DeliveryLine({
   copy: NotificationCopy
   language: AdminLanguage
 }) {
-  const problem = delivery.problem
-    ? (copy.problems[delivery.problem] ?? copy.problems.unknown)
-    : null
+  const display = displayStateOf(delivery)
+  const problem = problemOf(delivery, copy)
   const details = [
     delivery.acceptedAt
       ? fill(copy.acceptedAt, { date: formatDateTime(delivery.acceptedAt, language) })
@@ -53,14 +50,16 @@ function DeliveryLine({
     delivery.attempts > 0 ? fill(copy.attempts, { count: String(delivery.attempts) }) : null,
   ].filter(Boolean)
   return (
-    <li className={`printhub-alert printhub-alert--${delivery.state}`} data-state={delivery.state}>
+    <li
+      className={`printhub-alert printhub-alert--${display}`}
+      data-state={delivery.state}
+      data-display={display}
+    >
       <span className="printhub-alert__who">
         {fill(copy.recipient, { number: String(number) })}
       </span>
-      <strong className="printhub-alert__state">
-        {copy.states[delivery.state]}
-        {problem ? ` · ${problem}` : null}
-      </strong>
+      <strong className="printhub-alert__state">{copy.states[display]}</strong>
+      {problem ? <span className="printhub-alert__problem">{problem}</span> : null}
       {details.length ? (
         <span className="printhub-enquiry__muted">{details.join(' · ')}</span>
       ) : null}
@@ -68,11 +67,54 @@ function DeliveryLine({
   )
 }
 
+function RetryActions({
+  copy,
+  busy,
+  inboxCheck,
+  resend,
+  onRetry,
+}: {
+  copy: NotificationCopy
+  busy: boolean
+  inboxCheck: boolean
+  resend: boolean
+  onRetry: () => void
+}) {
+  const [checked, setChecked] = useState(false)
+  const checkId = useId()
+  return (
+    <div className="printhub-alerts__actions">
+      {inboxCheck ? (
+        <label className="printhub-alerts__check" htmlFor={checkId}>
+          <input
+            id={checkId}
+            type="checkbox"
+            checked={checked}
+            onChange={(event) => setChecked(event.target.checked)}
+          />
+          <span>{copy.unconfirmedCheck}</span>
+        </label>
+      ) : null}
+      <button
+        type="button"
+        className="printhub-enquiry__button printhub-enquiry__button--quiet"
+        onClick={() => {
+          setChecked(false)
+          onRetry()
+        }}
+        disabled={busy || (inboxCheck && !checked)}
+      >
+        {busy ? copy.retrying : resend ? copy.retry : copy.send}
+      </button>
+    </div>
+  )
+}
+
 export function NotificationPanel({ id, apiRoute, language, initial, copy }: Props) {
   const [status, setStatus] = useState(initial)
   const [phase, setPhase] = useState<Phase>({ name: 'idle' })
   const deliveries = status.event?.deliveries ?? []
-  const notes = notesOf(status, copy)
+  const note = eventNote(status, copy)
 
   async function retry() {
     setPhase({ name: 'busy' })
@@ -100,11 +142,18 @@ export function NotificationPanel({ id, apiRoute, language, initial, copy }: Pro
   return (
     <section className="printhub-enquiry__card printhub-alerts" aria-labelledby="enquiry-alerts">
       <h2 id="enquiry-alerts">{copy.title}</h2>
-      {notes.map((note) => (
-        <p key={note} className="printhub-enquiry__hint">
-          {note}
-        </p>
-      ))}
+      <dl className="printhub-alerts__system">
+        {systemLines(status, copy, language).map((line) => (
+          <div
+            key={line.key}
+            className={`printhub-alerts__line printhub-alerts__line--${line.tone}`}
+          >
+            <dt>{line.label}</dt>
+            <dd data-system={line.key}>{line.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {note ? <p className="printhub-enquiry__hint">{note}</p> : null}
       {deliveries.length ? (
         <ol className="printhub-alerts__list">
           {deliveries.map((delivery, index) => (
@@ -121,15 +170,17 @@ export function NotificationPanel({ id, apiRoute, language, initial, copy }: Pro
       {deliveries.some((delivery) => delivery.state === 'accepted') ? (
         <p className="printhub-enquiry__hint">{copy.acceptedNote}</p>
       ) : null}
-      {status.retryable && status.alertsEnabled ? (
-        <button
-          type="button"
-          className="printhub-enquiry__button printhub-enquiry__button--quiet"
-          onClick={retry}
-          disabled={phase.name === 'busy'}
-        >
-          {phase.name === 'busy' ? copy.retrying : deliveries.length ? copy.retry : copy.send}
-        </button>
+      {waitsForWorker(status) ? (
+        <p className="printhub-enquiry__hint">{copy.waitingForWorker}</p>
+      ) : null}
+      {canRetry(status) ? (
+        <RetryActions
+          copy={copy}
+          busy={phase.name === 'busy'}
+          inboxCheck={needsInboxCheck(status)}
+          resend={deliveries.length > 0}
+          onRetry={retry}
+        />
       ) : null}
       <p
         role="status"

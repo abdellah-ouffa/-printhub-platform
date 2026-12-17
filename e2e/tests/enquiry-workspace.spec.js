@@ -112,7 +112,7 @@ test('an Arabic contact message hides quote details and reads right to left', as
     await expect(page.locator('html')).toHaveAttribute('dir', /^rtl$/i)
     await expect(workspace.locator('.printhub-enquiry__kind')).toHaveText('رسالة تواصل')
     await expect(workspace.locator('.printhub-enquiry__details')).toHaveCount(0)
-    await expect(workspace.getByText('المقاسات أو الكمية')).toHaveCount(0)
+    await expect(workspace.getByText('المقاس أو الأبعاد')).toHaveCount(0)
     await expect(workspace.getByText('الموعد المطلوب')).toHaveCount(0)
     await expect(workspace.getByText('لا توجد تفاصيل إضافية.')).toBeVisible()
     const phone = workspace.locator('a.printhub-enquiry__contact')

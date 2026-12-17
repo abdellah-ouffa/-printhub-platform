@@ -1,6 +1,6 @@
 import { SetDocumentStepNav } from '@payloadcms/ui'
 import type { DocumentViewServerProps } from 'payload'
-import { LOCALE_NAMES } from '@/config/locales'
+import { DEFAULT_LOCALE, isLocale, LOCALE_NAMES, type Locale } from '@/config/locales'
 import {
   KIND_LABELS,
   STATUS_LABELS,
@@ -213,11 +213,24 @@ function History({ view, copy, language }: { view: WorkspaceView } & Labels) {
   )
 }
 
-export async function EnquiryWorkspace({ doc, i18n, payload, user }: DocumentViewServerProps) {
+function contentLocaleOf(code: unknown): Locale {
+  return typeof code === 'string' && isLocale(code) ? code : DEFAULT_LOCALE
+}
+
+export async function EnquiryWorkspace({
+  doc,
+  i18n,
+  locale,
+  payload,
+  user,
+}: DocumentViewServerProps) {
   const language = adminLanguage(i18n?.language)
   const copy = WORKSPACE_COPY[language]
+  const contentLocale = contentLocaleOf(locale?.code)
   const id = Number(doc?.id)
-  const view = Number.isSafeInteger(id) ? await loadWorkspace(payload, user, id, language) : null
+  const view = Number.isSafeInteger(id)
+    ? await loadWorkspace(payload, user, id, contentLocale)
+    : null
   if (!view) {
     return (
       <div className="printhub-enquiry">
@@ -227,7 +240,7 @@ export async function EnquiryWorkspace({ doc, i18n, payload, user }: DocumentVie
       </div>
     )
   }
-  const labels = { copy, language }
+  const labels = { copy, language, contentLocale }
   const alerts = await notificationStatus(payload, view.id, alertKindOf(view.kind)).catch(
     () => null,
   )

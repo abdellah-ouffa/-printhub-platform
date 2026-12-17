@@ -244,12 +244,16 @@ describe('stored specification fields', () => {
     }
   })
 
-  it('labels the preferred date as a wish, never as availability', () => {
+  it('labels the preferred date as a wish to confirm and dimensions apart from quantity', () => {
+    expect(WORKSPACE_COPY.fr.preferredDate).toBe('Date souhaitée — à confirmer')
+    expect(WORKSPACE_COPY.en.preferredDate).toBe('Preferred date — to be confirmed')
+    expect(WORKSPACE_COPY.ar.preferredDate).toBe('التاريخ المرغوب — يحتاج إلى تأكيد')
+    expect(WORKSPACE_COPY.fr.dimensions).toBe('Format ou dimensions')
+    expect(WORKSPACE_COPY.en.dimensions).toBe('Format or dimensions')
+    expect(WORKSPACE_COPY.ar.dimensions).toBe('المقاس أو الأبعاد')
     for (const copy of Object.values(WORKSPACE_COPY)) {
-      expect(copy.preferredDate).toMatch(/\S/)
-      expect(copy.preferredDateNote).toMatch(/\S/)
       expect(copy.quantity).toMatch(/\S/)
+      expect(copy.dimensions).not.toContain(copy.quantity)
     }
-    expect(WORKSPACE_COPY.fr.preferredDateNote).toContain('à confirmer')
   })
 })

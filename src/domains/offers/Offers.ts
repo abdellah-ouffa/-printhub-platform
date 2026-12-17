@@ -1,12 +1,13 @@
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { requireOrderedSchedule, scheduleFields } from '@/domains/publishing/scheduleFields'
 import { requireApprovedClaims } from './offerRules'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const Offers = editorialCollection({
   slug: 'offers',
-  labels: { singular: 'Offre', plural: 'Supers promos' },
+  labels: COLLECTION_LABELS.offers,
   titleField: 'title',
-  group: 'Marketing',
+  group: ADMIN_GROUPS.marketing,
   orderable: true,
   defaultColumns: ['title', 'badge', '_status', 'visibility', 'endsAt'],
   beforeChange: [requireOrderedSchedule, requireApprovedClaims],

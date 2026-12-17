@@ -9,6 +9,7 @@ import { mailSettings } from './mailSettings'
 import { currentRoute } from './NotificationSettings'
 import { createSmtpTransport } from './smtpTransport'
 import { runWorker } from './worker'
+import { clearHeartbeat, HEARTBEAT_EVERY_MS, recordHeartbeat } from './workerPresence'
 
 const settings = mailSettings()
 if (settings.mode === 'disabled') {
@@ -34,6 +35,13 @@ for (const signal of ['SIGTERM', 'SIGINT'] as const) {
 
 const owner = randomUUID()
 const clock = () => new Date()
+const startedAt = clock()
+const beat = () =>
+  recordHeartbeat(db, { worker: owner, mode: settings.mode, startedAt, now: clock() }).catch(() =>
+    payload.logger.warn({ notifications: 'heartbeat-failed' }),
+  )
+await beat()
+const heartbeat = setInterval(beat, HEARTBEAT_EVERY_MS)
 payload.logger.info({ notifications: 'worker-started', mode: settings.mode, concurrency })
 
 await runWorker(
@@ -65,6 +73,8 @@ await runWorker(
   { concurrency, pollMs: 5000, signal: controller.signal },
 )
 
+clearInterval(heartbeat)
+await clearHeartbeat(db, owner).catch(() => undefined)
 transport.close()
 payload.logger.info({ notifications: 'worker-stopped' })
 await payload.destroy()

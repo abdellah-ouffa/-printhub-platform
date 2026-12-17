@@ -3,6 +3,7 @@ import { anyStaff, contentTeam } from '@/domains/identity/access'
 import { previewUrl } from '@/domains/publishing/previewUrl'
 import { refreshWebsiteAfterGlobal } from '@/domains/publishing/contentRevision'
 import type { HomepageSection } from './homepageSections'
+import { ADMIN_GROUPS, GLOBAL_LABELS } from '@/config/adminLabels'
 
 const SECTION_LABELS: Record<HomepageSection, string> = {
   campaigns: 'Campagnes',
@@ -75,8 +76,11 @@ const sectionOrder: Field = {
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
-  label: 'Page d’accueil',
-  admin: { group: 'Contenu', preview: (_doc, { locale }) => previewUrl('homepage', null, locale) },
+  label: GLOBAL_LABELS.homepage,
+  admin: {
+    group: ADMIN_GROUPS.content,
+    preview: (_doc, { locale }) => previewUrl('homepage', null, locale),
+  },
   versions: { drafts: true, max: 25 },
   access: { read: anyStaff, update: contentTeam },
   hooks: { afterChange: [refreshWebsiteAfterGlobal] },

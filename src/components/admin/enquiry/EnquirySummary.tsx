@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
+import type { Locale } from '@/config/locales'
 import { formatCalendarDate } from '@/domains/enquiries/preferredDate'
 import type { WorkspaceView } from '@/domains/enquiries/workspace'
 import type { AdminLanguage, WorkspaceCopy } from './copy'
 import { formatQuantity } from './format'
 
-export type Labels = { copy: WorkspaceCopy; language: AdminLanguage }
+export type Labels = { copy: WorkspaceCopy; language: AdminLanguage; contentLocale: Locale }
 
 export function Entry({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -15,17 +16,17 @@ export function Entry({ label, children }: { label: string; children: ReactNode 
   )
 }
 
-export function Summary({ view, copy, language }: { view: WorkspaceView } & Labels) {
+export function Summary({ view, copy, language, contentLocale }: { view: WorkspaceView } & Labels) {
   const { details } = view
   const entries = [
     details.service ? (
       <Entry key="service" label={copy.service}>
-        <bdi>{details.service}</bdi>
+        <bdi lang={contentLocale}>{details.service}</bdi>
       </Entry>
     ) : null,
     details.category ? (
       <Entry key="category" label={copy.category}>
-        <bdi>{details.category}</bdi>
+        <bdi lang={contentLocale}>{details.category}</bdi>
       </Entry>
     ) : null,
     details.dimensions ? (
@@ -43,7 +44,6 @@ export function Summary({ view, copy, language }: { view: WorkspaceView } & Labe
         <time dateTime={details.preferredDate}>
           {formatCalendarDate(details.preferredDate, language)}
         </time>
-        <span className="printhub-enquiry__hint">{copy.preferredDateNote}</span>
       </Entry>
     ) : details.deadline ? (
       <Entry key="deadline" label={copy.deadline}>

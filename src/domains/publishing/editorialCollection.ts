@@ -4,10 +4,11 @@ import { refreshWebsite } from './contentRevision'
 import { blockDemoPublishing } from './demoGuard'
 import { previewUrl } from './previewUrl'
 import { publicationFields } from './publicationFields'
+import { ADMIN_GROUPS, type Translated } from '@/config/adminLabels'
 
 type EditorialOptions = Pick<CollectionConfig, 'slug' | 'labels' | 'fields'> & {
   titleField: string
-  group?: string
+  group?: Translated
   defaultColumns?: string[]
   orderable?: boolean
   beforeChange?: NonNullable<CollectionConfig['hooks']>['beforeChange']
@@ -16,7 +17,7 @@ type EditorialOptions = Pick<CollectionConfig, 'slug' | 'labels' | 'fields'> & {
 const KEPT_VERSIONS = 25
 
 export function editorialCollection(options: EditorialOptions): CollectionConfig {
-  const { titleField, group = 'Contenu', orderable = false, beforeChange = [] } = options
+  const { titleField, group = ADMIN_GROUPS.content, orderable = false, beforeChange = [] } = options
   return {
     slug: options.slug,
     labels: options.labels,

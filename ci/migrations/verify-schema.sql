@@ -77,7 +77,7 @@ BEGIN
   SELECT string_agg(t.name || ':' || p.privilege, ', ') INTO missing
   FROM unnest(ARRAY['customers', 'security_rate_limits', 'security_form_tokens', 'notification_settings',
     'notification_events', 'notification_deliveries', 'notification_audit', 'mail_budget_reservations',
-    'mail_provider_holds']) AS t(name)
+    'mail_provider_holds', 'notification_worker_heartbeats']) AS t(name)
   CROSS JOIN unnest(ARRAY['SELECT', 'INSERT', 'UPDATE', 'DELETE']) AS p(privilege)
   WHERE NOT has_table_privilege('printhub_app', 'public.' || t.name, p.privilege);
   IF missing IS NOT NULL THEN

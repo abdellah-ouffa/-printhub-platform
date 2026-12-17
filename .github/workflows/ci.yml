@@ -186,7 +186,7 @@ jobs:
         if: success() || failure()
         run: node scripts/check-test-report.mjs playwright test-results/playwright.json ci/expected-skips/playwright.json
       - name: Quote form screenshots
-        run: npx playwright test --config screenshots.config.js quote-calendar quote-selection quote-completion notification-emails
+        run: npx playwright test --config screenshots.config.js quote-calendar quote-selection quote-completion notification-emails admin-language
         working-directory: e2e
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ''

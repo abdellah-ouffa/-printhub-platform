@@ -2,6 +2,7 @@ import type { Access, CollectionConfig } from 'payload'
 import { env } from '@/config/env'
 import { limitAuthentication, rememberDevice } from '@/domains/protection/loginLimits'
 import { adminFieldOnly, adminsOnly, hasRole, staffUser } from './access'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 const SESSION_SECONDS = 8 * 60 * 60
 
@@ -13,7 +14,7 @@ const adminOrSelf: Access = ({ req }) => {
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: 'Compte équipe', plural: 'Comptes équipe' },
+  labels: COLLECTION_LABELS.users,
   auth: {
     tokenExpiration: SESSION_SECONDS,
     maxLoginAttempts: 0,
@@ -22,7 +23,7 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'role'],
-    group: 'Administration',
+    group: ADMIN_GROUPS.administration,
   },
   hooks: { beforeOperation: [limitAuthentication], afterLogin: [rememberDevice] },
   access: {

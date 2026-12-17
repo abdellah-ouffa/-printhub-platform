@@ -732,11 +732,13 @@
 
 .printhub-alert--retry,
 .printhub-alert--held,
+.printhub-alert--paused,
 .printhub-alert--queued {
   border-inline-start-color: #b7791f;
 }
 
 .printhub-alert--failed,
+.printhub-alert--unconfirmed,
 .printhub-alert--blocked {
   border-inline-start-color: var(--brand-error, #a3161f);
 }
@@ -752,4 +754,124 @@
 
 .printhub-alerts .printhub-enquiry__button {
   justify-self: start;
+}
+
+.printhub-alert__problem {
+  color: var(--theme-elevation-800);
+}
+
+.printhub-alerts__system {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+}
+
+.printhub-alerts__line {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.printhub-alerts__line dt {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-alerts__line dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.printhub-alerts__line--ok dd::before,
+.printhub-alerts__line--warn dd::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: #1f7a4d;
+  vertical-align: 1px;
+}
+
+.printhub-alerts__line--warn dd::before {
+  background: #b7791f;
+}
+
+.printhub-alerts__actions {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 14px;
+}
+
+.printhub-alerts__check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.printhub-alerts__check input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-accent, #9e1277);
+}
+
+.printhub-interface-language {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-inline-end: 12px;
+  white-space: nowrap;
+}
+
+.printhub-interface-language label {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-interface-language select {
+  min-height: 32px;
+  padding-block: 4px;
+  padding-inline: 10px 28px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+  background-color: var(--theme-elevation-0);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 14px;
+}
+
+.printhub-interface-language select:focus-visible {
+  outline: 2px solid var(--brand-accent, #9e1277);
+  outline-offset: 2px;
+}
+
+.printhub-interface-language[data-pending] select {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .printhub-interface-language label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .printhub-interface-language {
+    margin-inline-end: 4px;
+  }
+
+  .printhub-alerts__line {
+    grid-template-columns: 1fr;
+  }
 }
