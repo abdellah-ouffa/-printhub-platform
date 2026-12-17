@@ -112,7 +112,11 @@ test('admin enquiry screens in three interface languages', async ({ browser }) =
             path: path.join(OUTPUT, `${language}-list-${label}.png`),
             fullPage: true,
           })
-          report[`${language}-list-${label}`] = await audit(page, '.collection-list', SELECTION_CELLS)
+          report[`${language}-list-${label}`] = await audit(
+            page,
+            '.collection-list',
+            SELECTION_CELLS,
+          )
 
           await page.goto(`/admin/collections/quote-requests/${quote.id}?locale=${language}`)
           const workspace = page.locator('article.printhub-enquiry')
