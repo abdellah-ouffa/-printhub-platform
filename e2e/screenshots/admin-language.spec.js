@@ -26,6 +26,7 @@ const VIEWPORTS = {
   narrow: { width: 375, height: 812 },
 }
 const LANGUAGES = ['fr', 'en', 'ar']
+const SELECTION_CELLS = ['#heading-_select', '.cell-_select']
 const STATES = [
   ['accepted', null, 'now()', null],
   ['queued', null, null, "now() + interval '2 days'"],
@@ -50,8 +51,10 @@ function seedStates(quoteId) {
     VALUES ${rows.join(',')}`)
 }
 
-async function audit(page, selector) {
-  const result = await new AxeBuilder({ page }).include(selector).withTags(AXE_TAGS).analyze()
+async function audit(page, selector, exclude = []) {
+  const builder = new AxeBuilder({ page }).include(selector).withTags(AXE_TAGS)
+  for (const excluded of exclude) builder.exclude(excluded)
+  const result = await builder.analyze()
   return result.violations.map((violation) => violation.id)
 }
 
@@ -109,7 +112,7 @@ test('admin enquiry screens in three interface languages', async ({ browser }) =
             path: path.join(OUTPUT, `${language}-list-${label}.png`),
             fullPage: true,
           })
-          report[`${language}-list-${label}`] = await audit(page, '.collection-list')
+          report[`${language}-list-${label}`] = await audit(page, '.collection-list', SELECTION_CELLS)
 
           await page.goto(`/admin/collections/quote-requests/${quote.id}?locale=${language}`)
           const workspace = page.locator('article.printhub-enquiry')

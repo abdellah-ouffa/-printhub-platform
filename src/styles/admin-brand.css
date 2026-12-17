@@ -875,3 +875,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+.collection-list .sort-column__label .field-label {
+  color: var(--theme-elevation-800);
+}
+
+.collection-list .sort-column__button {
+  min-width: 24px;
+  min-height: 24px;
+}
