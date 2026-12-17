@@ -1,26 +1,15 @@
 import { z } from 'zod'
 import { protectedPost } from '@/components/forms/protectedPost'
-import type { QuoteResponse } from '@/domains/enquiries/quoteSchema'
+import {
+  QUOTE_ERROR_CODES,
+  QUOTE_FIELDS,
+  type QuoteResponse,
+} from '@/domains/enquiries/quoteSchema'
 
 const responseSchema = z.union([
   z.object({ reference: z.string() }),
   z.object({
-    errors: z.array(
-      z.object({
-        field: z.enum(['name', 'contact', 'message', 'attachments', 'form']),
-        code: z.enum([
-          'required',
-          'invalid-contact',
-          'message-required',
-          'attachment-type',
-          'attachment-size',
-          'attachment-count',
-          'invalid-form',
-          'too-many-requests',
-          'server-error',
-        ]),
-      }),
-    ),
+    errors: z.array(z.object({ field: z.enum(QUOTE_FIELDS), code: z.enum(QUOTE_ERROR_CODES) })),
   }),
 ])
 

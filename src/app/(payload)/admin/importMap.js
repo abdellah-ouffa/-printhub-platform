@@ -10,8 +10,10 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { EnquiryViews as EnquiryViews_6d75cc79f507ecb9ffc0f1b20635ff77 } from '../../../components/admin/EnquiryViews'
+import { EnquiryWorkspace as EnquiryWorkspace_42e206d73ee23045570178a4075caf26 } from '../../../components/admin/enquiry/EnquiryWorkspace'
 import { AdminIcon as AdminIcon_db845eae23ef682757f9df5d4893ae70 } from '../../../components/admin/AdminBrand'
 import { AdminLogo as AdminLogo_db845eae23ef682757f9df5d4893ae70 } from '../../../components/admin/AdminBrand'
+import { InterfaceLanguage as InterfaceLanguage_4306cbaa65e1d1942750975c4352a687 } from '../../../components/admin/InterfaceLanguage'
 import { AdminSignature as AdminSignature_db845eae23ef682757f9df5d4893ae70 } from '../../../components/admin/AdminBrand'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -29,8 +31,10 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HeadingFeatureClient": HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ParagraphFeatureClient": ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/EnquiryViews#EnquiryViews": EnquiryViews_6d75cc79f507ecb9ffc0f1b20635ff77,
+  "/components/admin/enquiry/EnquiryWorkspace#EnquiryWorkspace": EnquiryWorkspace_42e206d73ee23045570178a4075caf26,
   "/components/admin/AdminBrand#AdminIcon": AdminIcon_db845eae23ef682757f9df5d4893ae70,
   "/components/admin/AdminBrand#AdminLogo": AdminLogo_db845eae23ef682757f9df5d4893ae70,
+  "/components/admin/InterfaceLanguage#InterfaceLanguage": InterfaceLanguage_4306cbaa65e1d1942750975c4352a687,
   "/components/admin/AdminBrand#AdminSignature": AdminSignature_db845eae23ef682757f9df5d4893ae70,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

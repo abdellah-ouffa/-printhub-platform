@@ -248,3 +248,639 @@
   background: #fff4c2;
   color: #1b1714;
 }
+
+.printhub-enquiry {
+  --enquiry-accent: #9e1277;
+  --enquiry-accent-deep: #7f0e60;
+  --enquiry-error: #a3161f;
+  display: grid;
+  gap: 20px;
+  max-width: 1280px;
+  padding-block: 8px 48px;
+  color: var(--theme-text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.printhub-enquiry :is(h2, h3, h4) {
+  margin: 0;
+  color: var(--theme-text);
+  line-height: 1.3;
+}
+
+.printhub-enquiry h2 {
+  font-size: 18px;
+}
+
+.printhub-enquiry h3 {
+  margin-block-start: 18px;
+  font-size: 15px;
+}
+
+.printhub-enquiry h4 {
+  font-size: 14px;
+}
+
+.printhub-enquiry__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.printhub-enquiry__header {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--theme-elevation-150);
+  border-inline-start: 4px solid var(--enquiry-accent);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+}
+
+.printhub-enquiry__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.printhub-enquiry__kind,
+.printhub-enquiry__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.printhub-enquiry__kind {
+  background: var(--enquiry-accent);
+  color: #ffffff;
+}
+
+.printhub-enquiry__kind--unclassified {
+  background: #fff4c2;
+  color: #1b1714;
+}
+
+.printhub-enquiry__status {
+  border: 1px solid var(--theme-elevation-250);
+  color: var(--theme-text);
+}
+
+.printhub-enquiry__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.printhub-enquiry__reference {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.printhub-enquiry__zone,
+.printhub-enquiry__hint,
+.printhub-enquiry__muted {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+}
+
+.printhub-enquiry__hint {
+  display: block;
+  margin: 4px 0 0;
+}
+
+.printhub-enquiry__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .printhub-enquiry__layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  }
+}
+
+.printhub-enquiry__main,
+.printhub-enquiry__side {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.printhub-enquiry__card {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+}
+
+.printhub-enquiry dl {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.printhub-enquiry__entry {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.printhub-enquiry dt {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.printhub-enquiry dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.printhub-enquiry__details {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.printhub-enquiry__notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 4px solid #f2c200;
+  background: #fff8db;
+  color: #1b1714;
+}
+
+.printhub-enquiry__contact {
+  font-weight: 600;
+  unicode-bidi: isolate;
+}
+
+.printhub-enquiry a:not(.printhub-enquiry__download) {
+  color: var(--enquiry-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.printhub-enquiry :is(a, button, select, textarea, [tabindex='-1']):focus-visible {
+  outline: 2px solid var(--enquiry-accent);
+  outline-offset: 2px;
+}
+
+.printhub-enquiry__visual {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.printhub-enquiry__visual img {
+  max-width: min(100%, 280px);
+  height: auto;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+}
+
+.printhub-enquiry__visual figcaption {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+}
+
+.printhub-enquiry__message {
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.printhub-enquiry__message p {
+  margin: 0 0 1em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.printhub-enquiry__message p:last-child {
+  margin-block-end: 0;
+}
+
+.printhub-enquiry__files {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.printhub-enquiry__files li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+}
+
+.printhub-enquiry__filename {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.printhub-enquiry__files .printhub-enquiry__muted {
+  grid-column: 1;
+}
+
+.printhub-enquiry__download {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--enquiry-accent);
+  border-radius: 999px;
+  color: var(--enquiry-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.printhub-enquiry__download:hover {
+  background: var(--enquiry-accent);
+  color: #ffffff;
+}
+
+.printhub-enquiry__history {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.printhub-enquiry__history li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--theme-elevation-150);
+}
+
+.printhub-enquiry__history time {
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+}
+
+.printhub-enquiry__staff {
+  border-block-start: 4px solid var(--enquiry-accent);
+}
+
+.printhub-enquiry__form {
+  display: grid;
+  gap: 16px;
+}
+
+.printhub-enquiry__field {
+  display: grid;
+  gap: 6px;
+}
+
+.printhub-enquiry__field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.printhub-enquiry__field :is(select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-400);
+  border-radius: 4px;
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font: inherit;
+}
+
+.printhub-enquiry__field textarea {
+  min-height: 140px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.printhub-enquiry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.printhub-enquiry__button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--enquiry-accent);
+  border-radius: 999px;
+  background: var(--enquiry-accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.printhub-enquiry__button:hover:not(:disabled) {
+  border-color: var(--enquiry-accent-deep);
+  background: var(--enquiry-accent-deep);
+}
+
+.printhub-enquiry__button:disabled {
+  border-color: var(--theme-elevation-250);
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-600);
+  cursor: not-allowed;
+}
+
+.printhub-enquiry__button--quiet {
+  background: transparent;
+  color: var(--enquiry-accent);
+}
+
+.printhub-enquiry__button--quiet:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+.printhub-enquiry__state {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.printhub-enquiry__state--saved {
+  color: #1d6b3a;
+}
+
+.printhub-enquiry__state--error,
+.printhub-enquiry__error {
+  color: var(--enquiry-error);
+}
+
+.printhub-enquiry__error {
+  margin: 0;
+  font-weight: 600;
+}
+
+.app-header__step-nav-wrapper {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.app-header__step-nav-wrapper .step-nav,
+.app-header__step-nav-wrapper .step-nav > * {
+  min-width: 0;
+}
+
+.app-header__step-nav-wrapper .step-nav span {
+  flex-shrink: 1;
+}
+
+@media (max-width: 768px) {
+  [dir='rtl'] .app-header__localizer.localizer {
+    right: auto;
+    left: 40px;
+  }
+}
+
+.printhub-enquiry__restored {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-block-end: 16px;
+  padding: 10px 12px;
+  border-inline-start: 4px solid var(--enquiry-accent);
+  background: var(--theme-elevation-50);
+}
+
+.printhub-enquiry__restored p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.printhub-enquiry__conflict {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--enquiry-error);
+  border-inline-start: 4px solid var(--enquiry-error);
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+}
+
+.printhub-enquiry__conflict p {
+  margin: 0;
+}
+
+.printhub-enquiry__compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.printhub-enquiry__version {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+}
+
+.printhub-enquiry__notes-preview {
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.printhub-alerts__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.printhub-alert {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--theme-elevation-250);
+}
+
+.printhub-alert--accepted {
+  border-inline-start-color: #1f7a4d;
+}
+
+.printhub-alert--retry,
+.printhub-alert--held,
+.printhub-alert--paused,
+.printhub-alert--queued {
+  border-inline-start-color: #b7791f;
+}
+
+.printhub-alert--failed,
+.printhub-alert--unconfirmed,
+.printhub-alert--blocked {
+  border-inline-start-color: var(--brand-error, #a3161f);
+}
+
+.printhub-alert__who {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-alert__state {
+  font-weight: 600;
+}
+
+.printhub-alerts .printhub-enquiry__button {
+  justify-self: start;
+}
+
+.printhub-alert__problem {
+  color: var(--theme-elevation-800);
+}
+
+.printhub-alerts__system {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+}
+
+.printhub-alerts__line {
+  display: grid;
+  grid-template-columns: minmax(110px, auto) 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.printhub-alerts__line dt {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-alerts__line dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.printhub-alerts__line--ok dd::before,
+.printhub-alerts__line--warn dd::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: #1f7a4d;
+  vertical-align: 1px;
+}
+
+.printhub-alerts__line--warn dd::before {
+  background: #b7791f;
+}
+
+.printhub-alerts__actions {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 14px;
+}
+
+.printhub-alerts__check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.printhub-alerts__check input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brand-accent, #9e1277);
+}
+
+.printhub-interface-language {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-inline-end: 12px;
+  white-space: nowrap;
+}
+
+.printhub-interface-language label {
+  font-size: 13px;
+  color: var(--theme-elevation-650);
+}
+
+.printhub-interface-language select {
+  min-height: 32px;
+  padding-block: 4px;
+  padding-inline: 10px 28px;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+  background-color: var(--theme-elevation-0);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 14px;
+}
+
+.printhub-interface-language select:focus-visible {
+  outline: 2px solid var(--brand-accent, #9e1277);
+  outline-offset: 2px;
+}
+
+.printhub-interface-language[data-pending] select {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .printhub-interface-language label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .printhub-interface-language {
+    margin-inline-end: 4px;
+  }
+
+  .printhub-alerts__line {
+    grid-template-columns: 1fr;
+  }
+}
+
+.collection-list .sort-column__label .field-label {
+  color: var(--theme-elevation-800);
+}
+
+.collection-list .sort-column__button {
+  min-width: 24px;
+  min-height: 24px;
+}

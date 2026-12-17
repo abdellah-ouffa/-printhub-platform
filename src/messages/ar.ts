@@ -1,4 +1,5 @@
 import { account } from './account/ar'
+import { quote } from './quote/ar'
 
 import type { Messages } from './fr'
 
@@ -160,46 +161,7 @@ export const ar: Messages = {
     empty: 'لا توجد أخبار منشورة حاليًا.',
     back: 'العودة إلى الأخبار',
   },
-  quote: {
-    title: 'طلبكم',
-    required: 'الحقول المطلوبة: الاسم ووسيلة التواصل',
-    projectType: 'نوع المشروع',
-    product: 'منتج من الكتالوج',
-    noProduct: 'بدون منتج محدّد',
-    picked: 'الصورة المختارة: {label}',
-    dimensions: 'المقاسات أو الكمية',
-    dimensionsHint: 'مثال: 3 × 0.8 م',
-    deadline: 'الأجل المرغوب',
-    deadlines: {
-      flexible: 'بدون تاريخ محدّد',
-      'two-weeks': 'خلال أسبوعين',
-      'one-month': 'خلال شهر',
-      specific: 'تاريخ محدّد (اذكروه في الرسالة)',
-    },
-    name: 'الاسم',
-    contact: 'الهاتف أو البريد الإلكتروني',
-    message: 'مشروعكم',
-    messageHint: 'المكان، الاستعمال، القيود، الأفكار…',
-    attach: 'إرفاق ملفات',
-    attachHint: 'شعار، تصاميم، صور للموقع (PDF، JPG، PNG، WebP؛ 5 ملفات، 10 ميغابايت لكل ملف)',
-    privacy: 'تُستعمل معلوماتكم فقط لإعداد عرض السعر.',
-    send: 'أرسلوا طلبكم',
-    sending: 'جارٍ الإرسال…',
-    sentTitle: 'تم حفظ طلبكم.',
-    sentText: 'مرجعكم: {reference}. احتفظوا به عند التواصل مع الورشة.',
-    another: 'إرسال طلب آخر',
-    errors: {
-      required: 'أدخلوا اسمكم.',
-      'invalid-contact': 'أدخلوا رقم هاتف أو بريدًا إلكترونيًا صحيحًا.',
-      'message-required': 'اكتبوا رسالتكم.',
-      'attachment-type': 'أحد الملفات ليس PDF أو JPG أو PNG أو WebP قابلًا للقراءة.',
-      'attachment-size': 'أحد الملفات يتجاوز 10 ميغابايت.',
-      'attachment-count': 'أرفقوا 5 ملفات كحد أقصى.',
-      'invalid-form': 'بعض المعلومات غير صحيحة. راجعوها ثم أعيدوا المحاولة.',
-      'too-many-requests': 'أُرسلت طلبات كثيرة. أعيدوا المحاولة بعد دقائق.',
-      'server-error': 'فشل الإرسال. معلوماتكم ما زالت محفوظة هنا، أعيدوا المحاولة.',
-    },
-  },
+  quote,
   contact: {
     workshop: 'الورشة',
     hours: 'أوقات العمل',
@@ -219,6 +181,7 @@ export const ar: Messages = {
     privacy: 'تُستعمل معلوماتكم فقط للرد عليكم.',
     send: 'إرسال رسالتي',
     sentTitle: 'توصّلنا برسالتكم.',
+    sentNext: 'سنرد عليكم عبر المعلومات التي قدمتموها.',
     another: 'كتابة رسالة أخرى',
   },
   newsletter: {

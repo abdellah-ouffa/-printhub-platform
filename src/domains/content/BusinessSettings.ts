@@ -3,11 +3,12 @@ import { anyStaff, contentTeam } from '@/domains/identity/access'
 import { refreshWebsiteAfterGlobal } from '@/domains/publishing/contentRevision'
 import { validateWebsite } from '@/domains/clients/websiteValidation'
 import { SOCIAL_NETWORK_NAMES } from './socialNetworks'
+import { ADMIN_GROUPS, GLOBAL_LABELS } from '@/config/adminLabels'
 
 export const BusinessSettings: GlobalConfig = {
   slug: 'business-settings',
-  label: 'Coordonnées',
-  admin: { group: 'Contenu' },
+  label: GLOBAL_LABELS.business,
+  admin: { group: ADMIN_GROUPS.content },
   access: { read: anyStaff, update: contentTeam },
   hooks: { afterChange: [refreshWebsiteAfterGlobal] },
   fields: [

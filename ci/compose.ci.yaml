@@ -24,6 +24,32 @@ services:
     environment:
       TRUSTED_PROXIES: 172.30.99.10
 
+  mailpit:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    environment:
+      MP_MAX_MESSAGES: 5000
+    ports:
+      - '127.0.0.1:${MAILPIT_PORT:-3125}:8025'
+
+  notifications:
+    profiles: !reset []
+    depends_on:
+      mailpit:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+
+  notifications-second:
+    extends:
+      file: compose.yaml
+      service: notifications
+    profiles: !reset []
+    depends_on:
+      mailpit:
+        condition: service_started
+      migrate:
+        condition: service_completed_successfully
+
   proxy:
     image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     environment:

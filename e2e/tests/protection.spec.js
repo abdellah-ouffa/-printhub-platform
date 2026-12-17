@@ -67,11 +67,13 @@ function staffLogin(api, email, password = 'wrong-password-1') {
 function rawPost(path, headers, chunks) {
   return new Promise((resolve, reject) => {
     const target = new URL(path, BASE_URL)
+    let status = null
     const outgoing = http.request(target, { method: 'POST', headers }, (response) => {
+      status = response.statusCode
       response.resume()
-      response.on('end', () => resolve(response.statusCode))
+      response.on('end', () => resolve(status))
     })
-    outgoing.on('error', reject)
+    outgoing.on('error', (error) => (status === null ? reject(error) : resolve(status)))
     for (const chunk of chunks) outgoing.write(chunk)
     outgoing.end()
   })
@@ -267,10 +269,11 @@ test('oversized and unframed requests are refused before parsing', async () => {
   expect(tooLargeForm.status()).toBe(413)
   const loginPadding = { email: 'a@example.com', password: 'x'.repeat(20 * 1024) }
   expect((await visitor.post('/api/users/login', { data: loginPadding })).status()).toBe(413)
-  const article = { title: 'x'.repeat(3 * 1024 * 1024) }
-  expect((await visitor.post('/api/articles', { data: article })).status()).toBe(413)
-
   const origin = { Origin: BASE_URL, 'Content-Type': 'application/json' }
+  const article = JSON.stringify({ title: 'x'.repeat(3 * 1024 * 1024) })
+  const sized = { ...origin, 'Content-Length': String(Buffer.byteLength(article)) }
+  expect(await rawPost('/api/articles', sized, [article])).toBe(413)
+
   const chunked = { ...origin, 'Transfer-Encoding': 'chunked' }
   expect(await rawPost('/forms/newsletter', chunked, ['{"email":', '"a@b.ma"}'])).toBe(411)
   expect(await rawPost('/api/users/login', chunked, ['{"email":', '"a@b.ma"}'])).toBe(411)

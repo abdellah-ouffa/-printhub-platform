@@ -4,6 +4,7 @@ import { adminsOnly, anyStaff, contentTeam } from '@/domains/identity/access'
 import { demoField } from '@/domains/publishing/publicationFields'
 import { refreshWebsite } from '@/domains/publishing/contentRevision'
 import { findImageProblem } from './imageValidation'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 const IMAGE_PROBLEM_MESSAGES = {
   unreadable: 'Le fichier n’est pas une image JPG, PNG ou WebP lisible.',
@@ -27,9 +28,9 @@ const responsive = (name: string, width: number) => ({
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: 'Image', plural: 'Images' },
+  labels: COLLECTION_LABELS.media,
   admin: {
-    group: 'Médias',
+    group: ADMIN_GROUPS.media,
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'alt', 'isDemo', 'updatedAt'],
   },

@@ -56,6 +56,12 @@ function insertLegacyRequest(name, status = 'new') {
   return { id: Number(output.trim().split('\n')[0]), reference }
 }
 
+async function current(url, data) {
+  const admin = await staffApi('admin')
+  const { revision } = await (await admin.get(`${url}?depth=0`)).json()
+  return { data: { ...data, revision } }
+}
+
 const created = []
 test.afterEach(async () => {
   const admin = await staffApi('admin')
@@ -182,16 +188,19 @@ test('a submitted type is fixed and quote stages stay with quotes', async () => 
     const url = `/api/quote-requests/${saved.id}`
 
     for (const staff of [sales, admin]) {
-      expect((await staff.patch(url, { data: { kind: 'quote' } })).status()).toBe(400)
-      expect((await staff.patch(url, { data: { kind: 'unclassified' } })).status()).toBe(400)
-      expect((await staff.patch(url, { data: { status: 'quoted' } })).status()).toBe(400)
+      expect((await staff.patch(url, await current(url, { kind: 'quote' }))).status()).toBe(400)
+      expect((await staff.patch(url, await current(url, { kind: 'unclassified' }))).status()).toBe(
+        400,
+      )
+      expect((await staff.patch(url, await current(url, { status: 'quoted' }))).status()).toBe(400)
     }
-    expect((await editor.patch(url, { data: { kind: 'quote' } })).status()).toBe(403)
-    expect((await owner.api.patch(url, { data: { kind: 'quote' } })).status()).toBe(403)
-    expect((await visitor.patch(url, { data: { kind: 'quote' } })).status()).toBe(403)
-    const bulk = await sales.patch(`/api/quote-requests?where[id][equals]=${saved.id}`, {
-      data: { kind: 'quote' },
-    })
+    expect((await editor.patch(url, await current(url, { kind: 'quote' }))).status()).toBe(403)
+    expect((await owner.api.patch(url, await current(url, { kind: 'quote' }))).status()).toBe(403)
+    expect((await visitor.patch(url, await current(url, { kind: 'quote' }))).status()).toBe(403)
+    const bulk = await sales.patch(
+      `/api/quote-requests?where[id][equals]=${saved.id}`,
+      await current(url, { kind: 'quote' }),
+    )
     expect(bulk.status()).toBe(400)
 
     const after = await (await admin.get(`${url}?depth=0`)).json()
@@ -199,7 +208,7 @@ test('a submitted type is fixed and quote stages stay with quotes', async () => 
     expect(after.classifiedBy ?? null).toBeNull()
     expect(after.history.map((entry) => entry.status)).toEqual(['new'])
 
-    const progress = await sales.patch(url, { data: { status: 'in-progress' } })
+    const progress = await sales.patch(url, await current(url, { status: 'in-progress' }))
     expect(progress.status()).toBe(200)
     expect((await progress.json()).doc).toMatchObject({ kind: 'contact', status: 'in-progress' })
   } finally {
@@ -218,12 +227,12 @@ test('staff classify a legacy request once and the decision is recorded', async 
   const url = `/api/quote-requests/${legacy.id}`
   const { user: salesUser } = await (await sales.get('/api/users/me')).json()
 
-  expect((await editor.patch(url, { data: { kind: 'quote' } })).status()).toBe(403)
-  expect((await sales.patch(url, { data: { kind: 'contact' } })).status()).toBe(400)
+  expect((await editor.patch(url, await current(url, { kind: 'quote' }))).status()).toBe(403)
+  expect((await sales.patch(url, await current(url, { kind: 'contact' }))).status()).toBe(400)
   const before = await findByReference(admin, legacy.reference)
   expect(before).toMatchObject({ kind: 'unclassified', status: 'won', message: 'Ancienne demande' })
 
-  const classified = await sales.patch(url, { data: { kind: 'quote' } })
+  const classified = await sales.patch(url, await current(url, { kind: 'quote' }))
   expect(classified.status()).toBe(200)
   const after = await findByReference(admin, legacy.reference)
   expect(after).toMatchObject({
@@ -236,10 +245,11 @@ test('staff classify a legacy request once and the decision is recorded', async 
   })
   expect(Date.parse(after.classifiedAt)).not.toBeNaN()
 
-  expect((await admin.patch(url, { data: { kind: 'contact' } })).status()).toBe(400)
-  const forged = await sales.patch(url, {
-    data: { classifiedBy: null, classifiedAt: '2020-01-01T00:00:00.000Z' },
-  })
+  expect((await admin.patch(url, await current(url, { kind: 'contact' }))).status()).toBe(400)
+  const forged = await sales.patch(
+    url,
+    await current(url, { classifiedBy: null, classifiedAt: '2020-01-01T00:00:00.000Z' }),
+  )
   expect(forged.status()).toBe(200)
   expect(await findByReference(admin, legacy.reference)).toMatchObject({
     kind: 'quote',
@@ -293,11 +303,12 @@ test('staff see separate contact, quote and unclassified views', async ({ browse
         await expect(page.locator('table').getByText(shown).first()).toBeVisible()
         await expect(page.locator('table').getByText(hidden)).toHaveCount(0)
       }
+      const details = page.locator('article.printhub-enquiry .printhub-enquiry__details')
       await page.goto(`/admin/collections/quote-requests/${savedContact.id}`)
-      await expect(page.locator('#field-dimensions')).toHaveCount(0)
-      await expect(page.locator('#field-deadline')).toHaveCount(0)
+      await expect(page.locator('article.printhub-enquiry')).toBeVisible()
+      await expect(details).toHaveCount(0)
       await page.goto(`/admin/collections/quote-requests/${savedQuote.id}`)
-      await expect(page.locator('#field-dimensions')).toHaveValue('500 x A5')
+      await expect(details).toContainText('500 x A5')
     } finally {
       await context.close()
     }

@@ -1,9 +1,10 @@
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { slugField } from '@/domains/publishing/slug'
+import { COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const Articles = editorialCollection({
   slug: 'articles',
-  labels: { singular: 'Article', plural: 'Actualités' },
+  labels: COLLECTION_LABELS.articles,
   titleField: 'title',
   defaultColumns: ['title', 'publishedAt', '_status', 'visibility'],
   fields: [

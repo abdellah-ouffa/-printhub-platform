@@ -11,6 +11,19 @@ x-application-environment: &application-environment
   MEDIA_DIR: /app/storage/media
   ARTWORK_DIR: /app/storage/artwork
   DATABASE_URL: postgres://printhub_app:${DATABASE_APP_PASSWORD}@database:5432/printhub
+  EMAIL_MODE: ${EMAIL_MODE:-disabled}
+  EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-}
+  EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-465}
+  EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-}
+  EMAIL_SMTP_PASSWORD: ${EMAIL_SMTP_PASSWORD:-}
+  EMAIL_CATCHER_HOST: ${EMAIL_CATCHER_HOST:-}
+  EMAIL_CATCHER_PORT: ${EMAIL_CATCHER_PORT:-1025}
+  EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-}
+  EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-PrintHub}
+  EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
+  EMAIL_ALLOWED_RECIPIENTS: ${EMAIL_ALLOWED_RECIPIENTS:-}
+  EMAIL_HOURLY_LIMIT: ${EMAIL_HOURLY_LIMIT:-8}
+  EMAIL_DAILY_LIMIT: ${EMAIL_DAILY_LIMIT:-60}
 
 services:
   database:
@@ -55,6 +68,25 @@ services:
       - '127.0.0.1:${APP_PORT:-3000}:3000'
     volumes:
       - storage:/app/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  notifications:
+    image: ${TOOLS_IMAGE:-printhub-tools}
+    pull_policy: never
+    profiles: ['notifications']
+    init: true
+    command: ['node_modules/.bin/payload', 'run', 'src/domains/notifications/runWorker.ts']
+    environment:
+      <<: *application-environment
+      NOTIFICATION_WORKER_CONCURRENCY: ${NOTIFICATION_WORKER_CONCURRENCY:-2}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: on-failure:5
+    stop_grace_period: 2m
     depends_on:
       migrate:
         condition: service_completed_successfully

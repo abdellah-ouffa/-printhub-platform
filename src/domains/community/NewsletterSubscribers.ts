@@ -1,12 +1,13 @@
 import type { CollectionConfig } from 'payload'
 import { LOCALES } from '@/config/locales'
 import { adminsOnly, nobody } from '@/domains/identity/access'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const NewsletterSubscribers: CollectionConfig = {
   slug: 'newsletter-subscribers',
-  labels: { singular: 'Abonné', plural: 'Abonnés newsletter' },
+  labels: COLLECTION_LABELS.subscribers,
   admin: {
-    group: 'Demandes',
+    group: ADMIN_GROUPS.requests,
     useAsTitle: 'email',
     defaultColumns: ['email', 'locale', 'createdAt'],
   },

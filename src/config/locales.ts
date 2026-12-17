@@ -17,3 +17,13 @@ export const LOCALE_NAMES: Record<Locale, { short: string; full: string }> = {
 }
 
 export const BUSINESS_TIME_ZONE = 'Africa/Casablanca'
+
+export const CALENDAR_LOCALES: Record<Locale, string> = {
+  fr: 'fr-MA',
+  ar: 'ar-MA',
+  en: 'en-GB',
+}
+
+export const CALENDAR_OPTIONS = { calendar: 'gregory', numberingSystem: 'latn' } as const
+
+export const FIRST_WEEKDAY = 1

@@ -1,4 +1,5 @@
 import { account } from './account/en'
+import { quote } from './quote/en'
 
 import type { Messages } from './fr'
 
@@ -161,46 +162,7 @@ export const en: Messages = {
     empty: 'No news published yet.',
     back: 'Back to news',
   },
-  quote: {
-    title: 'Your request',
-    required: 'Required: name and contact',
-    projectType: 'Project type',
-    product: 'Catalogue product',
-    noProduct: 'No specific product',
-    picked: 'Selected visual: {label}',
-    dimensions: 'Dimensions or quantity',
-    dimensionsHint: 'E.g. 3 × 0.8 m',
-    deadline: 'Preferred deadline',
-    deadlines: {
-      flexible: 'No specific date',
-      'two-weeks': 'Within 2 weeks',
-      'one-month': 'Within 1 month',
-      specific: 'Specific date (add it to the message)',
-    },
-    name: 'Name',
-    contact: 'Phone or email',
-    message: 'Your project',
-    messageHint: 'Location, use, constraints, ideas…',
-    attach: 'Attach files',
-    attachHint: 'logo, plans, site photos (PDF, JPG, PNG, WebP; 5 files, 10 MB each)',
-    privacy: 'Your details are used only to prepare your quote.',
-    send: 'Send my request',
-    sending: 'Sending…',
-    sentTitle: 'Request saved.',
-    sentText: 'Your reference: {reference}. Keep it for your exchanges with the workshop.',
-    another: 'Send another request',
-    errors: {
-      required: 'Enter your name.',
-      'invalid-contact': 'Enter a valid phone number or email.',
-      'message-required': 'Write your message.',
-      'attachment-type': 'One file is not a readable PDF, JPG, PNG or WebP.',
-      'attachment-size': 'One file is larger than 10 MB.',
-      'attachment-count': 'Attach 5 files at most.',
-      'invalid-form': 'Some information is not valid. Check it and try again.',
-      'too-many-requests': 'Too many requests sent. Try again in a few minutes.',
-      'server-error': 'Sending failed. Your details are still here, please try again.',
-    },
-  },
+  quote,
   contact: {
     workshop: 'Workshop',
     hours: 'Opening hours',
@@ -220,6 +182,7 @@ export const en: Messages = {
     privacy: 'Your details are only used to reply to you.',
     send: 'Send my message',
     sentTitle: 'Message received.',
+    sentNext: 'We will reply using the details you provided.',
     another: 'Write another message',
   },
   newsletter: {

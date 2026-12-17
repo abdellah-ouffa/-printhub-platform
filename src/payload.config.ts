@@ -6,6 +6,7 @@ import { fr } from '@payloadcms/translations/languages/fr'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { env } from '@/config/env'
+import { ADMIN_TRANSLATIONS } from '@/config/adminLabels'
 import { DEFAULT_LOCALE } from '@/config/locales'
 import { Announcements } from '@/domains/campaigns/Announcements'
 import { Campaigns } from '@/domains/campaigns/Campaigns'
@@ -22,10 +23,11 @@ import { BusinessSettings } from '@/domains/content/BusinessSettings'
 import { Homepage } from '@/domains/content/Homepage'
 import { EnquiryArtwork } from '@/domains/enquiries/EnquiryArtwork'
 import { QuoteRequests } from '@/domains/enquiries/QuoteRequests'
-import { unconfiguredEmail } from '@/domains/identity/unconfiguredEmail'
 import { Customers } from '@/domains/customers/Customers'
 import { Users } from '@/domains/identity/Users'
 import { Media } from '@/domains/media/Media'
+import { NotificationSettings } from '@/domains/notifications/NotificationSettings'
+import { payloadEmail } from '@/domains/notifications/payloadEmail'
 import { PublicationState } from '@/domains/publishing/PublicationState'
 
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024
@@ -38,9 +40,10 @@ export default buildConfig({
   cors: [env.SERVER_URL],
   telemetry: false,
   graphQL: { disable: true },
-  email: unconfiguredEmail,
+  email: payloadEmail(),
   admin: {
     user: Users.slug,
+    dateFormat: 'PPp',
     importMap: { baseDir: sourceDirectory },
     components: {
       graphics: {
@@ -49,6 +52,7 @@ export default buildConfig({
       },
       afterLogin: ['/components/admin/AdminBrand#AdminSignature'],
       afterNavLinks: ['/components/admin/AdminBrand#AdminSignature'],
+      actions: ['/components/admin/InterfaceLanguage#InterfaceLanguage'],
     },
     meta: {
       titleSuffix: ' · PrintHub',
@@ -61,7 +65,11 @@ export default buildConfig({
       openGraph: { siteName: 'PrintHub', title: 'PrintHub' },
     },
   },
-  i18n: { supportedLanguages: { fr, ar, en }, fallbackLanguage: 'fr' },
+  i18n: {
+    supportedLanguages: { fr, ar, en },
+    fallbackLanguage: 'fr',
+    translations: ADMIN_TRANSLATIONS,
+  },
   localization: {
     defaultLocale: DEFAULT_LOCALE,
     fallback: false,
@@ -88,7 +96,7 @@ export default buildConfig({
     Customers,
     Users,
   ],
-  globals: [Homepage, BusinessSettings, PublicationState],
+  globals: [Homepage, BusinessSettings, PublicationState, NotificationSettings],
   editor: articleEditor,
   db: postgresAdapter({
     pool: { connectionString: env.DATABASE_URL, max: 10 },

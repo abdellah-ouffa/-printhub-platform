@@ -1,11 +1,12 @@
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { slugField } from '@/domains/publishing/slug'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 export const Categories = editorialCollection({
   slug: 'categories',
-  labels: { singular: 'Catégorie', plural: 'Catégories' },
+  labels: COLLECTION_LABELS.categories,
   titleField: 'title',
-  group: 'Catalogue',
+  group: ADMIN_GROUPS.catalog,
   orderable: true,
   fields: [
     { name: 'title', label: 'Nom', type: 'text', required: true, localized: true },

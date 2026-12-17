@@ -1,4 +1,5 @@
 import { account } from './account/fr'
+import { quote } from './quote/fr'
 
 export const fr = {
   meta: {
@@ -159,46 +160,7 @@ export const fr = {
     empty: 'Aucune actualité publiée pour le moment.',
     back: 'Retour aux actualités',
   },
-  quote: {
-    title: 'Votre demande',
-    required: 'Champs requis : nom et contact',
-    projectType: 'Type de projet',
-    product: 'Produit du catalogue',
-    noProduct: 'Aucun produit précis',
-    picked: 'Visuel choisi : {label}',
-    dimensions: 'Dimensions ou quantité',
-    dimensionsHint: 'Ex. 3 × 0,8 m',
-    deadline: 'Échéance souhaitée',
-    deadlines: {
-      flexible: 'Pas de date précise',
-      'two-weeks': 'Sous 2 semaines',
-      'one-month': 'Sous 1 mois',
-      specific: 'Date précise (à indiquer dans le message)',
-    },
-    name: 'Nom',
-    contact: 'Téléphone ou e-mail',
-    message: 'Votre projet',
-    messageHint: 'Lieu, usage, contraintes, idées…',
-    attach: 'Joindre des fichiers',
-    attachHint: 'logo, plans, photos du lieu (PDF, JPG, PNG, WebP ; 5 fichiers, 10 Mo chacun)',
-    privacy: 'Vos informations servent uniquement à préparer votre devis.',
-    send: 'Envoyer ma demande',
-    sending: 'Envoi en cours…',
-    sentTitle: 'Demande enregistrée.',
-    sentText: 'Votre référence : {reference}. Conservez-la pour vos échanges avec l’atelier.',
-    another: 'Envoyer une autre demande',
-    errors: {
-      required: 'Indiquez votre nom.',
-      'invalid-contact': 'Indiquez un téléphone ou un e-mail valide.',
-      'message-required': 'Écrivez votre message.',
-      'attachment-type': 'Un fichier n’est pas un PDF, JPG, PNG ou WebP lisible.',
-      'attachment-size': 'Un fichier dépasse 10 Mo.',
-      'attachment-count': 'Joignez 5 fichiers au maximum.',
-      'invalid-form': 'Certaines informations ne sont pas valides. Vérifiez puis réessayez.',
-      'too-many-requests': 'Trop de demandes envoyées. Réessayez dans quelques minutes.',
-      'server-error': 'L’envoi a échoué. Vos informations sont conservées ici, réessayez.',
-    },
-  },
+  quote,
   contact: {
     workshop: 'Atelier',
     hours: 'Horaires',
@@ -218,6 +180,7 @@ export const fr = {
     privacy: 'Vos informations servent uniquement à vous répondre.',
     send: 'Envoyer mon message',
     sentTitle: 'Message bien reçu.',
+    sentNext: 'Nous vous répondons avec les coordonnées indiquées.',
     another: 'Écrire un autre message',
   },
   newsletter: {

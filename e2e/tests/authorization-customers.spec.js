@@ -37,7 +37,11 @@ test.beforeAll(async () => {
   secondQuote = await findQuote(sales, await sendQuote(second.api, secondFields, artworkFile(96)))
   for (const quote of [firstQuote, secondQuote]) {
     const noted = await sales.patch(`/api/quote-requests/${quote.id}`, {
-      data: { internalNotes: `${NOTE} ${quote.reference}`, status: 'in-progress' },
+      data: {
+        internalNotes: `${NOTE} ${quote.reference}`,
+        status: 'in-progress',
+        revision: quote.revision,
+      },
     })
     expect(noted.ok()).toBe(true)
   }

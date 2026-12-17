@@ -2,6 +2,7 @@ import type { Field } from 'payload'
 import { editorialCollection } from '@/domains/publishing/editorialCollection'
 import { requireOrderedSchedule, scheduleFields } from '@/domains/publishing/scheduleFields'
 import { requireApprovedOffer } from './campaignRules'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 function requireChosenPage(
   value: unknown,
@@ -61,9 +62,9 @@ const offerFields: Field[] = [
 
 export const Campaigns = editorialCollection({
   slug: 'campaigns',
-  labels: { singular: 'Campagne', plural: 'Campagnes' },
+  labels: COLLECTION_LABELS.campaigns,
   titleField: 'title',
-  group: 'Marketing',
+  group: ADMIN_GROUPS.marketing,
   orderable: true,
   defaultColumns: ['title', 'type', '_status', 'visibility', 'startsAt', 'endsAt'],
   beforeChange: [requireOrderedSchedule, requireApprovedOffer],

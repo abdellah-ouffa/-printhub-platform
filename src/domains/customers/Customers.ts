@@ -10,6 +10,7 @@ import {
   nobody,
 } from '@/domains/identity/access'
 import { limitProfileChanges } from './profileChanges'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 const SESSION_SECONDS = 30 * 24 * 60 * 60
 
@@ -27,7 +28,7 @@ export const ACCOUNT_TYPES = ['person', 'company'] as const
 
 export const Customers: CollectionConfig = {
   slug: 'customers',
-  labels: { singular: 'Compte client', plural: 'Comptes clients' },
+  labels: COLLECTION_LABELS.customers,
   auth: {
     tokenExpiration: SESSION_SECONDS,
     maxLoginAttempts: 0,
@@ -36,7 +37,7 @@ export const Customers: CollectionConfig = {
   admin: {
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'accountType', 'createdAt'],
-    group: 'Demandes',
+    group: ADMIN_GROUPS.requests,
     description:
       'Comptes créés par les clients sur le site. Ils ne donnent jamais accès à l’administration.',
   },

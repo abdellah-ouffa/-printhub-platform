@@ -1,23 +1,26 @@
 import type { CollectionBeforeDeleteHook, CollectionConfig } from 'payload'
-import { LOCALES } from '@/config/locales'
+import { ASSIGNABLE_ROLES, validateAssignee } from './assignee'
+import { LOCALE_NAMES, LOCALES } from '@/config/locales'
 import { adminsOnly, nobody, salesTeam } from '@/domains/identity/access'
 import { classifyEnquiry } from './classification'
-import { allowsStatus, KIND_LABELS, STORED_KINDS } from './enquiryKinds'
+import { allowsStatus, KIND_LABELS, STATUS_LABELS, STATUSES, STORED_KINDS } from './enquiryKinds'
+import { DEADLINE_LABELS, DIMENSIONS_LABEL, PREFERRED_DATE_LABEL } from './staffLabels'
+import { validPreferredDate, validQuantity } from './staffValidation'
 import { DEADLINES } from './quoteSchema'
+import { captureRevision, guardRevision } from './revision'
+import { requestDb } from './rowLock'
 import { recordStatusChange } from './statusHistory'
+import { cancelForEnquiry } from '@/domains/notifications/outbox'
+import { retryNotifications } from '@/domains/notifications/retryEndpoint'
+import { ADMIN_GROUPS, COLLECTION_LABELS } from '@/config/adminLabels'
 
 const submittedByVisitor = { update: () => false }
 const quoteDetail = { condition: (data: { kind?: string }) => data?.kind !== 'contact' }
 
-const QUOTE_STATUSES = [
-  { label: 'Nouvelle', value: 'new' },
-  { label: 'En cours', value: 'in-progress' },
-  { label: 'Devis envoyé', value: 'quoted' },
-  { label: 'Acceptée', value: 'won' },
-  { label: 'Clôturée', value: 'closed' },
-]
+const QUOTE_STATUSES = STATUSES.map((value) => ({ label: STATUS_LABELS[value], value }))
 
 const deleteArtwork: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  await cancelForEnquiry(await requestDb(req), Number(id))
   await req.payload.delete({
     collection: 'enquiry-artwork',
     where: { quote: { equals: id } },
@@ -27,21 +30,27 @@ const deleteArtwork: CollectionBeforeDeleteHook = async ({ id, req }) => {
 
 export const QuoteRequests: CollectionConfig = {
   slug: 'quote-requests',
-  labels: {
-    singular: { fr: 'Demande', ar: 'طلب', en: 'Enquiry' },
-    plural: { fr: 'Demandes reçues', ar: 'الطلبات الواردة', en: 'Enquiries' },
-  },
+  labels: COLLECTION_LABELS.enquiries,
   admin: {
-    group: 'Demandes',
+    group: ADMIN_GROUPS.requests,
     useAsTitle: 'reference',
     defaultColumns: ['reference', 'kind', 'name', 'contact', 'status', 'createdAt'],
     listSearchableFields: ['reference', 'name', 'contact'],
-    components: { beforeListTable: ['/components/admin/EnquiryViews#EnquiryViews'] },
+    components: {
+      beforeListTable: ['/components/admin/EnquiryViews#EnquiryViews'],
+      views: {
+        edit: {
+          default: { Component: '/components/admin/enquiry/EnquiryWorkspace#EnquiryWorkspace' },
+        },
+      },
+    },
   },
   defaultSort: '-createdAt',
+  endpoints: [retryNotifications],
   access: { read: salesTeam, create: nobody, update: salesTeam, delete: adminsOnly },
   hooks: {
-    beforeChange: [classifyEnquiry, recordStatusChange],
+    beforeOperation: [captureRevision],
+    beforeChange: [guardRevision, classifyEnquiry, recordStatusChange],
     beforeDelete: [deleteArtwork],
   },
   fields: [
@@ -54,6 +63,7 @@ export const QuoteRequests: CollectionConfig = {
       options: STORED_KINDS.map((value) => ({ label: KIND_LABELS[value], value })),
       admin: {
         position: 'sidebar',
+        disableBulkEdit: true,
         description: {
           fr: 'Une demande « À classer » peut recevoir un type une seule fois.',
           ar: 'يمكن تحديد نوع الطلب «بانتظار التصنيف» مرة واحدة فقط.',
@@ -87,7 +97,7 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'reference',
-      label: 'Référence',
+      label: { fr: 'Référence', ar: 'المرجع', en: 'Reference' },
       type: 'text',
       required: true,
       unique: true,
@@ -104,10 +114,20 @@ export const QuoteRequests: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'name', label: 'Nom', type: 'text', required: true, access: submittedByVisitor },
+        {
+          name: 'name',
+          label: { fr: 'Nom', ar: 'الاسم', en: 'Name' },
+          type: 'text',
+          required: true,
+          access: submittedByVisitor,
+        },
         {
           name: 'contact',
-          label: 'Téléphone ou e-mail',
+          label: {
+            fr: 'Téléphone ou e-mail',
+            ar: 'الهاتف أو البريد الإلكتروني',
+            en: 'Phone or email',
+          },
           type: 'text',
           required: true,
           access: submittedByVisitor,
@@ -119,14 +139,14 @@ export const QuoteRequests: CollectionConfig = {
       fields: [
         {
           name: 'service',
-          label: 'Service',
+          label: { fr: 'Service', ar: 'الخدمة', en: 'Service' },
           type: 'relationship',
           relationTo: 'services',
           access: submittedByVisitor,
         },
         {
           name: 'category',
-          label: 'Catégorie',
+          label: { fr: 'Catégorie', ar: 'الفئة', en: 'Category' },
           type: 'relationship',
           relationTo: 'categories',
           access: submittedByVisitor,
@@ -136,7 +156,7 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'image',
-      label: 'Visuel choisi',
+      label: { fr: 'Visuel choisi', ar: 'الصورة المختارة', en: 'Chosen visual' },
       type: 'upload',
       relationTo: 'media',
       access: submittedByVisitor,
@@ -147,24 +167,45 @@ export const QuoteRequests: CollectionConfig = {
       fields: [
         {
           name: 'dimensions',
-          label: 'Dimensions ou quantité',
+          label: DIMENSIONS_LABEL,
           type: 'text',
           access: submittedByVisitor,
           admin: quoteDetail,
         },
         {
+          name: 'quantity',
+          label: { fr: 'Quantité', ar: 'الكمية', en: 'Quantity' },
+          type: 'number',
+          min: 1,
+          validate: validQuantity,
+          access: submittedByVisitor,
+          admin: { ...quoteDetail, step: 1 },
+        },
+        {
           name: 'deadline',
-          label: 'Échéance',
+          label: { fr: 'Échéance', ar: 'الموعد المطلوب', en: 'Deadline' },
           type: 'select',
-          options: [...DEADLINES],
+          options: DEADLINES.map((value) => ({ label: DEADLINE_LABELS[value], value })),
           access: submittedByVisitor,
           admin: quoteDetail,
         },
         {
+          name: 'preferredDate',
+          label: PREFERRED_DATE_LABEL,
+          type: 'text',
+          maxLength: 10,
+          validate: validPreferredDate,
+          access: submittedByVisitor,
+          admin: {
+            condition: (data: { kind?: string; deadline?: string }) =>
+              data?.kind !== 'contact' && data?.deadline === 'specific',
+          },
+        },
+        {
           name: 'locale',
-          label: 'Langue',
+          label: { fr: 'Langue de la demande', ar: 'لغة الطلب', en: 'Request language' },
           type: 'select',
-          options: [...LOCALES],
+          options: LOCALES.map((value) => ({ label: LOCALE_NAMES[value].full, value })),
           access: submittedByVisitor,
         },
       ],
@@ -177,14 +218,14 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'artwork',
-      label: 'Fichiers du client',
+      label: COLLECTION_LABELS.artwork.plural,
       type: 'join',
       collection: 'enquiry-artwork',
       on: 'quote',
     },
     {
       name: 'status',
-      label: 'Statut',
+      label: { fr: 'Statut', ar: 'الحالة', en: 'Status' },
       type: 'select',
       required: true,
       defaultValue: 'new',
@@ -194,11 +235,11 @@ export const QuoteRequests: CollectionConfig = {
         options.filter((option) =>
           allowsStatus(data?.kind, typeof option === 'string' ? option : option.value),
         ),
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', disableBulkEdit: true },
     },
     {
       name: 'customer',
-      label: 'Compte client',
+      label: COLLECTION_LABELS.customers.singular,
       type: 'relationship',
       relationTo: 'customers',
       index: true,
@@ -207,22 +248,52 @@ export const QuoteRequests: CollectionConfig = {
     },
     {
       name: 'assignedTo',
-      label: 'Responsable',
+      label: { fr: 'Responsable', ar: 'المسؤول', en: 'Assigned to' },
       type: 'relationship',
       relationTo: 'users',
-      admin: { position: 'sidebar' },
+      validate: validateAssignee,
+      filterOptions: { role: { in: [...ASSIGNABLE_ROLES] } },
+      admin: { position: 'sidebar', disableBulkEdit: true },
     },
-    { name: 'internalNotes', label: 'Notes internes', type: 'textarea' },
+    {
+      name: 'internalNotes',
+      label: { fr: 'Notes internes', ar: 'ملاحظات داخلية', en: 'Internal notes' },
+      type: 'textarea',
+      admin: { disableBulkEdit: true },
+    },
+    {
+      name: 'revision',
+      type: 'number',
+      required: true,
+      defaultValue: 0,
+      min: 0,
+      admin: { hidden: true, disableBulkEdit: true },
+    },
     {
       name: 'history',
-      label: 'Historique des statuts',
+      label: { fr: 'Historique des statuts', ar: 'سجل الحالات', en: 'Status history' },
       type: 'array',
       access: { create: () => false, update: () => false },
       admin: { readOnly: true },
       fields: [
-        { name: 'status', label: 'Statut', type: 'text', required: true },
-        { name: 'changedAt', label: 'Date', type: 'date', required: true },
-        { name: 'changedBy', label: 'Par', type: 'relationship', relationTo: 'users' },
+        {
+          name: 'status',
+          label: { fr: 'Statut', ar: 'الحالة', en: 'Status' },
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'changedAt',
+          label: { fr: 'Date', ar: 'التاريخ', en: 'Date' },
+          type: 'date',
+          required: true,
+        },
+        {
+          name: 'changedBy',
+          label: { fr: 'Par', ar: 'بواسطة', en: 'By' },
+          type: 'relationship',
+          relationTo: 'users',
+        },
       ],
     },
   ],

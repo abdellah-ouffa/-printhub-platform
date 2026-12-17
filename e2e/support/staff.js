@@ -13,6 +13,8 @@ const environment = Object.fromEntries(
 )
 
 export const BASE_URL = environment.SERVER_URL
+export const MAILPIT_URL = `http://localhost:${environment.MAILPIT_PORT || '3125'}`
+export const ALLOWED_ALERT_RECIPIENTS = (environment.EMAIL_ALLOWED_RECIPIENTS || '').split(',')
 
 export function credentialsFor(role) {
   return {
